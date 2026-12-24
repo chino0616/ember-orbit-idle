@@ -46,6 +46,7 @@ p{margin:0}
 #sky h1{position:absolute;left:14px;top:8px;margin:0;font-size:17px;font-weight:700;pointer-events:none}
 #reso{position:absolute;right:14px;top:8px;text-align:right;font-size:13px;line-height:1.3;color:var(--dim);pointer-events:none}
 #reso b{display:block;font-size:24px;color:var(--sun)}
+.ver{font:500 13px "Chakra Petch",sans-serif;color:var(--dim)}
 #hint{position:absolute;left:14px;bottom:8px;font-size:13px;color:var(--dim);pointer-events:none}
 #goal{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 14px;background:#183336;font-size:14px;min-height:56px}
 #goal button{background:var(--sun);color:#1c1608;font-weight:700;padding:0 14px;flex:none}
@@ -53,7 +54,7 @@ p{margin:0}
 </style>
 <section id="sky">
 <canvas id="cv" role="img" aria-label="行星繞行恆星的軌道圖，點一下可推動所有行星"></canvas>
-<h1>星環紀元</h1>
+<h1>星環紀元 <span class="ver"></span></h1>
 <div id="reso">共振倍率<b id="rm">×1</b></div>
 <p id="hint">點星系推行星一把</p>
 </section>
@@ -145,10 +146,11 @@ textarea{width:100%;height:76px;font:16px monospace;background:var(--bg);color:v
 #br div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
 #br b{font-size:24px}
 </style>
-<div id="back" role="dialog" aria-labelledby="bh" hidden><div><h2 id="bh">歡迎回來</h2><p class="note" id="bt"></p><div id="br"></div><p class="note" id="bg"></p><button class="buy wide" id="bk">繼續</button></div></div>
+<div id="back" role="dialog" aria-labelledby="bh" hidden><div><h2 id="bh">歡迎回來 <span class="ver"></span></h2><p class="note" id="bt"></p><div id="br"></div><p class="note" id="bg"></p><button class="buy wide" id="bk">繼續</button></div></div>
 <div id="toast" role="status"></div>
 
 <script id="core">
+const VER='v1.3'; // 每次更新都要改
 /* 遊戲規則與數值：要調平衡只改這一段 */
 const R=['金屬','晶體','重氫'];
 // r: 產出資源(3=全部) T: 一圈秒數 b: 每圈基礎產量 c: 起始成本 g: 成本成長
@@ -235,6 +237,7 @@ const save=()=>{S.t=seen;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e
 const valid=d=>d&&d.v===1&&Array.isArray(d.res)&&Array.isArray(d.o)&&d.o.length===P.length&&[...d.res,d.tot,d.dm,d.dmT,d.t,...d.o.flatMap(o=>[o.l,o.p,o.n])].every(Number.isFinite);
 const adopt=d=>{const f=fresh();S=Object.assign(f,d);if(S.go&&!X[S.go.x])S.go=null};
 
+document.querySelectorAll('.ver').forEach(e=>e.textContent=VER);
 /* 面板 */
 const row=(id,t,orb)=>`<div class="row${orb?'':' nx'}" id="${id}">${orb||''}<div><strong>${t}</strong> <b id="${id}l"></b><p id="${id}d"></p></div><button class="buy" id="${id}b"></button></div>`;
 $('orbits').innerHTML=P.map((p,i)=>row('o'+i,p.n,`<span class="orb" style="background:radial-gradient(circle at 32% 30%,${p.col[0]},${p.col[1]} 75%)"></span>`)).join('');
