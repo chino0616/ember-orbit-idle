@@ -1,5 +1,5 @@
 // 頁面：有網路就抓最新版，斷網用快取。其他檔案與字型：先用快取，背景更新。
-const CACHE='orbit-era-1';
+const CACHE='orbit-era-2';
 const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('orbit-era-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
