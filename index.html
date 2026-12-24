@@ -136,6 +136,16 @@ textarea{width:100%;height:76px;font:16px monospace;background:var(--bg);color:v
 </div>
 </section>
 </div>
+<style>
+#back{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#071517d9}
+#back[hidden]{display:none}
+#back>div{width:min(340px,100%);background:#183336;border-radius:14px;padding:22px}
+#back h2{margin:0 0 4px;font-size:22px}
+#br{padding:12px 0}
+#br div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
+#br b{font-size:24px}
+</style>
+<div id="back" role="dialog" aria-labelledby="bh" hidden><div><h2 id="bh">歡迎回來</h2><p class="note" id="bt"></p><div id="br"></div><p class="note" id="bg"></p><button class="buy wide" id="bk">繼續</button></div></div>
 <div id="toast" role="status"></div>
 
 <script id="core">
@@ -167,7 +177,7 @@ const K=[
 {n:'自動擴建',d:'每秒自動升級軌道與太陽能',c:3,g:1,max:1},
 {n:'時間透鏡',d:'每級轉速 ×1.15',c:4,g:3,max:20},
 {n:'先遣隊',d:'躍遷後前 3 條軌道從更高等級開始（每級 +10）',c:5,g:3,max:5},
-{n:'休眠艙',d:'離線收益每級 +10%，上限每級 +4 小時',c:3,g:2.5,max:5}];
+{n:'休眠艙',d:'離線收益每級 +10%，累積上限（8 小時）每級 +4 小時',c:3,g:2.5,max:5}];
 const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),f:[0,0],go:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1});
 let S=fresh();
 const resOf=i=>Math.pow(1+S.o[i].n/40,.14+.01*S.lab[3]);
@@ -196,7 +206,7 @@ const riskOf=x=>x.risk/(1+S.f[1]/6);
 const haul=x=>rate().map(q=>q*x.t*x.k*.4*Math.log2(1+S.f[0])*Math.pow(1.2,S.lab[5]));
 function claim(rnd=Math.random){const x=X[S.go.x],hit=rnd()<S.go.risk;S.go=null;S.trips++;const h=haul(x).map(a=>a*(hit?.4:1));h.forEach((a,i)=>gain(i,a));let dm=0;if(hit)S.f=S.f.map(n=>n-Math.floor(n*.25));else if(x.dm&&S.warps&&rnd()<x.dm){dm=Math.max(1,Math.round(S.dmT*.03));S.dm+=dm;S.dmT+=dm}return{hit,h,dm,x}}
 function auto(){if(!S.k[0])return;if(eff()<1||gen()<need()*1.1)buyLab(0);if(eff()>.85)for(let i=5;i>=0;i--)buyOrbit(i,1)}
-function offline(sec){const w=Math.min(sec,(8+4*S.k[3])*3600)*(.5+.1*S.k[3]),b=[...S.res];for(let i=0;i<200;i++)tick(w/200);return S.res.map((a,i)=>a-b[i])}
+function offline(sec){const w=Math.min(sec,(8+4*S.k[3])*3600)*(1+.1*S.k[3]),b=[...S.res];for(let i=0;i<200;i++)tick(w/200);return S.res.map((a,i)=>a-b[i])}
 const G=[
 ['把燼岩升到 5 級',()=>S.o[0].l>=5,[80,0,0]],
 ['開通第二條軌道「霜晶」',()=>S.o[1].l>0,[100,40,0]],
@@ -220,7 +230,8 @@ const costTxt=c=>c.map((a,i)=>a?`<small style="${S.res[i]<a?'opacity:.75':''}">$
 const list=a=>a.map((x,i)=>x>=1?R[i]+' '+fmt(x):'').filter(Boolean).join('、');
 const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
 let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)};
-const save=()=>{S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let seen=Date.now(); // 已結算到的時間點，存檔以它為準才不會漏算
+const save=()=>{S.t=seen;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const valid=d=>d&&d.v===1&&Array.isArray(d.res)&&Array.isArray(d.o)&&d.o.length===P.length&&[...d.res,d.tot,d.dm,d.dmT,d.t,...d.o.flatMap(o=>[o.l,o.p,o.n])].every(Number.isFinite);
 const adopt=d=>{const f=fresh();S=Object.assign(f,d);if(S.go&&!X[S.go.x])S.go=null};
 
@@ -246,7 +257,7 @@ const twice=(id,label,fn)=>{const b=$(id);b.onclick=()=>{if(arm[id]){clearTimeou
 twice('warp','躍遷',()=>{const g=warp();$('warp').textContent='躍遷';if(g){flash=1;toast(`抵達新星系，暗物質 +${g}`);save();show(3)}});
 twice('wipe','全部重來',()=>{S=fresh();save();$('wipe').textContent='全部重來';show(0)});
 $('exp').onclick=()=>{save();$('code').value=btoa(JSON.stringify(S));$('code').select();navigator.clipboard?.writeText($('code').value).then(()=>toast('已複製存檔代碼')).catch(()=>toast('請手動複製框內代碼'))};
-$('imp').onclick=()=>{try{const d=JSON.parse(atob($('code').value.trim()));if(!valid(d))throw 0;adopt(d);S.t=Date.now();save();toast('已讀取存檔');show(0)}catch(e){toast('代碼不完整，請重新複製')}};
+$('imp').onclick=()=>{try{const d=JSON.parse(atob($('code').value.trim()));if(!valid(d))throw 0;adopt(d);seen=Date.now();save();toast('已讀取存檔');show(0)}catch(e){toast('代碼不完整，請重新複製')}};
 $('gb').onclick=()=>{const g=G[S.goal];if(g&&g[1]()){g[2].forEach((a,i)=>S.res[i]+=a);S.goal++;toast('獲得 '+list(g[2]));save();draw()}};
 
 function draw(){
@@ -304,11 +315,16 @@ const onLap=(i,a)=>{const n=performance.now();if(n-(popAt[i]||0)<900||fx.length>
 cv.onpointerdown=()=>{tick(.4,onLap);pulse=1;$('hint').hidden=true};
 
 let last=0,acc=0,sv=0,au=0;
-function away(){const s=(Date.now()-S.t)/1e3;if(s>20&&need()){const d=offline(s);if(list(d))toast(`離開 ${dur(s)}，帶回 ${list(d)}`)}S.t=Date.now()}
-function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;tick(dt,onLap);paint(dt);acc+=dt;sv+=dt;au+=dt;if(au>1){au=0;auto()}if(acc>.2){acc=0;draw()}if(sv>8){sv=0;save()}requestAnimationFrame(frame)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{away();draw()}});
+function settle(now){const s=(now-seen)/1e3;seen=now;if(s<1||!need())return;const d=offline(s),cap=(8+4*S.k[3])*3600;
+ if(s<60){if(s>5)toast(`離開 ${dur(s)}，產出 ${list(d)}`);return}
+ $('bt').textContent=`離開了 ${dur(s)}`+(s>cap?`，累積上限 ${dur(cap)}`:'');
+ $('br').innerHTML=d.map((x,i)=>x>=1?`<div>${R[i]}<b style="color:var(--${'mcd'[i]})">+${fmt(x)}</b></div>`:'').join('');
+ $('bg').textContent=S.go&&now>=S.go.end?'艦隊也回來了，到「艦隊」分頁卸貨。':'';$('back').hidden=false;save();draw()}
+$('bk').onclick=()=>{$('back').hidden=true};
+function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;tick(dt,onLap)};paint(dt);acc+=dt;sv+=dt;au+=dt;if(au>1){au=0;auto()}if(acc>.2){acc=0;draw()}if(sv>8){sv=0;save()}requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else draw()});
 addEventListener('pagehide',save);
-function start(d){let s=d&&valid(d.S)?d.S:null;if(!s)try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l))s=l}catch(e){}if(s)adopt(s);away();show(d&&d.tab|0);requestAnimationFrame(frame)}
+function start(d){let s=d&&valid(d.S)?d.S:null;if(!s)try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l))s=l}catch(e){}if(s){adopt(s);seen=Math.min(S.t,Date.now())}show(d&&d.tab|0);requestAnimationFrame(frame)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return{S,tab}});
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 }
