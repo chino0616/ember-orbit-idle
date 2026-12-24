@@ -51,20 +51,21 @@ p{margin:0}
 .ver{font:500 13px "Chakra Petch",sans-serif;color:var(--dim)}
 #hint{position:absolute;left:14px;bottom:8px;font-size:13px;color:var(--dim);pointer-events:none}
 #goal{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 14px;background:#183336;font-size:14px;min-height:56px}
+#goal #gq{flex:1;background:none;color:inherit;font-weight:400;text-align:left;padding:0;line-height:1.35}#gq>span{display:block}#gh{font-size:13px;color:var(--dim)}#gq>i{display:block;height:4px;border-radius:2px;background:#2a4c4f;margin-top:4px;overflow:hidden}#gp{display:block;height:100%;width:0;background:var(--sun)}
 #goal button{background:var(--sun);color:#1c1608;font-weight:700;padding:0 14px;flex:none}
 #goal button[hidden]{display:none}
 </style>
 <section id="sky">
 <canvas id="cv" role="img" aria-label="行星繞行恆星的軌道圖，點一下可推動所有行星"></canvas>
 <h1>星環紀元 <span class="ver"></span></h1>
-<div id="reso">共振倍率<b id="rm">×1</b></div>
-<p id="hint">點星系推行星一把</p>
+<div id="reso">共振倍率<b id="rm">×1</b><span id="bx" style="color:var(--hot)"></span></div>
+<p id="hint">點星系，用恆星風推行星一把</p>
 </section>
-<div id="goal"><span id="gt"></span><button id="gb" hidden>領獎</button></div>
+<div id="goal"><button id="gq"><span id="gt"></span><span id="gh"></span><i><i id="gp"></i></i></button><button id="gb" hidden>領獎</button></div>
 
 <style>
 #deck{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--deck)}
-#tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 #tabs button{background:none;border-radius:0;color:var(--dim);font-weight:500;min-height:48px}
 #tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--hot)}
 #body{overflow-y:auto;padding:0 14px calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
@@ -83,6 +84,7 @@ p{margin:0}
 .seg button{background:#1d3639;padding:0 14px;color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#10201f;font-weight:700}
 h2{font-size:17px;margin:18px 0 2px}
+.mu{display:grid;grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:15px}.mu b{text-align:right}.mu>i{height:12px;background:#1d3639;border-radius:6px;overflow:hidden}.mu>i>i{display:block;height:100%;background:var(--sun)}
 .note{font-size:14px;color:var(--dim);padding:6px 0}
 .bar{height:10px;border-radius:5px;background:#1d3639;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;width:0;background:var(--sun)}
@@ -90,7 +92,11 @@ h2{font-size:17px;margin:18px 0 2px}
 .wide{width:100%;font-size:16px;margin:8px 0}
 textarea{width:100%;height:76px;font:16px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 .plain{background:#1d3639;padding:0 14px}
-#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--ink);color:#10201f;padding:10px 16px;border-radius:8px;font-size:15px;width:max-content;max-width:88vw;opacity:0;transition:opacity .25s;pointer-events:none}
+#tabs button{position:relative;padding:0}
+#dot{position:absolute;top:10px;right:calc(50% - 26px);width:8px;height:8px;border-radius:50%;background:var(--hot)}#dot[hidden]{display:none}
+article{padding:12px 0;border-bottom:1px solid var(--line)}article h3{margin:0 0 4px;font-size:16px;color:var(--sun)}article p{font-size:15px;line-height:1.7}
+dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 0 18px;font-size:15px}dt{font-weight:700}dd{margin:0;color:var(--dim)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#10201f;padding:10px 16px;border-radius:8px;font-size:15px;width:max-content;max-width:88vw;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
 @media(max-width:819px) and (max-height:620px) and (orientation:portrait){
 #app{grid-template-rows:auto minmax(0,34%) auto minmax(0,1fr)}#goal{min-height:48px;padding-block:2px}#tabs button{min-height:44px}
@@ -107,7 +113,7 @@ textarea{width:100%;height:76px;font:16px monospace;background:var(--bg);color:v
 </style>
 <section id="deck">
 <div id="tabs" role="tablist">
-<button role="tab" id="t0">軌道</button><button role="tab" id="t1">研究</button><button role="tab" id="t2">艦隊</button><button role="tab" id="t3">躍遷</button>
+<button role="tab" id="t0">軌道</button><button role="tab" id="t1">研究</button><button role="tab" id="t2">艦隊</button><button role="tab" id="t3">躍遷</button><button role="tab" id="t4">手冊<i id="dot" hidden></i></button>
 </div>
 <div id="body">
 <div class="pane" id="p0">
@@ -122,57 +128,77 @@ textarea{width:100%;height:76px;font:16px monospace;background:var(--bg);color:v
 <div id="trips"></div>
 <p class="note" id="log"></p>
 </div>
+<div class="pane" id="p4" hidden>
+<div class="seg"><button id="b0">說明</button><button id="b1">航誌</button></div>
+<div id="g0">
+<h2>現在建議</h2><p id="ad"></p><button class="buy wide" id="adb">帶我去</button>
+<h2>產量從哪裡來</h2><div id="mul"></div>
+<h2>運作方式</h2><div id="help"></div>
+<h2>資源是做什麼的</h2>
+<dl>
+<dt style="color:var(--m)">金屬</dt><dd>骨架。軌道設施、門和船殼都從它開始。</dd>
+<dt style="color:var(--c)">晶體</dt><dd>大腦。儲存與運算，研究和力場少不了它。</dd>
+<dt style="color:var(--d)">重氫</dt><dd>血液。引擎與艦隊的燃料，越往外走用得越兇。</dd>
+<dt>電力</dt><dd>呼吸。不能存，只看供需；不夠時整個星系變慢。</dd>
+<dt style="color:var(--sun)">暗物質</dt><dd>記憶。恆星熄滅後留下的經驗，唯一能帶去下個星系。</dd>
+</dl>
+<h2>存檔</h2>
+<p class="note">進度自動存在這個瀏覽器。換裝置時複製代碼，到另一邊貼上。</p>
+<textarea id="code" aria-label="存檔代碼" spellcheck="false"></textarea>
+<div class="seg"><button class="plain" id="exp">產生並複製</button><button class="plain" id="imp">讀取代碼</button><button class="plain" id="wipe">全部重來</button></div>
+</div>
+<div id="g1" hidden><p class="note" id="lc"></p><div id="logs"></div>
+<button class="plain" id="again">重看開場</button></div>
+</div>
 <div class="pane" id="p3" hidden>
 <h2>躍遷到新星系</h2>
-<p class="note">重置資源、軌道、研究與艦隊，換取暗物質。累計每 1 點永久讓產量 +4%，花掉也不會少。</p>
+<p class="note">恆星快熄了，收起採集門，帶大家去下一顆星。資源、軌道、研究與艦隊會留在原地，換成暗物質。累計每 1 點永久讓產量 +4%，花掉也不會少。</p>
 <b class="big" id="dg">+0</b>
 <p class="note" id="dn"></p>
 <button class="buy wide" id="warp">躍遷</button>
 <h2>暗物質科技</h2>
 <p class="note" id="dm"></p>
 <div id="perks"></div>
-<h2>存檔</h2>
-<p class="note">進度自動存在這個瀏覽器。換裝置時複製代碼，到另一邊貼上。</p>
-<textarea id="code" aria-label="存檔代碼" spellcheck="false"></textarea>
-<div class="seg"><button class="plain" id="exp">產生並複製</button><button class="plain" id="imp">讀取代碼</button><button class="plain" id="wipe">全部重來</button></div>
 </div>
 </div>
 </section>
 </div>
 <style>
-#back{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#071517d9}
-#back[hidden]{display:none}
-#back>div{width:min(340px,100%);background:#183336;border-radius:14px;padding:22px}
-#back h2{margin:0 0 4px;font-size:22px}
+#back,#talk{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#071517d9}
+#back[hidden],#talk[hidden]{display:none}
+#back>div,#talk>div{width:min(340px,100%);background:#183336;border-radius:14px;padding:22px}
+#back h2,#talk h2{margin:0 0 4px;font-size:22px}
 #br{padding:12px 0}
 #br div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
 #br b{font-size:24px}
+#talk p{line-height:1.75;margin:8px 0 14px}#talk .buy small{white-space:normal}#talk .alt{background:#2a4c4f;color:var(--ink)}
 </style>
 <div id="back" role="dialog" aria-labelledby="bh" hidden><div><h2 id="bh">歡迎回來 <span class="ver"></span></h2><p class="note" id="bt"></p><div id="br"></div><p class="note" id="bg"></p><button class="buy wide" id="bk">繼續</button></div></div>
+<div id="talk" role="dialog" aria-labelledby="kt" hidden><div><h2 id="kt"></h2><p id="kp"></p><div id="kb"></div></div></div>
 <div id="toast" role="status"></div>
 
 <script id="core">
-const VER='v1.4'; // 每次更新都要改
+const VER='v1.5'; // 每次更新都要改
 /* 遊戲規則與數值：要調平衡只改這一段 */
 const R=['金屬','晶體','重氫'];
 // r: 產出資源(3=全部) T: 一圈秒數 b: 每圈基礎產量 c: 起始成本 g: 成本成長
 const P=[
-{n:'燼岩',r:0,T:2,b:6,c:[10,0,0],g:1.15,col:['#f0b48a','#8a3f2a'],s:7},
-{n:'霜晶',r:1,T:3.5,b:6,c:[120,0,0],g:1.16,col:['#d8fbff','#3d8f9c'],s:8},
-{n:'赭砂',r:0,T:6,b:130,c:[1500,500,0],g:1.17,col:['#ffd98a','#a8641d'],s:10},
-{n:'碧潮',r:2,T:9,b:90,c:[14000,7000,0],g:1.18,col:['#d9f5a0','#3f7a3c'],s:11},
-{n:'霧環',r:1,T:14,b:4200,c:[4e5,1.5e5,12000],g:1.19,col:['#c4f0ea','#2f7d7a'],s:14,ring:1},
-{n:'赤冠',r:3,T:22,b:9e4,c:[2e7,8e6,8e5],g:1.2,col:['#ffb59c','#a02c22'],s:18,ring:1}];
+{n:'燼岩',d:'離恆星最近的焦黑小星，滿地金屬',r:0,T:2,b:6,c:[10,0,0],g:1.15,col:['#f0b48a','#8a3f2a'],s:7},
+{n:'霜晶',d:'背光面結滿會記事的晶格',r:1,T:3.5,b:6,c:[120,0,0],g:1.16,col:['#d8fbff','#3d8f9c'],s:8},
+{n:'赭砂',d:'沙暴底下有古老的礦脈',r:0,T:6,b:130,c:[1500,500,0],g:1.17,col:['#ffd98a','#a8641d'],s:10},
+{n:'碧潮',d:'整片海都是重氫',r:2,T:9,b:90,c:[14000,7000,0],g:1.18,col:['#d9f5a0','#3f7a3c'],s:11},
+{n:'霧環',d:'冰環裡藏著晶體與雜訊',r:1,T:14,b:4200,c:[4e5,1.5e5,12000],g:1.19,col:['#c4f0ea','#2f7d7a'],s:14,ring:1},
+{n:'赤冠',d:'什麼都有，多得不太自然',r:3,T:22,b:9e4,c:[2e7,8e6,8e5],g:1.2,col:['#ffb59c','#a02c22'],s:18,ring:1}];
 const L=[
 {n:'太陽能陣列',d:'提高電力上限。電力不足時全部軌道變慢',c:[40,12,0],g:1.32},
-{n:'採礦工程',d:'每級產量 ×1.15',c:[600,300,0],g:2.1},
-{n:'推進技術',d:'每級轉速 ×1.08',c:[0,6000,1500],g:2.6},
-{n:'共振學',d:'圈數換來的共振倍率更高',c:[60000,30000,8000],g:4,max:12},
-{n:'核融合',d:'每級電力 ×1.2',c:[2e5,1e5,2e4],g:2.4},
-{n:'導航電腦',d:'每級遠征收穫 ×1.2',c:[1e5,8e4,2e4],g:3,max:20}];
+{n:'採礦工程',d:'一次掛更多貨櫃，每級產量 ×1.15',c:[600,300,0],g:2.1},
+{n:'推進技術',d:'在行星背面裝推進器，每級轉速 ×1.08',c:[0,6000,1500],g:2.6},
+{n:'共振學',d:'讓門更會記軌道，圈數換來的共振更高',c:[60000,30000,8000],g:4,max:12},
+{n:'核融合',d:'借一點恆星的火，每級電力 ×1.2',c:[2e5,1e5,2e4],g:2.4},
+{n:'導航電腦',d:'用晶體推算航道，每級遠征收穫 ×1.2',c:[1e5,8e4,2e4],g:3,max:20}];
 const F=[
-{n:'貨艦',d:'越多載回越多',c:[4000,2000,200],g:1.16},
-{n:'護衛艦',d:'降低遇襲機率',c:[9000,5000,800],g:1.16}];
+{n:'貨艦',d:'載貨回家，越多載回越多',c:[4000,2000,200],g:1.16},
+{n:'護衛艦',d:'嚇阻拾荒團：降低遇襲機率，提高迎戰勝率',c:[9000,5000,800],g:1.16}];
 const X=[
 {n:'小行星帶',t:30,k:1,risk:.08},
 {n:'廢棄船塢',t:300,k:1.15,risk:.25},
@@ -182,11 +208,11 @@ const K=[
 {n:'時間透鏡',d:'每級轉速 ×1.15',c:4,g:3,max:20},
 {n:'先遣隊',d:'躍遷後前 3 條軌道從更高等級開始（每級 +10）',c:5,g:3,max:5},
 {n:'休眠艙',d:'離線收益每級 +10%，累積上限（8 小時）每級 +4 小時',c:3,g:2.5,max:5}];
-const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),f:[0,0],go:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1});
+const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),f:[0,0],go:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1,log:[],unread:0,intro:0,met:[],ev:null,bf:null});
 let S=fresh();
 const resOf=i=>Math.pow(1+S.o[i].n/40,.14+.01*S.lab[3]);
 const reso=()=>P.reduce((a,_,i)=>a*resOf(i),1);
-const prodMul=()=>Math.pow(1.15,S.lab[1])*(1+.04*S.dmT)*reso();
+const prodMul=()=>Math.pow(1.15,S.lab[1])*(1+.04*S.dmT)*reso()*(S.bf&&S.bf.end>Date.now()?2:1);
 const gen=()=>(14+12*S.lab[0]*Math.pow(1.07,S.lab[0]))*Math.pow(1.2,S.lab[4]);
 const need=()=>S.o.reduce((a,o,i)=>a+o.l*(i+1),0);
 const eff=()=>Math.min(1,gen()/Math.max(1,need()));
@@ -205,10 +231,10 @@ function buyLab(i){if(L[i].max&&S.lab[i]>=L[i].max)return false;const c=cost(L[i
 function buyShip(i,want){const n=amount(F[i],S.f[i],want),c=cost(F[i],S.f[i],n);if(!can(c))return false;pay(c);S.f[i]+=n;return true}
 const perkCost=i=>Math.ceil(K[i].c*Math.pow(K[i].g,S.k[i]));
 const dmGain=()=>S.tot<1e7?0:Math.floor(5*Math.pow(S.tot/1e7,.3));
-function warp(){const g=dmGain();if(!g)return 0;const s=fresh();for(const k of['k','goal','trips','buy'])s[k]=S[k];s.dm=S.dm+g;s.dmT=S.dmT+g;s.warps=S.warps+1;for(let i=0;i<3;i++)s.o[i].l=10*s.k[2];s.lab[0]=4*s.k[2];S=s;return g}
+function warp(){const g=dmGain();if(!g)return 0;const s=fresh();for(const k of['k','goal','trips','buy','log','unread','intro','met'])s[k]=S[k];s.dm=S.dm+g;s.dmT=S.dmT+g;s.warps=S.warps+1;for(let i=0;i<3;i++)s.o[i].l=10*s.k[2];s.lab[0]=4*s.k[2];S=s;return g}
 const riskOf=x=>x.risk/(1+S.f[1]/6);
 const haul=x=>rate().map(q=>q*x.t*x.k*.4*Math.log2(1+S.f[0])*Math.pow(1.2,S.lab[5]));
-function claim(rnd=Math.random){const x=X[S.go.x],hit=rnd()<S.go.risk;S.go=null;S.trips++;const h=haul(x).map(a=>a*(hit?.4:1));h.forEach((a,i)=>gain(i,a));let dm=0;if(hit)S.f=S.f.map(n=>n-Math.floor(n*.25));else if(x.dm&&S.warps&&rnd()<x.dm){dm=Math.max(1,Math.round(S.dmT*.03));S.dm+=dm;S.dmT+=dm}return{hit,h,dm,x}}
+function claim(rnd=Math.random){const x=X[S.go.x],hit=rnd()<S.go.risk;S.go=null;S.trips++;const h=haul(x).map(a=>a*(hit?.4:1));h.forEach((a,i)=>gain(i,a));let dm=0;if(hit)S.f=S.f.map(n=>n-Math.floor(n*.25));else if(x.dm&&S.warps&&rnd()<x.dm){dm=Math.max(1,Math.round(S.dmT*.03));S.dm+=dm;S.dmT+=dm}rollEvent(x,rnd);return{hit,h,dm,x}}
 function auto(){if(!S.k[0])return;if(eff()<1||gen()<need()*1.1)buyLab(0);if(eff()>.85)for(let i=5;i>=0;i--)buyOrbit(i,1)}
 function offline(sec){const w=Math.min(sec,(8+4*S.k[3])*3600)*(1+.1*S.k[3]),b=[...S.res];for(let i=0;i<200;i++)tick(w/200);return S.res.map((a,i)=>a-b[i])}
 const G=[
@@ -224,12 +250,111 @@ const G=[
 ['開通「赤冠」',()=>S.o[5].l>0,[5e7,3e7,1e7]],
 ['累計 100 點暗物質',()=>S.dmT>=100,[1e9,5e8,1e8]],
 ['共振倍率達到 ×100',()=>reso()>=100,[1e12,5e11,1e11]]];
+/* 故事與抉擇：要加劇情只改這一段。[id, 標題, 內文, 解鎖條件] */
+const LORE=[
+['gate','為什麼要等一圈','採礦機一直在地表挖，但礦太重，用火箭送會賠掉燃料。所以貨櫃先掛在行星上，等它轉回採集門底下，門用力場把整串貨櫃一次勾走。行星繞一圈，就收一次貨。',()=>S.o[0].l>0],
+['frost','霜晶：會記事的礦','晶體不是石頭，是能儲存狀態的晶格。研究、導航、力場都得靠它運算。技師說，剛挖出來的霜晶裡已經有資料，格式和我們的一模一樣。',()=>S.o[1].l>0],
+['power','電力是門的呼吸','採集門和採礦機吃的是同一條電網。軌道擴得越快，門就越喘；電不夠的時候，整個星系都會慢下來等它。',()=>S.lab[0]>=3],
+['ochre','赭砂上的地基','赭砂的沙暴底下露出一排地基，間距剛好等於我們的採礦機。有人在這裡挖過同樣的礦，用同樣的機器。',()=>S.o[2].l>0],
+['tide','碧潮：燃料','重氫從碧潮的海裡抽出來，是艦隊唯一肯喝的東西。有了它，我們第一次能離開這個星系，去看看是誰先來過。',()=>S.o[3].l>0],
+['reso','門在學習','行星每過一次門，門就把它的軌道記得更準，下一次勾取更省力。工程師叫它共振。六條軌道的共振會互相加乘，像六個人慢慢唱到同一個音。',()=>reso()>=2],
+['fleet','第一艘貨艦','船廠問要不要裝武器。你說先不用。外面的人叫拾荒團，他們沒有恆星，靠攔截別人的貨櫃活著。你開始考慮護衛艦。',()=>S.f[0]>0],
+['trip','外面全是門','艦隊回報：小行星帶裡漂著採集門的殘骸，不是一座，是幾百座。每一座的編號都接在我們這座的前面。',()=>S.trips>0],
+['mist','霧環的廣播','霧環的冰環會反射無線電。把雜訊濾掉後，是一段重複的值班口令。今天早上，你才剛唸過同一段。',()=>S.o[4].l>0],
+['dim','餘燼變暗了','恆星的亮度掉了千分之三。原因不是老化，是我們：門勾走的每一分動能，最後都由恆星買單。守星人手冊最後一頁只有兩個字：躍遷。',()=>S.tot>=1e7],
+['warp','暗物質是什麼','舊恆星熄滅時留下的東西，沒有重量，但帶著整個星系運轉過的記憶。把它裝進新的門，門一開機就比上次熟練。你帶走的不是資源，是經驗。',()=>S.warps>=1],
+['crown','赤冠','最外圈的巨行星同時吐出三種資源，豐沛得不自然。掃描顯示它的核心是一座反應爐。這顆行星是蓋出來的。',()=>S.o[5].l>0],
+['gang','拾荒團的來歷','俘虜的船上掛著守星人的徽章。他們也守過一顆星，只是在該躍遷的那天捨不得走。恆星熄了，門停了，他們就一直漂到現在。',()=>S.warps>=2&&S.trips>=5],
+['hand','你的筆跡','新星系的門上照例有前任留下的維修紀錄。這次你把它跟自己的日誌疊在一起看。字跡完全重合，連寫錯的地方都一樣。',()=>S.warps>=4],
+['loop','編號的意思','編號不是門的序號，是你的。每次躍遷，暗物質都記得一切，只有人會忘。那幾百座殘骸，是你走過的幾百顆恆星。',()=>S.warps>=7],
+['first','第一座門','座標指向最初的星系。那裡的恆星沒有熄，因為沒有人開採過它。門邊留了一張紙條：「如果你讀到這裡，代表我們每次都選擇繼續。下一班也交給你了。」',()=>S.warps>=12]];
+// 遠征抉擇。u = 依航程換算的產量秒數；min = 至少要飛多久的航線才會遇到
+const secs=(u,m=[1,1,1])=>{const q=rate().map((a,i)=>a*u*m[i]);q.forEach((a,i)=>gain(i,a));return'獲得 '+(q.map((a,i)=>a>=1?R[i]+' '+FMT(a):'').filter(Boolean).join('、')||'少量碎屑')};
+const boost=t=>{const n=Date.now();S.bf={end:Math.max(n,S.bf?S.bf.end:0)+t*1e3};return`產量加倍 ${Math.round(t/60)} 分鐘`};
+const fleetAdd=(i,n)=>{S.f[i]+=n;return`獲得 ${n} 艘${F[i].n}`};
+const some=i=>Math.max(1,Math.round(S.f[i]*.1));
+const odds=()=>(S.f[1]+1)/(S.f[1]+4);
+const EV=[
+{id:'toll',t:'拾荒團攔路',d:'三艘拼裝船擋在航道上，頻道裡的聲音很疲倦：「留一點，大家都好過。」',c:[
+ ['交出過路費',()=>'失去現有資源的 8%',()=>{S.res=S.res.map(a=>a*.92);return'他們數都沒數就讓開了。失去 8% 資源'}],
+ ['迎戰',()=>`勝率 ${Math.round(odds()*100)}%，看護衛艦數量`,(u,r)=>{if(r()<odds())return'你拿下了他們的貨艙。'+secs(u*1.6);const n=Math.ceil(S.f[1]*.25);S.f[1]-=n;S.res=S.res.map(a=>a*.92);return`護衛艦撐不住了。損失 ${n} 艘護衛艦和 8% 資源`}]]},
+{id:'gate',t:'漂流的採集門',d:'一座沒有編號的門，力場還亮著，像在等一顆早就不在的行星。',c:[
+ ['拆成材料',()=>'獲得金屬與晶體',u=>'它熄滅的時候很安靜。'+secs(u*1.4,[1,1,0])],
+ ['接上我們的電網',()=>'產量暫時加倍',u=>'兩座門開始同步。'+boost(u*1.5)]]},
+{id:'sleep',min:300,t:'休眠的守星人',d:'救生艙裡的人還活著，制服和你同款。艙外刻著：別叫醒我，除非你需要幫手。',c:[
+ ['叫醒他',()=>'推進技術 +1 級',()=>{S.lab[2]++;return'他看了你很久，然後去修引擎了。推進技術 +1 級'}],
+ ['讓他睡，帶走備用燃料',()=>'獲得大量重氫',u=>'你把艙門重新封好。'+secs(u*3,[0,0,1])]]},
+{id:'sos',t:'求救訊號',d:'一艘難民船的引擎停了，拾荒團正在靠近。',c:[
+ ['派護衛艦掩護',()=>'失去 1 艘護衛艦，獲得貨艦',()=>{S.f[1]--;return'護衛艦沒有回來。難民把船留給了你。'+fleetAdd(0,1+some(0))},()=>S.f[1]>0],
+ ['記下座標，繼續航行',()=>'安全返航，少量資源',u=>'訊號在半小時後停了。'+secs(u*.5)]]},
+{id:'echo',min:300,t:'晶體裡的迴聲',d:'這塊霜晶播放著一段採礦日誌，講的是你還沒做過的改良。',c:[
+ ['照著做',()=>'採礦工程 +1 級',()=>{S.lab[1]++;return'改良有效，像是早就驗證過。採礦工程 +1 級'}],
+ ['賣給路過的商隊',()=>'獲得三種資源',u=>'商隊沒問它在說什麼。'+secs(u*1.3)]]},
+{id:'core',t:'過熱的反應爐',d:'廢船的反應爐還在跑，外殼已經發白。工程師說拆得下來，大概。',c:[
+ ['冒險拆下來',()=>'60% 大豐收，40% 損失四分之一貨艦',(u,r)=>{if(r()<.6)return'拆下來了，沒人說話，然後所有人都在笑。'+secs(u*2.6);const n=Math.floor(S.f[0]*.25);S.f[0]-=n;return`爆炸照亮了整個船塢。損失 ${n} 艘貨艦`}],
+ ['只拿外圍零件',()=>'安全，少量資源',u=>'保守，但大家都在。'+secs(u*.7)]]},
+{id:'field',t:'剛結束的戰場',d:'兩支艦隊同歸於盡，殘骸還帶著餘溫。時間只夠拖走一種船。',c:[
+ ['拖走護衛艦',()=>`護衛艦 +${1+some(1)}`,()=>'砲管還能轉。'+fleetAdd(1,1+some(1))],
+ ['拖走貨艦',()=>`貨艦 +${1+some(0)}`,()=>'貨艙裡還有人的行李，你讓人收好。'+fleetAdd(0,1+some(0))]]}];
+const EVP=[.15,.6,1];
+function rollEvent(x,rnd=Math.random){if(S.met.length&&rnd()>EVP[X.indexOf(x)])return;let a=EV.filter(e=>!(x.t<(e.min||0)));const b=a.filter(e=>!S.met.includes(e.id));if(b.length)a=b;else if(S.met.length)a=a.filter(e=>e.id!==S.met[S.met.length-1]);const e=a[Math.floor(rnd()*a.length)];S.met=S.met.filter(i=>i!==e.id).concat(e.id);S.ev={id:e.id,u:Math.max(60,x.t*.6)}}
+function choose(i,rnd=Math.random){const e=EV.find(e=>e.id===S.ev.id),u=S.ev.u;S.ev=null;return e.c[i][2](u,rnd)}
+function newLore(){const n=LORE.filter(l=>!S.log.includes(l[0])&&l[3]());n.forEach(l=>S.log.push(l[0]));S.unread+=n.length;return n}
+/* 依進度開放：[條件, 沒開放時的提示]。躍遷過就全部開放 */
+const vet=()=>S.warps>0;
+const TABS=[[()=>1],[()=>vet()||S.o[1].l>0,'開通「霜晶」後開放研究'],[()=>vet()||S.o[3].l>0||S.f[0]>0,'開通「碧潮」取得重氫後開放艦隊'],[()=>vet()||S.tot>=1e6,'總產值達 100 萬後開放躍遷'],[()=>1]];
+const LABS=[[()=>1],[()=>1],[()=>vet()||S.o[3].l>0||S.lab[2]>0,'開通碧潮'],[()=>vet()||S.o[2].l>=10||S.lab[3]>0,'赭砂 10 級'],[()=>vet()||S.lab[0]>=8||S.lab[4]>0,'太陽能陣列 8 級'],[()=>vet()||S.trips>0||S.lab[5]>0,'完成一次遠征']];
+/* 目標的做法：[怎麼做, 帶去哪個分頁, 進度 0~1]，順序對應 G */
+G.push(['六條軌道全部 50 級',()=>S.o.every(o=>o.l>=50),[1e13,5e12,1e12]],['累計躍遷 4 次',()=>S.warps>=4,[1e4,5000,500]],['共振倍率達到 ×1,000',()=>reso()>=1000,[1e16,5e15,1e15]],['累計躍遷 7 次',()=>S.warps>=7,[1e4,5000,500]],['累計躍遷 12 次，找到第一座門',()=>S.warps>=12,[1e5,5e4,5e3]]);
+const lg=(a,b)=>Math.log10(Math.max(1,a))/Math.log10(b);
+const GH=[
+['先點星系推行星，存到金屬就按「升級」。等級越高，每次過門收的貨越多。',0,()=>S.o[0].l/5],
+['需要 120 金屬。燼岩先升到 10 級左右會快很多。',0,()=>S.res[0]/120],
+['軌道每升一級都會耗電。電力見底前，先到研究分頁蓋太陽能陣列。',1,()=>S.lab[0]/3],
+['專心升同一條。每滿 25 級，那條軌道的產量直接翻倍，比平均分配划算。',0,()=>Math.max(...S.o.map(o=>o.l))/25],
+['需要 14,000 金屬和 7,000 晶體。先開赭砂補金屬，再升幾級採礦工程。',0,()=>S.res[0]/14000*.5+Math.min(1,S.res[1]/7000)*.5],
+['共振來自累積圈數。開越多軌道、轉越快就越高，「共振學」可以加速。',1,()=>lg(reso(),4)],
+['造 1 艘貨艦，先飛 30 秒的小行星帶。回來後要按「卸貨」。',2,()=>S.f[0]?.5+(S.go?.4:0):0],
+['需要 40 萬金屬、15 萬晶體、1.2 萬重氫。重氫不夠就升碧潮。',0,()=>Math.min(S.res[0]/4e5,S.res[1]/1.5e5,S.res[2]/12000)],
+['總產值到 1,000 萬就能躍遷。建議等到能拿 10 點以上暗物質再走。',3,()=>lg(S.tot,1e7)],
+['需要 2,000 萬金屬、800 萬晶體、80 萬重氫。暗物質加成夠高時會輕鬆很多。',0,()=>Math.min(S.res[0]/2e7,S.res[1]/8e6,S.res[2]/8e5)],
+['繼續躍遷。每次可拿的暗物質超過目前累計的一半，就值得走。',3,()=>S.dmT/100],
+['共振六條相乘，補最弱的那條最有效。把共振學升滿。',1,()=>lg(reso(),100)],
+['用暗物質換「自動擴建」，電力和軌道會自己升。',0,()=>S.o.reduce((a,o)=>a+Math.min(50,o.l),0)/300],
+['躍遷會解開新的航誌。',3,()=>S.warps/4],
+['提高轉速最快：推進技術和時間透鏡。',1,()=>lg(reso(),1000)],
+['繼續前進，編號的秘密快解開了。',3,()=>S.warps/7],
+['座標已經有了，剩下的是路。',3,()=>S.warps/12]];
+/* 現在最值得做的事：[說明, 分頁] */
+function advise(){
+ if(eff()<1)return[`電力只夠 ${Math.floor(eff()*100)}%，全部軌道都在變慢。先升太陽能陣列。`,1];
+ if(S.go&&Date.now()>=S.go.end)return['艦隊回來了，去卸貨。',2];
+ const n=S.o.findIndex((o,i)=>!o.l&&can(P[i].c));if(n>=0)return[`可以開通「${P[n].n}」了，多一條軌道就多一層共振。`,0];
+ if(dmGain()>=Math.max(10,S.dmT*.5))return[`現在躍遷可拿 ${FMT(dmGain())} 點暗物質，值得走了。`,3];
+ if(S.k.some((_,i)=>S.k[i]<K[i].max&&S.dm>=perkCost(i)))return[S.k[0]?'有暗物質可以換科技，花掉不影響永久加成。':'有暗物質可以換科技，優先拿「自動擴建」。',3];
+ const l=[1,2,3,4,5].find(i=>LABS[i][0]()&&!(L[i].max&&S.lab[i]>=L[i].max)&&can(cost(L[i],S.lab[i])));if(l)return[`買得起「${L[l].n}」，研究的加成對所有軌道都有效。`,1];
+ const m=S.o.findIndex(o=>o.l&&o.l%25>=17);if(m>=0)return[`「${P[m].n}」再 ${25-S.o[m].l%25} 級就產量翻倍，先集中升它。`,0];
+ if(gen()<need()*1.1)return['電力快用完了，先備一級太陽能陣列。',1];
+ if(S.f[0]&&!S.go)return['艦隊閒著，派出去跑一趟。',2];
+ return['先存資源，或點星系推行星一把。',0]}
+/* 說明：[標題, 開放條件, 內容(可帶即時數字), 解鎖提示] */
+const HELP=[
+['軌道與升級',()=>1,()=>'每圈收貨量 = 基礎產量 × 等級 × 每 25 級加成 × 總倍率。每滿 25 級再 ×2，所以集中衝到 25、50、75 級最划算。'],
+['離線收益',()=>S.o[1].l>0||vet(),()=>`關掉也照常產出，目前一次最多累積 ${8+4*S.k[3]} 小時。遠征也會照時間走，但升級要回來自己按。`,'開通霜晶'],
+['電力',()=>S.o[1].l>0||vet(),()=>`外圈行星每級更耗電：燼岩 1、霜晶 2，一路到赤冠 6。目前用 ${FMT(need())}，可供應 ${FMT(gen())}。供應不足時，全部軌道按比例變慢。`,'開通霜晶'],
+['採礦工程',()=>S.o[1].l>0||vet(),()=>`每級讓所有軌道產量 ×1.15，會一直相乘。目前 ×${FMT(Math.pow(1.15,S.lab[1]))}。`,'開通霜晶'],
+['共振',()=>reso()>=1.5||vet(),()=>`每條軌道的圈數都會變成自己的倍率，再六條相乘。目前共 ×${FMT(reso())}。轉速不只讓收貨變快，也會推高共振，所以加速很值得。`,'共振到 ×1.5'],
+['重氫與推進',()=>S.o[3].l>0||vet(),()=>`重氫主要用在推進技術、核融合和造艦。推進每級轉速 ×1.08，目前總轉速 ×${speed().toFixed(2)}。`,'開通碧潮'],
+['艦隊與遠征',()=>S.f[0]>0||vet(),()=>`收穫 = 目前產量 × 航程 × 貨艦規模，所以產量越高，同一趟載回越多。護衛艦降低遇襲率，遇襲會損失四分之一艦艇，貨也只剩四成。`,'造出第一艘貨艦'],
+['航途抉擇',()=>S.met.length>0||vet(),()=>`返航時可能遇到事件，航程越長越常見。迎戰勝率看護衛艦，現在是 ${Math.round(odds()*100)}%。有些事件只在 5 分鐘以上的航線出現。`,'完成一次遠征'],
+['躍遷',()=>S.tot>=1e6||vet(),()=>`重置星系換暗物質，累計每 1 點讓產量永久 +4%。目前累計 ${FMT(S.dmT)} 點。可拿的量超過累計的一半，就是不錯的時機。`,'總產值達 100 萬'],
+['暗物質科技',()=>vet(),()=>'花掉暗物質不會減少永久加成，放心用。建議順序：自動擴建、時間透鏡、先遣隊、休眠艙。','完成第一次躍遷']];
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='orbit-era-v1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmt=x=>{if(x<1e4)return x<10&&x%1?x.toFixed(1):Math.floor(x).toLocaleString('en');const u=['','萬','億','兆','京','垓'];const k=Math.floor(Math.log10(x)/4);if(k>5)return x.toExponential(2).replace('+','');const y=x/Math.pow(1e4,k);return(y<10?y.toFixed(2):y<100?y.toFixed(1):Math.floor(y))+u[k]};
-const dur=s=>{s=Math.ceil(s);return s<60?s+' 秒':s<3600?Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':''):Math.floor(s/3600)+' 小時 '+Math.floor(s%3600/60)+' 分'};
+var FMT=fmt;const dur=s=>{s=Math.ceil(s);return s<60?s+' 秒':s<3600?Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':''):Math.floor(s/3600)+' 小時 '+Math.floor(s%3600/60)+' 分'};
 const costTxt=c=>c.map((a,i)=>a?`<small style="${S.res[i]<a?'opacity:.75':''}">${R[i]} ${fmt(a)}</small>`:'').join('');
 const list=a=>a.map((x,i)=>x>=1?R[i]+' '+fmt(x):'').filter(Boolean).join('、');
 const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
@@ -248,8 +373,8 @@ $('ships').innerHTML=F.map((x,i)=>row('f'+i,x.n)).join('');
 $('trips').innerHTML=X.map((x,i)=>row('x'+i,x.n)).join('');
 $('perks').innerHTML=K.map((x,i)=>row('k'+i,x.n)).join('');
 let tab=0;
-const show=n=>{tab=n;for(let i=0;i<4;i++){$('p'+i).hidden=i!==n;$('t'+i).setAttribute('aria-selected',i===n)}$('body').scrollTop=0;draw()};
-for(let i=0;i<4;i++)$('t'+i).onclick=()=>show(i);
+const show=n=>{tab=n;for(let i=0;i<5;i++){$('p'+i).hidden=i!==n;$('t'+i).setAttribute('aria-selected',i===n)}$('body').scrollTop=0;if(n===4)sub(S.unread?1:0);draw()};
+for(let i=0;i<5;i++)$('t'+i).onclick=()=>TABS[i][0]()?show(i):toast(TABS[i][1]);
 for(const b of['n1','n10','nM'])$(b).onclick=()=>{S.buy=+$(b).dataset.n;draw()};
 P.forEach((_,i)=>$('o'+i+'b').onclick=()=>{const was=S.o[i].l;if(buyOrbit(i,S.buy)){if(!was)toast('新軌道：'+P[i].n);draw()}});
 L.forEach((_,i)=>$('l'+i+'b').onclick=()=>{buyLab(i);draw()});
@@ -259,25 +384,28 @@ K.forEach((x,i)=>$('k'+i+'b').onclick=()=>{const c=perkCost(i);if(S.dm<c||S.k[i]
 $('claim').onclick=()=>{if(!S.go||Date.now()<S.go.end)return;const r=claim();$('log').textContent=(r.hit?`${r.x.n}：途中遇襲，損失約四分之一艦艇，搶救回 `:`${r.x.n}：平安返航，載回 `)+(list(r.h)||'少量碎屑')+(r.dm?`，還有暗物質 ${r.dm}`:'');save();draw()};
 let arm={};
 const twice=(id,label,fn)=>{const b=$(id);b.onclick=()=>{if(arm[id]){clearTimeout(arm[id]);arm[id]=0;fn()}else arm[id]=setTimeout(()=>{arm[id]=0;b.textContent=label;draw()},3e3),b.textContent='再按一次確認';draw()}};
-twice('warp','躍遷',()=>{const g=warp();$('warp').textContent='躍遷';if(g){flash=1;toast(`抵達新星系，暗物質 +${g}`);save();show(3)}});
+twice('warp','躍遷',()=>{const g=warp();$('warp').textContent='躍遷';if(g){flash=1;had=null;toast(`抵達新星系，暗物質 +${g}`);save();show(3)}});
 twice('wipe','全部重來',()=>{S=fresh();save();$('wipe').textContent='全部重來';show(0)});
 $('exp').onclick=()=>{save();$('code').value=btoa(JSON.stringify(S));$('code').select();navigator.clipboard?.writeText($('code').value).then(()=>toast('已複製存檔代碼')).catch(()=>toast('請手動複製框內代碼'))};
 $('imp').onclick=()=>{try{const d=JSON.parse(atob($('code').value.trim()));if(!valid(d))throw 0;adopt(d);seen=Date.now();save();toast('已讀取存檔');show(0)}catch(e){toast('代碼不完整，請重新複製')}};
+$('gq').onclick=()=>{const g=G[S.goal],h=GH[S.goal];if(!g||g[1]())return;const to=TABS[h[1]][0]()?h[1]:0;talk(g[0],h[0],[['帶我去','獎勵 '+list(g[2]),0,()=>{hush();show(to)}],['知道了','',0,hush]])};
 $('gb').onclick=()=>{const g=G[S.goal];if(g&&g[1]()){g[2].forEach((a,i)=>S.res[i]+=a);S.goal++;toast('獲得 '+list(g[2]));save();draw()}};
 
 function draw(){
+ for(let i=1;i<4;i++){const c=TABS[i][0]();$('t'+i).style.opacity=c?1:.4;$('t'+i).setAttribute('aria-disabled',!c)}
  const q=rate(),e=eff();
  for(let i=0;i<3;i++){set($('r'+i),fmt(S.res[i]));set($('q'+i),'+'+fmt(q[i])+'/秒')}
  set($('pw'),fmt(gen()-need()));$('pw').style.color=e<1?'var(--hot)':'';set($('pe'),e<1?'效率 '+Math.floor(e*100)+'%':'剩餘');
+ const bl=S.bf?(S.bf.end-Date.now())/1e3:0;set($('bx'),bl>0?'產量加倍 '+dur(bl):'');
  set($('rm'),'×'+(reso()<100?reso().toFixed(2):fmt(reso())));
- const g=G[S.goal];set($('gt'),g?(g[1]()?'完成：':'目標：')+g[0]:'目標全數達成，繼續往更遠的星系躍遷');$('gb').hidden=!(g&&g[1]());
+ const g=G[S.goal];const ok=g&&g[1](),gh=GH[S.goal];set($('gt'),g?(ok?'完成：':'目標：')+g[0]:'目標全數達成');set($('gh'),ok?'領獎後看下一步':gh?'點這裡看怎麼做':advise()[0]);$('gp').style.width=(ok||!gh?1:Math.min(1,Math.max(0,gh[2]())))*100+'%';$('gb').hidden=!(g&&g[1]());
  if(tab===0||tab===2)for(const b of['n1','n10','nM'])$(b).setAttribute('aria-pressed',S.buy===+$(b).dataset.n);
  if(tab===0)P.forEach((p,i)=>{const o=S.o[i],id='o'+i;$(id).hidden=i>0&&!S.o[i-1].l&&!o.l;if($(id).hidden)return;
   const n=o.l?amount(p,o.l,S.buy):1,c=cost(p,o.l,n),r=p.r<3?R[p.r]:'三種資源';
   set($(id+'l'),o.l?o.l+' 級':'');
-  set($(id+'d'),o.l?`每圈 ${r} ${fmt(lap(i))}，共振 ×${resOf(i).toFixed(2)}<br>${25-o.l%25} 級後產量翻倍`:`開採${r}，每級耗電 ${i+1}`);
+  set($(id+'d'),o.l?`每圈 ${r} ${fmt(lap(i))}，共振 ×${resOf(i).toFixed(2)}<br>${25-o.l%25} 級後產量翻倍`:`${P[i].d}<br>產出${r}，每級耗電 ${i+1}`);
   set($(id+'b'),(o.l?'升 '+n+' 級':'開通')+costTxt(c));$(id+'b').disabled=!can(c)});
- if(tab===1)L.forEach((x,i)=>{const id='l'+i,mx=x.max&&S.lab[i]>=x.max,c=cost(x,S.lab[i]);set($(id+'l'),S.lab[i]+' 級');set($(id+'d'),i?x.d:`${x.d}<br>目前 ${fmt(need())} / ${fmt(gen())}`);set($(id+'b'),mx?'已滿級':'升級'+costTxt(c));$(id+'b').disabled=mx||!can(c)});
+ if(tab===1)L.forEach((x,i)=>{const id='l'+i,op=LABS[i][0]();if(!op){set($(id+'l'),'');set($(id+'d'),'尚未開放');set($(id+'b'),'需要<small>'+LABS[i][1]+'</small>');$(id+'b').disabled=true;return}const mx=x.max&&S.lab[i]>=x.max,c=cost(x,S.lab[i]);set($(id+'l'),S.lab[i]+' 級');set($(id+'d'),i?x.d:`${x.d}<br>目前 ${fmt(need())} / ${fmt(gen())}`);set($(id+'b'),mx?'已滿級':'升級'+costTxt(c));$(id+'b').disabled=mx||!can(c)});
  if(tab===2){F.forEach((x,i)=>{const id='f'+i,n=amount(x,S.f[i],S.buy),c=cost(x,S.f[i],n);set($(id+'l'),S.f[i]+' 艘');set($(id+'d'),x.d);set($(id+'b'),'建造 '+n+costTxt(c));$(id+'b').disabled=!can(c)});
   $('going').hidden=!S.go;$('trips').hidden=!!S.go;
   if(S.go){const x=X[S.go.x],l=(S.go.end-Date.now())/1e3;set($('gtxt'),l>0?`前往${x.n}，${dur(l)}後返航`:`艦隊已從${x.n}返航`);$('gbar').style.width=Math.min(100,100-l/x.t*100)+'%';$('claim').disabled=l>0}
@@ -286,6 +414,28 @@ function draw(){
   set($('dm'),`可用 ${fmt(S.dm)}，累計 ${fmt(S.dmT)}`);
   K.forEach((x,i)=>{const id='k'+i,mx=S.k[i]>=x.max,c=perkCost(i);set($(id+'l'),S.k[i]+'/'+x.max);set($(id+'d'),x.d);set($(id+'b'),mx?'已滿級':'取得<small>暗物質 '+fmt(c)+'</small>');$(id+'b').disabled=mx||S.dm<c})}
 }
+
+let page=0;const sub=n=>{page=n;$('g0').hidden=n!==0;$('g1').hidden=n!==1;$('b0').setAttribute('aria-pressed',!n);$('b1').setAttribute('aria-pressed',!!n);if(n){S.unread=0;book()}else guide()};
+$('b0').onclick=()=>sub(0);$('b1').onclick=()=>sub(1);$('adb').onclick=()=>show(advise()[1]);
+function guide(){$('ad').textContent=advise()[0];
+ const m=[['採礦工程',Math.pow(1.15,S.lab[1])],['共振',reso()],['暗物質',1+.04*S.dmT],['轉速',speed()]],top=Math.max(1,...m.map(x=>Math.log10(Math.max(1,x[1]))));
+ set($('mul'),m.map(([n,v])=>`<div class="mu"><span>${n}</span><i><i style="width:${Math.max(2,Math.log10(Math.max(1,v))/top*100)}%"></i></i><b>×${v<100?v.toFixed(2):fmt(v)}</b></div>`).join('')+'<p class="note">四項相乘就是總加成，升最短的那條通常最便宜。</p>');
+ const open=HELP.filter(h=>h[1]()),next=HELP.find(h=>!h[1]());
+ set($('help'),open.map(h=>`<article><h3>${h[0]}</h3><p>${h[2]()}</p></article>`).join('')+(next?`<p class="note">下一篇說明在「${next[3]}」後開放，還有 ${HELP.length-open.length} 篇。</p>`:''))}
+let had=null;
+function unlocks(){const now=[...TABS.slice(1,4).map((t,i)=>t[0]()?['研究','艦隊','躍遷'][i]+'分頁':''),...LABS.map((t,i)=>t[0]()&&TABS[1][0]()?'研究「'+L[i].n+'」':'')].filter(Boolean);if(had){const n=now.filter(x=>!had.includes(x));if(n.length)toast('已開放：'+n.slice(0,2).join('、')+(n.length>2?` 等 ${n.length} 項`:''))}had=now}
+/* 故事與抉擇 */
+let born=0;const talk=(t,p,btns)=>{$('kt').textContent=t;$('kp').textContent=p;$('kb').innerHTML=btns.map((b,i)=>`<button class="buy wide${i?' alt':''}" id="kb${i}"${b[2]?' disabled':''}>${b[0]}${b[1]?`<small>${b[1]}</small>`:''}</button>`).join('');btns.forEach((b,i)=>$('kb'+i).onclick=()=>{if(performance.now()-born>500)b[3]()});born=performance.now();$('talk').hidden=false};
+const hush=()=>{$('talk').hidden=true};
+const INTRO=[['值班第一天','恆星「餘燼」還能燒很久，但不夠久。你是新上任的守星人，任務是在它熄滅以前，把整個星系的資源搬走，帶大家去下一顆星。'],
+['那道光是採集門','行星太重，搬不動。所以採礦機在地表不停地挖，把貨櫃掛在行星上，等它轉回正上方的採集門，門一次把貨勾走。轉一圈，收一次貨。'],
+['你能做的事','點星系會引爆一陣恆星風，把行星往前推。升級軌道、顧好電力，再派艦隊出去看看。前任守星人沒有留下名字，只留下一座還開著的門。']];
+const intro=(i=0)=>talk(...INTRO[i],[[i<2?'繼續':'開始值班','',0,()=>{if(i<2)intro(i+1);else{S.intro=1;hush();save()}}]]);
+$('again').onclick=()=>intro();
+const ask=()=>{const e=EV.find(e=>e.id===S.ev.id);if(!e){S.ev=null;return}talk(e.t,e.d,e.c.map((c,i)=>[c[0],c[1]()+(c[3]&&!c[3]()?'（沒有護衛艦）':''),c[3]&&!c[3](),()=>{const m=choose(i);save();draw();talk(e.t,m,[['繼續航行','',0,hush]])}]))};
+const book=()=>{$('lc').textContent=`已找到 ${S.log.length} / ${LORE.length} 則`;$('logs').innerHTML=LORE.filter(l=>S.log.includes(l[0])).reverse().map(l=>`<article><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('')};
+function story(){unlocks();if(tab===4&&!page)guide();const n=newLore();if(n.length){toast(n.length>1?`航誌新增 ${n.length} 則`:'航誌：'+n[0][1]);if(tab===4&&page)sub(1)}
+ $('dot').hidden=!S.unread;if($('talk').hidden&&$('back').hidden){if(!S.intro)intro();else if(S.ev)ask()}}
 
 /* 星圖 */
 const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,bgc=null,fx=[],flash=0,pulse=0;
@@ -303,7 +453,16 @@ function planet(i,x,y,k){const p=P[i],r=p.s*k;
  if(p.ring){g.strokeStyle=p.col[0]+'aa';g.lineWidth=r*.28;g.beginPath();g.ellipse(x,y,r*1.75,r*.55,-.35,Math.PI,Math.PI*2);g.stroke()}
  const q=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);q.addColorStop(0,p.col[0]);q.addColorStop(1,p.col[1]);g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();
  if(p.ring){g.beginPath();g.ellipse(x,y,r*1.75,r*.55,-.35,0,Math.PI);g.stroke()}}
+// 採集門：正上方的光柱，貨櫃過門後沿著它送進恆星邊的守星站
+const glow=P.map(()=>0);let cargo=[];
+function gates(dt,cx,cy,k,v){const n=S.o.reduce((a,o,i)=>o.l?i:a,-1);if(n<0)return;const top=cy-geo(n)[1];
+ const q=g.createLinearGradient(0,top-12,0,cy);q.addColorStop(0,'#ffe0a600');q.addColorStop(.15,'#ffe0a655');q.addColorStop(1,'#ffe0a622');g.fillStyle=q;g.fillRect(cx-3*k,top-12,6*k,cy-top+12);
+ for(let i=0;i<=n;i++){if(!S.o[i].l)continue;const y=cy-geo(i)[1],w=(P[i].s+7)*k;glow[i]=v/P[i].T>4?1:Math.max(0,glow[i]-dt*2.2);
+  g.strokeStyle='#ffe0a6';g.globalAlpha=.45+.55*glow[i];g.lineWidth=(1.5+glow[i]*1.5)*k;g.lineCap='round';
+  for(const d of[-1,1]){g.beginPath();g.moveTo(cx+d*w*.6,y-w*.75);g.lineTo(cx+d*w,y-w*.4);g.lineTo(cx+d*w,y+w*.4);g.lineTo(cx+d*w*.6,y+w*.75);g.stroke()}}
+ g.globalAlpha=1;cargo=cargo.filter(c=>(c.y+=dt*170)<cy-16*k);for(const c of cargo){g.fillStyle=c.c;g.fillRect(cx-2.5*k,c.y-3.5*k,5*k,7*k)}}
 function paint(dt){if(!W||!H||!bgc)return;g.drawImage(bgc,0,0,W,H);const v=speed(),k=Math.max(.62,Math.min(1.25,Math.min(W/1.5,H)/330)),cx=W/2,cy=H/2+4;
+ gates(dt,cx,cy,k,v);
  P.forEach((p,i)=>{const o=S.o[i],[a,b]=geo(i),fast=o.l?v/p.T:0;
   g.lineWidth=1;g.strokeStyle=o.l?'#ffffff2e':'#ffffff12';g.setLineDash(o.l?[]:[3,6]);g.beginPath();g.ellipse(cx,cy,a,b,0,0,7);g.stroke();g.setLineDash([]);
   if(!o.l)return;
@@ -316,7 +475,7 @@ function paint(dt){if(!W||!H||!bgc)return;g.drawImage(bgc,0,0,W,H);const v=speed
  fx=fx.filter(f=>(f.a-=dt*1.1)>0);for(const f of fx){g.globalAlpha=Math.min(1,f.a*1.6);g.fillStyle=f.c;g.fillText(f.s,f.x,f.y-(calm?14:(1-f.a)*26+10))}g.globalAlpha=1;
  if(flash>0){g.fillStyle=`rgba(255,240,214,${calm?0:flash})`;g.fillRect(0,0,W,H);flash-=dt*.8}}
 const popAt=[];
-const onLap=(i,a)=>{const n=performance.now();if(n-(popAt[i]||0)<900||fx.length>14)return;popAt[i]=n;const[x,y]=pos(i,0);fx.push({x:x+(i%2?26:-26),y:y+10,s:'+'+fmt(a),c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r],a:1})};
+const onLap=(i,a)=>{glow[i]=1;if(!calm&&cargo.length<14)cargo.push({y:H/2+4-geo(i)[1],c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r]});const n=performance.now();if(n-(popAt[i]||0)<900||fx.length>14)return;popAt[i]=n;const[x,y]=pos(i,0);fx.push({x:x+(i%2?26:-26),y:y+10,s:'+'+fmt(a),c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r],a:1})};
 cv.onpointerdown=()=>{tick(.4,onLap);pulse=1;$('hint').hidden=true};
 
 /* 擋掉 iOS 連點放大：第二下起取消瀏覽器預設動作，按鈕改由程式觸發 */
@@ -334,7 +493,7 @@ function settle(now){const s=(now-seen)/1e3;seen=now;if(s<1||!need())return;cons
  $('br').innerHTML=d.map((x,i)=>x>=1?`<div>${R[i]}<b style="color:var(--${'mcd'[i]})">+${fmt(x)}</b></div>`:'').join('');
  $('bg').textContent=S.go&&now>=S.go.end?'艦隊也回來了，到「艦隊」分頁卸貨。':'';$('back').hidden=false;save();draw()}
 $('bk').onclick=()=>{$('back').hidden=true};
-function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;tick(dt,onLap)};paint(dt);acc+=dt;sv+=dt;au+=dt;if(au>1){au=0;auto()}if(acc>.2){acc=0;draw()}if(sv>8){sv=0;save()}requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;tick(dt,onLap)};paint(dt);acc+=dt;sv+=dt;au+=dt;if(au>1){au=0;auto();story()}if(acc>.2){acc=0;draw()}if(sv>8){sv=0;save()}requestAnimationFrame(frame)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else draw()});
 addEventListener('pagehide',save);
 function start(d){let s=d&&valid(d.S)?d.S:null;if(!s)try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l))s=l}catch(e){}if(s){adopt(s);seen=Math.min(S.t,Date.now())}show(d&&d.tab|0);requestAnimationFrame(frame)}
