@@ -57,7 +57,7 @@ p{margin:0}
 </style>
 <section id="sky">
 <canvas id="cv" role="img" aria-label="行星繞行恆星的軌道圖，點一下可推動所有行星"></canvas>
-<h1>星環紀元 <span class="ver"></span></h1>
+<div id="hd"><h1>星環紀元 <span class="ver" id="v0"></span></h1><button id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><i id="gd" hidden></i></button></div>
 <div id="reso">共振倍率<b id="rm">×1</b><span id="bx" style="color:var(--hot)"></span></div>
 <p id="hint">點星系，用恆星風推行星一把</p>
 </section>
@@ -96,6 +96,23 @@ textarea{width:100%;height:76px;font:16px monospace;background:var(--bg);color:v
 #dot{position:absolute;top:10px;right:calc(50% - 26px);width:8px;height:8px;border-radius:50%;background:var(--hot)}#dot[hidden]{display:none}
 article{padding:12px 0;border-bottom:1px solid var(--line)}article h3{margin:0 0 4px;font-size:16px;color:var(--sun)}article p{font-size:15px;line-height:1.7}
 dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 0 18px;font-size:15px}dt{font-weight:700}dd{margin:0;color:var(--dim)}
+
+#hd{position:absolute;left:14px;top:0;height:44px;display:flex;align-items:center;gap:2px;pointer-events:none}
+#hd h1{position:static!important}
+#gear{pointer-events:auto;position:relative;width:44px;height:44px;background:none;padding:11px;color:var(--dim)}#gear svg{display:block;width:22px;height:22px}
+#gd{position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--hot)}#gd[hidden]{display:none}
+.buy{position:relative;overflow:hidden}
+.buy.hit{animation:pop .24s}.buy.hit::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#fff9 50%,#fff0 70%);animation:shine .35s forwards}
+@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.05)}}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.row{position:relative}.row b{display:inline-block}.bump{animation:bump .3s;color:var(--sun)}@keyframes bump{40%{transform:scale(1.35)}}
+.fly{position:absolute;right:4px;top:-4px;padding:2px 10px;border-radius:12px;background:var(--sun);color:#1c1608;font-size:14px;font-weight:700;pointer-events:none;z-index:2;animation:fly .9s forwards}@keyframes fly{0%{transform:translateY(12px);opacity:0}20%,70%{transform:none;opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.p25{display:block;height:4px;border-radius:2px;background:#1d3639;overflow:hidden;margin-top:5px}.p25 i{display:block;height:100%;background:var(--dim);transition:width .2s}.p25.near i{background:var(--sun);animation:near .8s infinite alternate}@keyframes near{to{opacity:.45}}
+#aub{flex-wrap:wrap}#aub[hidden]{display:none}#aub .ob{width:44px;padding:8px;background:none}#aub .ob span{display:block;width:28px;height:28px}#aub .ob[aria-pressed=false]{opacity:.28}#aub .ob[aria-pressed=true]{background:#1d3639}
+#set{position:fixed;inset:0;background:var(--deck);overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,0px) 16px calc(24px + env(safe-area-inset-bottom,0px))}#set[hidden]{display:none}
+#set>div{max-width:560px;margin:auto}#set header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;position:sticky;top:0;background:var(--deck);z-index:3}#set header h2{margin:0;font-size:24px}
+.opt{padding:12px 0;border-bottom:1px solid var(--line)}.opt p{font-size:14px;color:var(--dim)}.opt .seg{padding:8px 0 0;flex-wrap:wrap}
+#stat dl{grid-template-columns:8em minmax(0,1fr)}
+@media(max-width:359px){.lab{display:none}}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#10201f;padding:10px 16px;border-radius:8px;font-size:15px;width:max-content;max-width:88vw;opacity:0;transition:opacity .25s;pointer-events:none}
 #toast.on{opacity:1}
 @media(max-width:819px) and (max-height:620px) and (orientation:portrait){
@@ -117,7 +134,8 @@ dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 
 </div>
 <div id="body">
 <div class="pane" id="p0">
-<div class="seg">一次升級 <button id="n1" data-n="1">1</button><button id="n10" data-n="10">10</button><button id="nM" data-n="999">最大</button></div>
+<div class="seg"><span class="lab">一次升級</span> <button id="n1" data-n="1">1</button><button id="n10" data-n="10">10</button><button id="n25" data-n="25">到 25</button><button id="nM" data-n="999">最大</button></div>
+<div class="seg" id="aub" hidden></div>
 <div id="orbits"></div>
 </div>
 <div class="pane" id="p1" hidden><div id="labs"></div></div>
@@ -142,10 +160,6 @@ dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 
 <dt>電力</dt><dd>呼吸。不能存，只看供需；不夠時整個星系變慢。</dd>
 <dt style="color:var(--sun)">暗物質</dt><dd>記憶。恆星熄滅後留下的經驗，唯一能帶去下個星系。</dd>
 </dl>
-<h2>存檔</h2>
-<p class="note">進度自動存在這個瀏覽器。換裝置時複製代碼，到另一邊貼上。</p>
-<textarea id="code" aria-label="存檔代碼" spellcheck="false"></textarea>
-<div class="seg"><button class="plain" id="exp">產生並複製</button><button class="plain" id="imp">讀取代碼</button><button class="plain" id="wipe">全部重來</button></div>
 </div>
 <div id="g1" hidden><p class="note" id="lc"></p><div id="logs"></div>
 <button class="plain" id="again">重看開場</button></div>
@@ -174,11 +188,21 @@ dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 
 #talk p{line-height:1.75;margin:8px 0 14px}#talk .buy small{white-space:normal}#talk .alt{background:#2a4c4f;color:var(--ink)}
 </style>
 <div id="back" role="dialog" aria-labelledby="bh" hidden><div><h2 id="bh">歡迎回來 <span class="ver"></span></h2><p class="note" id="bt"></p><div id="br"></div><p class="note" id="bg"></p><button class="buy wide" id="bk">繼續</button></div></div>
+<div id="set" role="dialog" aria-labelledby="sh" hidden><div>
+<header><h2 id="sh">設定 <span class="ver"></span></h2><button class="plain" id="sx">完成</button></header>
+<div id="opts"></div>
+<h2>統計</h2><div id="stat"></div>
+<h2>存檔</h2>
+<p class="note">進度自動存在這個瀏覽器。清掉網站資料會一起消失，請偶爾備份。換裝置時把代碼貼到另一邊。</p><p class="note" id="bkt"></p>
+<textarea id="code" aria-label="存檔代碼" spellcheck="false"></textarea>
+<div class="seg"><button class="plain" id="exp">產生並複製</button><button class="plain" id="imp">讀取代碼</button><button class="plain" id="wipe">全部重來</button></div>
+
+</div></div>
 <div id="talk" role="dialog" aria-labelledby="kt" hidden><div><h2 id="kt"></h2><p id="kp"></p><div id="kb"></div></div></div>
 <div id="toast" role="status"></div>
 
 <script id="core">
-const VER='v1.5'; // 每次更新都要改
+const VER='v1.6'; // 每次更新都要改
 /* 遊戲規則與數值：要調平衡只改這一段 */
 const R=['金屬','晶體','重氫'];
 // r: 產出資源(3=全部) T: 一圈秒數 b: 每圈基礎產量 c: 起始成本 g: 成本成長
@@ -208,7 +232,7 @@ const K=[
 {n:'時間透鏡',d:'每級轉速 ×1.15',c:4,g:3,max:20},
 {n:'先遣隊',d:'躍遷後前 3 條軌道從更高等級開始（每級 +10）',c:5,g:3,max:5},
 {n:'休眠艙',d:'離線收益每級 +10%，累積上限（8 小時）每級 +4 小時',c:3,g:2.5,max:5}];
-const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),f:[0,0],go:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1,log:[],unread:0,intro:0,met:[],ev:null,bf:null});
+const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),f:[0,0],go:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1,log:[],unread:0,intro:0,met:[],ev:null,bf:null,cfg:{eco:'auto',unit:'zh',snd:0,wake:0,skip:0},auOn:1,au:P.map(()=>1),bk:Date.now(),st:{play:0,best:0,at:Date.now(),runs:[]}});
 let S=fresh();
 const resOf=i=>Math.pow(1+S.o[i].n/40,.14+.01*S.lab[3]);
 const reso=()=>P.reduce((a,_,i)=>a*resOf(i),1);
@@ -225,17 +249,17 @@ function tick(dt,onLap){const m=prodMul(),v=speed();P.forEach((p,i)=>{const o=S.
 const cost=(x,l,n=1)=>x.c.map(c=>Math.ceil(c*Math.pow(x.g,l)*(x.g===1?n:(Math.pow(x.g,n)-1)/(x.g-1))));
 const can=c=>c.every((a,i)=>S.res[i]>=a);
 const pay=c=>c.forEach((a,i)=>S.res[i]-=a);
-function amount(x,l,want){if(want<999)return want;let n=1;while(n<500&&can(cost(x,l,n+1)))n++;return n}
+function amount(x,l,want){if(want===25)return 25-l%25;if(want<999)return want;let n=1;while(n<500&&can(cost(x,l,n+1)))n++;return n}
 function buyOrbit(i,want){const o=S.o[i],n=o.l?amount(P[i],o.l,want):1,c=cost(P[i],o.l,n);if(!can(c))return false;pay(c);o.l+=n;return true}
 function buyLab(i){if(L[i].max&&S.lab[i]>=L[i].max)return false;const c=cost(L[i],S.lab[i]);if(!can(c))return false;pay(c);S.lab[i]++;return true}
 function buyShip(i,want){const n=amount(F[i],S.f[i],want),c=cost(F[i],S.f[i],n);if(!can(c))return false;pay(c);S.f[i]+=n;return true}
 const perkCost=i=>Math.ceil(K[i].c*Math.pow(K[i].g,S.k[i]));
 const dmGain=()=>S.tot<1e7?0:Math.floor(5*Math.pow(S.tot/1e7,.3));
-function warp(){const g=dmGain();if(!g)return 0;const s=fresh();for(const k of['k','goal','trips','buy','log','unread','intro','met'])s[k]=S[k];s.dm=S.dm+g;s.dmT=S.dmT+g;s.warps=S.warps+1;for(let i=0;i<3;i++)s.o[i].l=10*s.k[2];s.lab[0]=4*s.k[2];S=s;return g}
+function warp(){const g=dmGain();if(!g)return 0;const s=fresh();for(const k of['k','goal','trips','buy','log','unread','intro','met','cfg','auOn','au','bk'])s[k]=S[k];s.dm=S.dm+g;s.dmT=S.dmT+g;s.warps=S.warps+1;s.st={...S.st,at:Date.now(),runs:[...S.st.runs,{n:s.warps,s:Math.round((Date.now()-S.st.at)/1e3),g}].slice(-10)};for(let i=0;i<3;i++)s.o[i].l=10*s.k[2];s.lab[0]=4*s.k[2];S=s;return g}
 const riskOf=x=>x.risk/(1+S.f[1]/6);
 const haul=x=>rate().map(q=>q*x.t*x.k*.4*Math.log2(1+S.f[0])*Math.pow(1.2,S.lab[5]));
 function claim(rnd=Math.random){const x=X[S.go.x],hit=rnd()<S.go.risk;S.go=null;S.trips++;const h=haul(x).map(a=>a*(hit?.4:1));h.forEach((a,i)=>gain(i,a));let dm=0;if(hit)S.f=S.f.map(n=>n-Math.floor(n*.25));else if(x.dm&&S.warps&&rnd()<x.dm){dm=Math.max(1,Math.round(S.dmT*.03));S.dm+=dm;S.dmT+=dm}rollEvent(x,rnd);return{hit,h,dm,x}}
-function auto(){if(!S.k[0])return;if(eff()<1||gen()<need()*1.1)buyLab(0);if(eff()>.85)for(let i=5;i>=0;i--)buyOrbit(i,1)}
+function auto(){if(!S.k[0]||!S.auOn)return;if(eff()<1||gen()<need()*1.1)buyLab(0);if(eff()>.85)for(let i=5;i>=0;i--)if(S.au[i])buyOrbit(i,1)}
 function offline(sec){const w=Math.min(sec,(8+4*S.k[3])*3600)*(1+.1*S.k[3]),b=[...S.res];for(let i=0;i<200;i++)tick(w/200);return S.res.map((a,i)=>a-b[i])}
 const G=[
 ['把燼岩升到 5 級',()=>S.o[0].l>=5,[80,0,0]],
@@ -353,7 +377,7 @@ const HELP=[
 <script>
 {
 const $=i=>document.getElementById(i),KEY='orbit-era-v1',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const fmt=x=>{if(x<1e4)return x<10&&x%1?x.toFixed(1):Math.floor(x).toLocaleString('en');const u=['','萬','億','兆','京','垓'];const k=Math.floor(Math.log10(x)/4);if(k>5)return x.toExponential(2).replace('+','');const y=x/Math.pow(1e4,k);return(y<10?y.toFixed(2):y<100?y.toFixed(1):Math.floor(y))+u[k]};
+const fmt=x=>{if(x<1e4)return x<10&&x%1?x.toFixed(1):Math.floor(x).toLocaleString('en');const m=S.cfg.unit;if(m==='sci')return x.toExponential(2).replace('+','');if(m==='km'){const u=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'],k=Math.floor(Math.log10(x)/3+1e-9);if(k>11)return x.toExponential(2).replace('+','');const y=x/Math.pow(1e3,k);return(y<10?y.toFixed(2):y<100?y.toFixed(1):Math.floor(y))+u[k]}const u=['','萬','億','兆','京','垓'];const k=Math.floor(Math.log10(x)/4);if(k>5)return x.toExponential(2).replace('+','');const y=x/Math.pow(1e4,k);return(y<10?y.toFixed(2):y<100?y.toFixed(1):Math.floor(y))+u[k]};
 var FMT=fmt;const dur=s=>{s=Math.ceil(s);return s<60?s+' 秒':s<3600?Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':''):Math.floor(s/3600)+' 小時 '+Math.floor(s%3600/60)+' 分'};
 const costTxt=c=>c.map((a,i)=>a?`<small style="${S.res[i]<a?'opacity:.75':''}">${R[i]} ${fmt(a)}</small>`:'').join('');
 const list=a=>a.map((x,i)=>x>=1?R[i]+' '+fmt(x):'').filter(Boolean).join('、');
@@ -362,11 +386,11 @@ let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');c
 let seen=Date.now(); // 已結算到的時間點，存檔以它為準才不會漏算
 const save=()=>{S.t=seen;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const valid=d=>d&&d.v===1&&Array.isArray(d.res)&&Array.isArray(d.o)&&d.o.length===P.length&&[...d.res,d.tot,d.dm,d.dmT,d.t,...d.o.flatMap(o=>[o.l,o.p,o.n])].every(Number.isFinite);
-const adopt=d=>{const f=fresh();S=Object.assign(f,d);if(S.go&&!X[S.go.x])S.go=null};
+const adopt=d=>{const f=fresh(),c={...f.cfg,...d.cfg},st={...f.st,...d.st};S=Object.assign(f,d);S.cfg=c;S.st=st;if(S.go&&!X[S.go.x])S.go=null};
 
 document.querySelectorAll('.ver').forEach(e=>e.textContent=VER);
 /* 面板 */
-const row=(id,t,orb)=>`<div class="row${orb?'':' nx'}" id="${id}">${orb||''}<div><strong>${t}</strong> <b id="${id}l"></b><p id="${id}d"></p></div><button class="buy" id="${id}b"></button></div>`;
+const row=(id,t,orb)=>`<div class="row${orb?'':' nx'}" id="${id}">${orb||''}<div><strong>${t}</strong> <b id="${id}l"></b><p id="${id}d"></p>${orb?`<i class="p25" id="${id}p"><i></i></i>`:''}</div><button class="buy" id="${id}b"></button></div>`;
 $('orbits').innerHTML=P.map((p,i)=>row('o'+i,p.n,`<span class="orb" style="background:radial-gradient(circle at 32% 30%,${p.col[0]},${p.col[1]} 75%)"></span>`)).join('');
 $('labs').innerHTML=L.map((x,i)=>row('l'+i,x.n)).join('');
 $('ships').innerHTML=F.map((x,i)=>row('f'+i,x.n)).join('');
@@ -375,19 +399,20 @@ $('perks').innerHTML=K.map((x,i)=>row('k'+i,x.n)).join('');
 let tab=0;
 const show=n=>{tab=n;for(let i=0;i<5;i++){$('p'+i).hidden=i!==n;$('t'+i).setAttribute('aria-selected',i===n)}$('body').scrollTop=0;if(n===4)sub(S.unread?1:0);draw()};
 for(let i=0;i<5;i++)$('t'+i).onclick=()=>TABS[i][0]()?show(i):toast(TABS[i][1]);
-for(const b of['n1','n10','nM'])$(b).onclick=()=>{S.buy=+$(b).dataset.n;draw()};
-P.forEach((_,i)=>$('o'+i+'b').onclick=()=>{const was=S.o[i].l;if(buyOrbit(i,S.buy)){if(!was)toast('新軌道：'+P[i].n);draw()}});
-L.forEach((_,i)=>$('l'+i+'b').onclick=()=>{buyLab(i);draw()});
-F.forEach((_,i)=>$('f'+i+'b').onclick=()=>{buyShip(i,S.buy);draw()});
+for(const b of['n1','n10','n25','nM'])$(b).onclick=()=>{S.buy=+$(b).dataset.n;draw()};
+const BUY={o:i=>{const l=S.o[i].l,a=lap(i);if(!buyOrbit(i,S.buy))return false;upOrbit(i,l,a);return true},
+l:i=>{if(!LABS[i][0]()||!buyLab(i))return false;upRow('l'+i,1,'級');return true},f:i=>{const n=S.f[i];if(!buyShip(i,S.buy))return false;upRow('f'+i,S.f[i]-n,'艘');return true}};
+const buy=(k,i)=>{const ok=BUY[k](i);if(ok)draw();return ok};
+for(const[k,a]of[['o',P],['l',L],['f',F]])a.forEach((_,i)=>{const b=$(k+i+'b');b.onclick=()=>buy(k,i);b.onpointerdown=()=>holdStart(k,i)});
 X.forEach((x,i)=>$('x'+i+'b').onclick=()=>{if(S.go||!S.f[0])return;S.go={x:i,at:Date.now(),end:Date.now()+x.t*1e3,risk:riskOf(x)};save();draw()});
-K.forEach((x,i)=>$('k'+i+'b').onclick=()=>{const c=perkCost(i);if(S.dm<c||S.k[i]>=x.max)return;S.dm-=c;S.k[i]++;save();draw()});
+K.forEach((x,i)=>$('k'+i+'b').onclick=()=>{const c=perkCost(i);if(S.dm<c||S.k[i]>=x.max)return;S.dm-=c;S.k[i]++;upRow('k'+i,1,'級');save();draw()});
 $('claim').onclick=()=>{if(!S.go||Date.now()<S.go.end)return;const r=claim();$('log').textContent=(r.hit?`${r.x.n}：途中遇襲，損失約四分之一艦艇，搶救回 `:`${r.x.n}：平安返航，載回 `)+(list(r.h)||'少量碎屑')+(r.dm?`，還有暗物質 ${r.dm}`:'');save();draw()};
 let arm={};
 const twice=(id,label,fn)=>{const b=$(id);b.onclick=()=>{if(arm[id]){clearTimeout(arm[id]);arm[id]=0;fn()}else arm[id]=setTimeout(()=>{arm[id]=0;b.textContent=label;draw()},3e3),b.textContent='再按一次確認';draw()}};
-twice('warp','躍遷',()=>{const g=warp();$('warp').textContent='躍遷';if(g){flash=1;had=null;toast(`抵達新星系，暗物質 +${g}`);save();show(3)}});
-twice('wipe','全部重來',()=>{S=fresh();save();$('wipe').textContent='全部重來';show(0)});
-$('exp').onclick=()=>{save();$('code').value=btoa(JSON.stringify(S));$('code').select();navigator.clipboard?.writeText($('code').value).then(()=>toast('已複製存檔代碼')).catch(()=>toast('請手動複製框內代碼'))};
-$('imp').onclick=()=>{try{const d=JSON.parse(atob($('code').value.trim()));if(!valid(d))throw 0;adopt(d);seen=Date.now();save();toast('已讀取存檔');show(0)}catch(e){toast('代碼不完整，請重新複製')}};
+twice('warp','躍遷',()=>{const g=warp();$('warp').textContent='躍遷';if(g){had=null;warpFx();toast(`抵達新星系，暗物質 +${g}`);save();show(3)}});
+twice('wipe','全部重來',()=>{const c=S.cfg;S=fresh();S.cfg=c;$('set').hidden=true;save();$('wipe').textContent='全部重來';show(0)});
+$('exp').onclick=()=>{S.bk=Date.now();save();$('code').value=btoa(JSON.stringify(S));$('code').select();navigator.clipboard?.writeText($('code').value).then(()=>toast('已複製存檔代碼')).catch(()=>toast('請手動複製框內代碼'))};
+$('imp').onclick=()=>{try{const d=JSON.parse(atob($('code').value.trim()));if(!valid(d))throw 0;adopt(d);seen=Date.now();save();toast('已讀取存檔');$('set').hidden=true;look=S.warps;size();show(0)}catch(e){toast('代碼不完整，請重新複製')}};
 $('gq').onclick=()=>{const g=G[S.goal],h=GH[S.goal];if(!g||g[1]())return;const to=TABS[h[1]][0]()?h[1]:0;talk(g[0],h[0],[['帶我去','獎勵 '+list(g[2]),0,()=>{hush();show(to)}],['知道了','',0,hush]])};
 $('gb').onclick=()=>{const g=G[S.goal];if(g&&g[1]()){g[2].forEach((a,i)=>S.res[i]+=a);S.goal++;toast('獲得 '+list(g[2]));save();draw()}};
 
@@ -399,10 +424,10 @@ function draw(){
  const bl=S.bf?(S.bf.end-Date.now())/1e3:0;set($('bx'),bl>0?'產量加倍 '+dur(bl):'');
  set($('rm'),'×'+(reso()<100?reso().toFixed(2):fmt(reso())));
  const g=G[S.goal];const ok=g&&g[1](),gh=GH[S.goal];set($('gt'),g?(ok?'完成：':'目標：')+g[0]:'目標全數達成');set($('gh'),ok?'領獎後看下一步':gh?'點這裡看怎麼做':advise()[0]);$('gp').style.width=(ok||!gh?1:Math.min(1,Math.max(0,gh[2]())))*100+'%';$('gb').hidden=!(g&&g[1]());
- if(tab===0||tab===2)for(const b of['n1','n10','nM'])$(b).setAttribute('aria-pressed',S.buy===+$(b).dataset.n);
+ if(tab===0||tab===2)for(const b of['n1','n10','n25','nM'])$(b).setAttribute('aria-pressed',S.buy===+$(b).dataset.n);
  if(tab===0)P.forEach((p,i)=>{const o=S.o[i],id='o'+i;$(id).hidden=i>0&&!S.o[i-1].l&&!o.l;if($(id).hidden)return;
   const n=o.l?amount(p,o.l,S.buy):1,c=cost(p,o.l,n),r=p.r<3?R[p.r]:'三種資源';
-  set($(id+'l'),o.l?o.l+' 級':'');
+  set($(id+'l'),o.l?o.l+' 級':'');$(id+'p').firstChild.style.width=(o.l%25)*4+'%';$(id+'p').className='p25'+(o.l%25>=22?' near':'');$(id+'p').style.visibility=o.l?'':'hidden';
   set($(id+'d'),o.l?`每圈 ${r} ${fmt(lap(i))}，共振 ×${resOf(i).toFixed(2)}<br>${25-o.l%25} 級後產量翻倍`:`${P[i].d}<br>產出${r}，每級耗電 ${i+1}`);
   set($(id+'b'),(o.l?'升 '+n+' 級':'開通')+costTxt(c));$(id+'b').disabled=!can(c)});
  if(tab===1)L.forEach((x,i)=>{const id='l'+i,op=LABS[i][0]();if(!op){set($(id+'l'),'');set($(id+'d'),'尚未開放');set($(id+'b'),'需要<small>'+LABS[i][1]+'</small>');$(id+'b').disabled=true;return}const mx=x.max&&S.lab[i]>=x.max,c=cost(x,S.lab[i]);set($(id+'l'),S.lab[i]+' 級');set($(id+'d'),i?x.d:`${x.d}<br>目前 ${fmt(need())} / ${fmt(gen())}`);set($(id+'b'),mx?'已滿級':'升級'+costTxt(c));$(id+'b').disabled=mx||!can(c)});
@@ -434,22 +459,95 @@ const intro=(i=0)=>talk(...INTRO[i],[[i<2?'繼續':'開始值班','',0,()=>{if(i
 $('again').onclick=()=>intro();
 const ask=()=>{const e=EV.find(e=>e.id===S.ev.id);if(!e){S.ev=null;return}talk(e.t,e.d,e.c.map((c,i)=>[c[0],c[1]()+(c[3]&&!c[3]()?'（沒有護衛艦）':''),c[3]&&!c[3](),()=>{const m=choose(i);save();draw();talk(e.t,m,[['繼續航行','',0,hush]])}]))};
 const book=()=>{$('lc').textContent=`已找到 ${S.log.length} / ${LORE.length} 則`;$('logs').innerHTML=LORE.filter(l=>S.log.includes(l[0])).reverse().map(l=>`<article><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('')};
-function story(){unlocks();if(tab===4&&!page)guide();const n=newLore();if(n.length){toast(n.length>1?`航誌新增 ${n.length} 則`:'航誌：'+n[0][1]);if(tab===4&&page)sub(1)}
- $('dot').hidden=!S.unread;if($('talk').hidden&&$('back').hidden){if(!S.intro)intro();else if(S.ev)ask()}}
+function story(){unlocks();if(tab===4&&!page)guide();const n=newLore();if(n.length){if(!S.cfg.skip)toast(n.length>1?`航誌新增 ${n.length} 則`:'航誌：'+n[0][1]);if(tab===4&&page)sub(1)}
+ $('dot').hidden=!S.unread;if($('talk').hidden&&$('back').hidden&&$('set').hidden){if(!S.intro&&!S.cfg.skip)intro();else if(S.ev)ask()}}
+
+/* 省電：手動開啟，或自動模式下 30 秒沒碰螢幕 */
+let W=0,H=0,bgc=null,fx=[],pulse=0,touched=performance.now(),look=0;
+const low=()=>S.cfg.eco==='on'||S.cfg.eco==='auto'&&performance.now()-touched>3e4;
+for(const e of['pointerdown','keydown','wheel','touchmove'])addEventListener(e,()=>{touched=performance.now()},{passive:true,capture:true});
+
+/* 音效：連續升級音階往上，停 0.7 秒就從頭 */
+let ac=null,combo=0,lastUp=0;
+const note=(semi,at=0,len=.16,vol=.12,type='triangle')=>{const t=ac.currentTime+at,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=392*Math.pow(2,semi/12);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+len+.02)};
+function sound(k){if(!S.cfg.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+ if(k==='up'){const n=performance.now();combo=n-lastUp<700?Math.min(combo+1,14):0;lastUp=n;note([0,2,4,7,9][combo%5]+12*Math.floor(combo/5))}
+ if(k==='mile')[0,4,7,12,16].forEach((s,i)=>note(s,i*.055,.7,.1));
+ if(k==='open')[0,7,12,19].forEach((s,i)=>note(s,i*.09,.5,.1));
+ if(k==='warp'){[12,7,4,0,-5,-12].forEach((s,i)=>note(s,i*.13,.5,.1,'sine'));[-12,0,7,12,16,24].forEach((s,i)=>note(s,1.15+i*.07,1.1,.08))}
+}catch(e){}}
+
+/* 升級回饋 */
+const hot25=P.map(()=>0),arrive=P.map(()=>0);let waves=[],bits=[],big=null,wt=0;
+const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+const flies={};
+function upRow(id,n,unit,extra){again($(id+'b'),'hit');again($(id+'l'),'bump');
+ let f=flies[id];if(f){clearTimeout(f.t);f.n+=n;f.x+=extra||0}else{f=flies[id]={n,x:extra||0,e:document.createElement('span')};$(id).append(f.e)}
+ f.e.textContent=`+${f.n} ${unit}`+(f.x?`，每圈 +${fmt(f.x)}`:'');f.e.className='';again(f.e,'fly');f.t=setTimeout(()=>{f.e.remove();delete flies[id]},900);
+ if(id[0]!=='o')sound('up')}
+function upOrbit(i,l,a){const o=S.o[i];if(!l){if(!calm)arrive[i]=1;glow[i]=1;sound('open');toast('新軌道：'+P[i].n);again($('o'+i+'b'),'hit');return}
+ upRow('o'+i,o.l-l,'級',lap(i)-a);
+ if(Math.floor(o.l/25)>Math.floor(l/25))mile(i,o.l,l,true);else{sound('up');if(!calm&&!low()&&waves.length<8)waves.push({i,a:1})}}
+function mile(i,l,l0,loud){hot25[i]=1;if(loud){big={t:1.6,s:`${P[i].n} 產量 ×${Math.pow(2,Math.floor(l/25)-Math.floor(l0/25))}`,c:P[i].col[0]};sound('mile')}
+ if(calm||low())return;const[x,y]=pos(i,S.o[i].p);for(let j=0;j<(loud?26:10);j++){const d=Math.random()*7,v=50+Math.random()*130;bits.push({x,y,dx:Math.cos(d)*v,dy:Math.sin(d)*v,a:1,c:j%3?P[i].col[0]:'#fff3d6',r:1.2+Math.random()*2.2})}}
+function moons(i,x,y,r,k){const n=Math.min(3,Math.floor(S.o[i].l/50)),t=calm?0:performance.now()/1e3;for(let j=0;j<n;j++){const a=t*(1.1-.2*j)+j*2.1+i,d=r*1.55+j*3.5*k;g.fillStyle='#e9e2d2';g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d*.75,1.7*k,0,7);g.fill()}}
+/* 躍遷：恆星收縮熄滅，再亮成新的顏色 */
+const STAR=[['#ffe0a6','#ff9a5e','#ff8050'],['#e4f4ff','#8cc8ff','#4a8fe0'],['#ffd0b8','#ff6a50','#c8322a'],['#fff3b0','#f5c542','#d08a1c'],['#d6fff2','#5fe0c0','#1f9a86'],['#ffdcec','#ff8fb4','#c94878']];
+function warpFx(){sound('warp');if(calm){look=S.warps;size()}else wt=2.4}
+const starSize=()=>wt<=0?1:wt>1.3?.05+.95*Math.pow((wt-1.3)/1.1,2):wt>1?.05:1+1.1*Math.sin(Math.PI*wt)*wt-.95*wt*wt*wt;
+function after(dt,k,cx,cy){
+ for(let i=0;i<P.length;i++){hot25[i]=Math.max(0,hot25[i]-dt*.9);arrive[i]=Math.max(0,arrive[i]-dt*1.1)}
+ waves=waves.filter(w=>(w.a-=dt*2.4)>0);for(const w of waves){const[x,y]=pos(w.i,S.o[w.i].p);g.globalAlpha=w.a;g.strokeStyle=P[w.i].col[0];g.lineWidth=2.5*k;g.beginPath();g.arc(x,y,(P[w.i].s+(1-w.a)*30)*k,0,7);g.stroke()}
+ bits=bits.filter(b=>(b.a-=dt*1.2)>0).slice(-90);for(const b of bits){b.x+=b.dx*dt;b.y+=b.dy*dt;g.globalAlpha=b.a;g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r*k,0,7);g.fill()}
+ g.globalAlpha=1;
+ if(big){big.t-=dt;if(big.t<=0)big=null;else{const z=calm?1:1+Math.max(0,big.t-1.4)*2;g.globalAlpha=Math.min(1,big.t*1.6);g.font=`700 ${Math.round(26*Math.min(1.2,Math.max(.8,k))*z)}px "Chakra Petch","Noto Sans TC",sans-serif`;g.lineJoin='round';g.lineWidth=6;g.strokeStyle='#071517';const y=cy+Math.max(46,H*.24);g.strokeText(big.s,cx,y);g.fillStyle=big.c;g.fillText(big.s,cx,y);g.globalAlpha=1}}
+ if(wt>0){const b=wt;wt-=dt;if(b>1.15&&wt<=1.15){look=S.warps;size()}const d=wt>1.3?1-(wt-1.3)/1.1:wt>1?1:Math.max(0,wt);g.fillStyle=`rgba(4,10,11,${d*.88})`;g.beginPath();g.rect(0,0,W,H);g.arc(cx,cy,Math.max(1,22*k*starSize()),0,7,true);g.fill()}}
+
+/* 長按連續升級 */
+let hold=0,held=false;
+const holdStop=()=>{clearTimeout(hold);hold=0};
+function holdStart(k,i){holdStop();const go=()=>{held=true;if(S.o&&buy(k,i))hold=setTimeout(go,95);else hold=0};hold=setTimeout(go,380)}
+addEventListener('pointerdown',()=>{held=false},true);
+for(const e of['pointerup','pointercancel','touchend','touchcancel'])addEventListener(e,holdStop,true);
+addEventListener('blur',holdStop);
+addEventListener('click',e=>{if(held){held=false;e.stopPropagation();e.preventDefault()}},true);
+addEventListener('contextmenu',e=>{if(!e.target.closest('textarea'))e.preventDefault()});
+
+/* 設定 */
+const OPT=[
+['eco','省電模式','降低畫面更新率並關掉特效，產量不受影響。自動：30 秒沒碰螢幕就啟動。',[['auto','自動'],['on','開啟'],['off','關閉']]],
+['unit','數字單位','',[['zh','萬・億'],['km','K・M・B'],['sci','1.23e8']]],
+['snd','升級音效','連續升級時音階會一路往上。iPhone 開靜音時可能聽不到。',[[1,'開啟'],[0,'關閉']]],
+['wake','螢幕保持喚醒','遊戲開著時不自動鎖屏。',[[1,'開啟'],[0,'關閉']]],
+['skip','劇情提示','航誌照樣收集，只是不跳開場和通知。遠征抉擇仍會出現。',[[0,'顯示'],[1,'跳過']]]];
+$('opts').innerHTML=OPT.map(o=>`<div class="opt"><strong>${o[1]}</strong>${o[2]?`<p>${o[2]}</p>`:''}<div class="seg">${o[3].map((v,j)=>`<button id="c-${o[0]}-${j}">${v[1]}</button>`).join('')}</div></div>`).join('');
+OPT.forEach(o=>o[3].forEach((v,j)=>$(`c-${o[0]}-${j}`).onclick=()=>{S.cfg[o[0]]=v[0];if(o[0]==='snd')sound('open');if(o[0]==='wake')wake(true);save();opts();draw()}));
+function opts(){OPT.forEach(o=>o[3].forEach((v,j)=>$(`c-${o[0]}-${j}`).setAttribute('aria-pressed',S.cfg[o[0]]===v[0])));
+ const d=Math.floor((Date.now()-S.bk)/864e5);$('bkt').textContent=d>=7?`已經 ${d} 天沒有備份了。`:d?`${d} 天前備份過，或從那時開始遊玩。`:'';
+ const s=S.st,mx=Math.max(1,...s.runs.map(r=>r.s));
+ set($('stat'),`<dl><dt>開著的時間</dt><dd>${dur(s.play)}</dd><dt>本輪已過</dt><dd>${dur((Date.now()-s.at)/1e3)}</dd><dt>躍遷次數</dt><dd>${S.warps}</dd><dt>遠征次數</dt><dd>${S.trips}</dd><dt>最高金屬產量</dt><dd>${fmt(s.best)}/秒</dd></dl>`+(s.runs.length?'<p class="note">每次躍遷花的時間（最近 10 次）</p>'+s.runs.map(r=>`<div class="mu"><span>第 ${r.n} 次</span><i><i style="width:${Math.max(2,r.s/mx*100)}%"></i></i><b>${r.s<3600?Math.ceil(r.s/60)+' 分':(r.s/3600).toFixed(1)+' 時'}</b></div>`).join(''):'<p class="note">統計從 v1.6 開始記錄，躍遷後會列出每次花多久。</p>'))}
+$('gear').onclick=()=>{opts();$('set').hidden=false;$('set').scrollTop=0};$('sx').onclick=()=>{$('set').hidden=true};
+let lock=null;
+async function wake(tell){try{if(S.cfg.wake&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}else if(lock){await lock.release();lock=null}}catch(e){if(tell)toast('這個瀏覽器不支援螢幕保持喚醒')}}
+/* 自動擴建的開關 */
+$('aub').innerHTML='<span>自動升級</span><button id="au"></button>'+P.map((p,i)=>`<button class="ob" id="au${i}" aria-label="自動升級${p.n}"><span class="orb" style="background:radial-gradient(circle at 32% 30%,${p.col[0]},${p.col[1]} 75%)"></span></button>`).join('');
+$('au').onclick=()=>{S.auOn=S.auOn?0:1;tidy();save()};P.forEach((p,i)=>$('au'+i).onclick=()=>{S.au[i]=S.au[i]?0:1;toast(`${p.n}：自動升級${S.au[i]?'開啟':'關閉'}`);tidy();save()});
+function tidy(){S.st.best=Math.max(S.st.best,rate()[0]);$('aub').hidden=!S.k[0];$('au').textContent=S.auOn?'開':'關';$('au').setAttribute('aria-pressed',!!S.auOn);P.forEach((p,i)=>{$('au'+i).setAttribute('aria-pressed',!!S.au[i]);$('au'+i).hidden=!S.auOn||!S.o[i].l});
+ $('gd').hidden=Date.now()-S.bk<7*864e5;$('v0').textContent=VER+(low()?' 省電中':'');if(!$('set').hidden)opts()}
 
 /* 星圖 */
-const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,bgc=null,fx=[],flash=0,pulse=0;
+const cv=$('cv'),g=cv.getContext('2d');
 function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
  bgc=document.createElement('canvas');bgc.width=W*d;bgc.height=H*d;const b=bgc.getContext('2d');b.scale(d,d);b.fillStyle='#071517';b.fillRect(0,0,W,H);
  let s=7;const rn=()=>(s=s*16807%2147483647)/2147483647;
  for(const[x,y,r,c]of[[.15,.8,.7,'#1f5a55'],[.9,.15,.6,'#5a2c24'],[.6,.95,.5,'#17474c']]){const m=Math.max(W,H)*r,q=b.createRadialGradient(x*W,y*H,0,x*W,y*H,m);q.addColorStop(0,c+'99');q.addColorStop(1,c+'00');b.fillStyle=q;b.fillRect(0,0,W,H)}
  for(let i=0;i<W*H/1500;i++){b.globalAlpha=.25+rn()*.7;b.fillStyle=rn()>.8?'#ffd9b0':'#e6f4f0';b.beginPath();b.arc(rn()*W,rn()*H,rn()*1.1+.25,0,7);b.fill()}
- const c=[W/2,H/2+4],R0=Math.min(W,H)*.5,q=b.createRadialGradient(...c,0,...c,R0);q.addColorStop(0,'#ffb870aa');q.addColorStop(.25,'#ff80503d');q.addColorStop(1,'#ff805000');b.globalAlpha=1;b.fillStyle=q;b.fillRect(0,0,W,H)}
+ const c=[W/2,H/2+4],R0=Math.min(W,H)*.5,q=b.createRadialGradient(...c,0,...c,R0);const sc=STAR[look%STAR.length];q.addColorStop(0,sc[1]+'aa');q.addColorStop(.25,sc[2]+'3d');q.addColorStop(1,sc[2]+'00');b.globalAlpha=1;b.fillStyle=q;b.fillRect(0,0,W,H)}
 const ro=new ResizeObserver(size);ro.observe(cv);
 // 寬扁畫面用橢圓軌道，把空間用滿
-const geo=i=>{const y=Math.max(20,H/2-22),x=Math.max(20,Math.min(W/2-26,y*1.75)),k=.24+.76*i/5;return[x*k,y*k]};
+const geo=i=>{const y=Math.max(20,H/2-28),x=Math.max(20,Math.min(W/2-34,y*1.75)),k=.24+.76*i/5;return[x*k,y*k]};
 const pos=(i,p)=>{const[a,b]=geo(i),t=p*Math.PI*2-Math.PI/2;return[W/2+Math.cos(t)*a,H/2+4+Math.sin(t)*b]};
-function planet(i,x,y,k){const p=P[i],r=p.s*k;
+function planet(i,x,y,k){const p=P[i],l=S.o[i].l,r=p.s*k*(1+.03*Math.min(8,Math.floor(l/25)))*(1+.35*hot25[i]);moons(i,x,y,r,k);
  if(p.ring){g.strokeStyle=p.col[0]+'aa';g.lineWidth=r*.28;g.beginPath();g.ellipse(x,y,r*1.75,r*.55,-.35,Math.PI,Math.PI*2);g.stroke()}
  const q=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);q.addColorStop(0,p.col[0]);q.addColorStop(1,p.col[1]);g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill();
  if(p.ring){g.beginPath();g.ellipse(x,y,r*1.75,r*.55,-.35,0,Math.PI);g.stroke()}}
@@ -466,16 +564,17 @@ function paint(dt){if(!W||!H||!bgc)return;g.drawImage(bgc,0,0,W,H);const v=speed
  P.forEach((p,i)=>{const o=S.o[i],[a,b]=geo(i),fast=o.l?v/p.T:0;
   g.lineWidth=1;g.strokeStyle=o.l?'#ffffff2e':'#ffffff12';g.setLineDash(o.l?[]:[3,6]);g.beginPath();g.ellipse(cx,cy,a,b,0,0,7);g.stroke();g.setLineDash([]);
   if(!o.l)return;
+  if(hot25[i]>0){g.strokeStyle='#fff3d6';g.globalAlpha=hot25[i];g.lineWidth=9*k*hot25[i];g.beginPath();g.ellipse(cx,cy,a,b,0,0,7);g.stroke();g.globalAlpha=1}
   g.lineCap='round';g.strokeStyle=p.col[0];
   if(fast>4){g.globalAlpha=.75;g.lineWidth=4*k;g.beginPath();g.ellipse(cx,cy,a,b,0,0,7);g.stroke();g.globalAlpha=1}
-  else{const e=o.p*Math.PI*2-Math.PI/2,len=Math.min(o.p*Math.PI*2,2.4);for(let j=0;j<8;j++){g.globalAlpha=(j+1)/11;g.lineWidth=(1+j*.4)*k;g.beginPath();g.ellipse(cx,cy,a,b,0,e-len*(1-j/8),e-len*(1-(j+1)/8));g.stroke()}g.globalAlpha=1}
-  planet(i,...pos(i,o.p),k)});
- pulse=Math.max(0,pulse-dt*3);const r=17*k*(1+pulse*.25),q=g.createRadialGradient(cx,cy,0,cx,cy,r*2.6);q.addColorStop(0,'#fffaf0');q.addColorStop(.33,'#ffe0a6');q.addColorStop(.42,'#ff9a5ecc');q.addColorStop(1,'#ff805000');g.fillStyle=q;g.beginPath();g.arc(cx,cy,r*2.6,0,7);g.fill();
+  else if(!low()){const e=o.p*Math.PI*2-Math.PI/2,len=Math.min(o.p*Math.PI*2,2.4);for(let j=0;j<8;j++){g.globalAlpha=(j+1)/11;g.lineWidth=(1+j*.4)*k;g.beginPath();g.ellipse(cx,cy,a,b,0,e-len*(1-j/8),e-len*(1-(j+1)/8));g.stroke()}g.globalAlpha=1}
+  const e=arrive[i],[x,y]=pos(i,o.p),z=1+e*e*2.2;planet(i,cx+(x-cx)*z,cy+(y-cy)*z,k)});
+ pulse=Math.max(0,pulse-dt*3);const st=STAR[look%STAR.length],r=Math.max(.5,17*k*(1+pulse*.25)*starSize());const q=g.createRadialGradient(cx,cy,0,cx,cy,r*2.6);q.addColorStop(0,'#fffaf0');q.addColorStop(.33,st[0]);q.addColorStop(.42,st[1]+'cc');q.addColorStop(1,st[2]+'00');g.fillStyle=q;g.beginPath();g.arc(cx,cy,r*2.6,0,7);g.fill();
  g.textAlign='center';g.font='700 14px "Chakra Petch","Noto Sans TC",sans-serif';
  fx=fx.filter(f=>(f.a-=dt*1.1)>0);for(const f of fx){g.globalAlpha=Math.min(1,f.a*1.6);g.fillStyle=f.c;g.fillText(f.s,f.x,f.y-(calm?14:(1-f.a)*26+10))}g.globalAlpha=1;
- if(flash>0){g.fillStyle=`rgba(255,240,214,${calm?0:flash})`;g.fillRect(0,0,W,H);flash-=dt*.8}}
+ after(dt,k,cx,cy)}
 const popAt=[];
-const onLap=(i,a)=>{glow[i]=1;if(!calm&&cargo.length<14)cargo.push({y:H/2+4-geo(i)[1],c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r]});const n=performance.now();if(n-(popAt[i]||0)<900||fx.length>14)return;popAt[i]=n;const[x,y]=pos(i,0);fx.push({x:x+(i%2?26:-26),y:y+10,s:'+'+fmt(a),c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r],a:1})};
+const onLap=(i,a)=>{glow[i]=1;if(!calm&&!low()&&cargo.length<14)cargo.push({y:H/2+4-geo(i)[1],c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r]});const n=performance.now();if(low()||n-(popAt[i]||0)<900||fx.length>14)return;popAt[i]=n;const[x,y]=pos(i,0);fx.push({x:x+(i%2?26:-26),y:y+10,s:'+'+fmt(a),c:['#ecd8bb','#a9eef2','#c9ee92','#ffd0bd'][P[i].r],a:1})};
 cv.onpointerdown=()=>{tick(.4,onLap);pulse=1;$('hint').hidden=true};
 
 /* 擋掉 iOS 連點放大：第二下起取消瀏覽器預設動作，按鈕改由程式觸發 */
@@ -493,10 +592,10 @@ function settle(now){const s=(now-seen)/1e3;seen=now;if(s<1||!need())return;cons
  $('br').innerHTML=d.map((x,i)=>x>=1?`<div>${R[i]}<b style="color:var(--${'mcd'[i]})">+${fmt(x)}</b></div>`:'').join('');
  $('bg').textContent=S.go&&now>=S.go.end?'艦隊也回來了，到「艦隊」分頁卸貨。':'';$('back').hidden=false;save();draw()}
 $('bk').onclick=()=>{$('back').hidden=true};
-function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;tick(dt,onLap)};paint(dt);acc+=dt;sv+=dt;au+=dt;if(au>1){au=0;auto();story()}if(acc>.2){acc=0;draw()}if(sv>8){sv=0;save()}requestAnimationFrame(frame)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else draw()});
+function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;tick(dt,onLap)};paint(dt);acc+=dt;sv+=dt;au+=dt;S.st.play+=dt;if(au>1){au=0;const b=S.o.map(o=>o.l);auto();S.o.forEach((o,i)=>{if(b[i]&&Math.floor(o.l/25)>Math.floor(b[i]/25))mile(i,o.l,b[i],false)});story();tidy()}if(acc>(low()?.9:.2)){acc=0;draw()}if(sv>8){sv=0;save()}if(low())setTimeout(()=>requestAnimationFrame(frame),85);else requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{draw();wake()}});
 addEventListener('pagehide',save);
-function start(d){let s=d&&valid(d.S)?d.S:null;if(!s)try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l))s=l}catch(e){}if(s){adopt(s);seen=Math.min(S.t,Date.now())}show(d&&d.tab|0);requestAnimationFrame(frame)}
+function start(d){let s=d&&valid(d.S)?d.S:null;if(!s)try{const l=JSON.parse(localStorage.getItem(KEY));if(valid(l))s=l}catch(e){}if(s){adopt(s);seen=Math.min(S.t,Date.now())}look=S.warps;size();wake();show(d&&d.tab|0);requestAnimationFrame(frame)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return{S,tab}});
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 }
