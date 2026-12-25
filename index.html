@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>星環紀元</title>
-<meta name="description" content="把六顆荒涼星球蓋成繁榮城市的太空放置遊戲">
+<meta name="description" content="把六顆荒涼星球蓋成熱鬧城市的太空放置遊戲">
 <meta name="theme-color" content="#102427">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,11 +56,11 @@ p{margin:0}
 #goal button[hidden]{display:none}
 </style>
 <section id="sky">
-<canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" role="img" aria-label="由六角地塊組成的星球，點一下可加快收成，左右滑可換星球"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" role="img" aria-label="由六角地塊組成的星球，點一下收成會快一點，左右滑換星球"></canvas>
 <div id="hd"><h1>星環紀元 <span class="ver" id="v0"></span></h1><button id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><i id="gd" hidden></i></button></div>
-<div id="reso">繁榮倍率<b id="rm">×1</b><span id="bx" style="color:var(--hot)"></span></div>
+<div id="reso">熟練倍率<b id="rm">×1</b><span id="bx" style="color:var(--hot)"></span></div>
 <p id="pn"></p><p id="trn"></p>
-<p id="hint">點星球讓日鏡多轉一段，左右滑換星球</p><div id="pl"></div>
+<p id="hint">點星球，日鏡會多轉一小段。左右滑換星球</p><div id="pl"></div>
 </section>
 <div id="goal"><button id="gq"><span id="gt"></span><span id="gh"></span><i><i id="gp"></i></i></button><button id="gb" hidden>領獎</button></div>
 
@@ -113,7 +113,7 @@ dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 
 #set{position:fixed;inset:0;background:var(--deck);overflow-y:auto;overscroll-behavior:contain;padding:env(safe-area-inset-top,0px) 16px calc(24px + env(safe-area-inset-bottom,0px))}#set[hidden]{display:none}
 #set>div{max-width:560px;margin:auto}#set header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;position:sticky;top:0;background:var(--deck);z-index:3}#set header h2{margin:0;font-size:24px}
 .opt{padding:12px 0;border-bottom:1px solid var(--line)}.opt p{font-size:14px;color:var(--dim)}.opt .seg{padding:8px 0 0;flex-wrap:wrap}
-#stat dl{grid-template-columns:8em minmax(0,1fr)}
+#stat dl{grid-template-columns:8em minmax(0,1fr)}#gloss dl{grid-template-columns:5.5em minmax(0,1fr);margin-top:4px}#gloss h2{margin-top:14px}
 @media(max-width:359px){.lab{display:none}}
 .gn{color:var(--sun)}.row.fs{grid-template-columns:64px minmax(0,1fr) minmax(100px,auto)}.shp{width:64px;height:64px;padding:2px;border-radius:14px;background:#1d3639}.shp img{display:block;width:100%;height:100%;pointer-events:none}.shp.off img{filter:brightness(.35)}.shp.rdy{box-shadow:0 0 0 2px var(--sun)}.shp:active img{transform:scale(.92)}.shp.go img{animation:roll .7s}@keyframes roll{40%{transform:translate(6px,-10px) rotate(-14deg) scale(1.12)}}
 .rt{position:relative;height:34px;margin:4px 30px 2px 28px}.rt::before{content:"";position:absolute;left:0;right:0;top:17px;border-top:2px dashed #3d6265}.rt .a,.rt .z{position:absolute;top:4px;width:26px;height:26px}.rt .a{left:-28px;background-size:100% 100%}.rt .z{right:-26px;width:20px;height:20px;top:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9dcc4,#6d5a68)}.rt img{position:absolute;top:0;width:34px;height:34px;margin-left:-17px}.rt img.bk{transform:scaleX(-1)}
@@ -149,26 +149,27 @@ dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 
 <p class="note" id="log"></p>
 </div>
 <div class="pane" id="p4" hidden>
-<div class="seg"><button id="b0">說明</button><button id="b1">航誌</button></div>
+<div class="seg"><button id="b0">說明</button><button id="b2">名詞</button><button id="b1">航誌</button></div>
 <div id="g0">
 <h2>現在建議</h2><p id="ad"></p><button class="buy wide" id="adb">帶我去</button>
 <h2>產量從哪裡來</h2><div id="mul"></div>
 <h2>運作方式</h2><div id="help"></div>
 <h2>資源是做什麼的</h2>
 <dl>
-<dt style="color:var(--m)">物資</dt><dd>蓋房子、鋪路、造船都要它。燼岩的工廠和赭砂的古城會產。</dd>
-<dt style="color:var(--c)">知識</dt><dd>圖紙、學校和研究。霜晶的圖書館和霧環的研究站會產。</dd>
-<dt style="color:var(--d)">燃料</dt><dd>碧潮海底的瓦斯。引擎和艦隊靠它，飛得越遠燒得越兇。</dd>
-<dt>電力</dt><dd>不能存，只看供需。不夠的時候，所有星球都會變慢。</dd>
-<dt style="color:var(--sun)">火種</dt><dd>每次遷徙帶走的種子、圖紙和經驗，唯一能帶去下個星系。</dd>
+<dt style="color:var(--m)">物資</dt><dd>升級星球、研究、造船都要用。燼岩和赭砂產，赤冠也產一些。</dd>
+<dt style="color:var(--c)">知識</dt><dd>研究和比較貴的升級要用。霜晶和霧環產。</dd>
+<dt style="color:var(--d)">燃料</dt><dd>鏡面驅動、核融合和造船要用。碧潮產。</dd>
+<dt>電力</dt><dd>存不起來，只看供電夠不夠用。不夠的時候，所有星球都會變慢。</dd>
+<dt style="color:var(--sun)">火種</dt><dd>躍遷時拿到，是唯一帶得走的資源。累計每 1 點，產量永久 +4%。</dd>
 </dl>
 </div>
+<div id="g2" hidden><p class="note">遊戲裡的說明都照這頁的意思用。</p><div id="gloss"></div></div>
 <div id="g1" hidden><p class="note" id="lc"></p><div id="logs"></div>
 <button class="plain" id="again">重看開場</button></div>
 </div>
 <div class="pane" id="p3" hidden>
 <h2>躍遷到新星系</h2>
-<p class="note">恆星快熄了，帶著大家去下一顆星。資源、星球、研究與艦隊會留在原地，換成火種；遺物會跟著你。累計每 1 點永久讓產量 +4%，花掉也不會少。</p>
+<p class="note">恆星快熄了，該帶大家去下一個星系。資源、星球、研究、艦艇和熟練都留在這裡，換成火種帶走。遺物、火種科技和據點等級會跟著你。累計火種每 1 點讓產量永久 +4%，花掉可用的也不會扣。</p>
 <b class="big" id="dg">+0</b>
 <p class="note" id="dn"></p>
 <button class="buy wide" id="warp">躍遷</button>
@@ -4593,7 +4594,7 @@ three/build/three.module.js:
 */
 </script>
 <script id="core">
-const VER='v3.3'; // 每次更新都要改
+const VER='v3.4'; // 每次更新都要改
 /* 遊戲規則與數值：要調平衡只改這一段 */
 const R=['物資','知識','燃料'];
 // r: 產出資源(3=全部) T: 一圈秒數 b: 每次基礎產量 c: 起始成本 g: 成本成長
@@ -4606,27 +4607,27 @@ const P=[
 {n:'赤冠',d:'所有航線的終點，什麼都買得到',job:'星際商都',r:3,T:22,b:9e4,c:[2e7,8e6,8e5],g:1.2,col:['#ffb59c','#a02c22'],s:18,ring:1}];
 const RANK=[[1,'前哨站'],[10,'聚落'],[25,'小鎮'],[50,'城市'],[100,'大都會'],[200,'星際名城']],rank=l=>RANK.reduce((a,x)=>l>=x[0]?x[1]:a,'');
 const L=[
-{n:'太陽能陣列',d:'提高電力上限。電力不足時所有星球變慢',c:[40,12,0],g:1.32},
-{n:'產業升級',d:'改良各星球的產業，每級產量 ×1.15',c:[600,300,0],g:2.1},
-{n:'鏡面驅動',d:'讓日鏡轉得更快，每級收成速度 ×1.08',c:[0,6000,1500],g:2.6},
-{n:'城市規劃',d:'讓居民住得更安穩，每輪累積的繁榮更多',c:[60000,30000,8000],g:4,max:12},
-{n:'核融合',d:'借一點恆星的火，每級電力 ×1.2',c:[2e5,1e5,2e4],g:2.4},
-{n:'導航電腦',d:'把航線算得更準，每級遠征收穫 ×1.2',c:[1e5,8e4,2e4],g:3,max:20}];
+{n:'太陽能陣列',d:'增加供電。電力不夠時，所有星球都會變慢',c:[40,12,0],g:1.32},
+{n:'產業升級',d:'每級讓所有星球的產量 ×1.15',c:[600,300,0],g:2.1},
+{n:'鏡面驅動',d:'日鏡轉得更快，每級收成速度 ×1.08',c:[0,6000,1500],g:2.6},
+{n:'城市規劃',d:'讓熟練長得更快：同樣的收成次數，換到更高的熟練倍率',c:[60000,30000,8000],g:4,max:12},
+{n:'核融合',d:'每級讓供電 ×1.2',c:[2e5,1e5,2e4],g:2.4},
+{n:'導航電腦',d:'每級讓遠征收穫 ×1.2',c:[1e5,8e4,2e4],g:3,max:20}];
 const F=[
-{n:'貨艦',d:'載貨回家，越多載回越多',c:[4000,2000,200],g:1.16},
-{n:'護衛艦',d:'嚇阻拾荒團：降低遇襲機率，提高迎戰勝率',c:[9000,5000,800],g:1.16}];
+{n:'貨艦',d:'遠征時負責載貨，一隊裡越多艘，收穫越多',c:[4000,2000,200],g:1.16},
+{n:'護衛艦',d:'降低遠征遇襲的機率，也是打據點和迎戰的主力',c:[9000,5000,800],g:1.16}];
 const K=[
-{n:'自動擴建',d:'每秒自動升級星球與太陽能',c:3,g:1,max:1},
-{n:'時間透鏡',d:'每級收成速度 ×1.15',c:4,g:3,max:20},
-{n:'先遣隊',d:'躍遷後前 3 顆星球從更高等級開始（每級 +10）',c:5,g:3,max:5},
-{n:'休眠艙',d:'離線收益每級 +10%，累積上限（8 小時）每級 +4 小時',c:3,g:2.5,max:5}];
+{n:'自動擴建',d:'遊戲開著時，每秒自動幫你升星球和太陽能陣列',c:3,g:1,max:1},
+{n:'時間透鏡',d:'每級讓收成速度 ×1.15',c:4,g:3,max:20},
+{n:'先遣隊',d:'每級：躍遷後前 3 顆星球直接 +10 級，太陽能陣列 +4 級',c:5,g:3,max:5},
+{n:'休眠艙',d:'每級讓離線收益 +10%，最多可累積的時間（原本 8 小時）+4 小時',c:3,g:2.5,max:5}];
 const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),f:[0,0],gos:[],map:[],nx:[],scan:0,rel:{},eq:[],base:0,pick:null,tr:null,tx:0,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1,log:[],unread:0,intro:0,met:[],ev:null,bf:null,cfg:{eco:'auto',unit:'zh',rate:'sec',gain:1,snd:0,wake:0,skip:0},auOn:1,au:P.map(()=>1),bk:Date.now(),tap:[0,0],st:{play:0,best:0,at:Date.now(),runs:[]}});
 let S=fresh();
 /* 星系特性：躍遷時二選一 */
 const TR=[
-{id:'twin',n:'雙恆星',d:'收成速度 ×1.6，但耗電加倍'},
-{id:'rich',n:'富饒星帶',d:'產量 ×2，但繁榮成長變慢'},
-{id:'echo',n:'迴聲星雲',d:'繁榮成長更快，但產量 ×0.6'},
+{id:'twin',n:'雙恆星',d:'收成速度 ×1.6，但用電加倍'},
+{id:'rich',n:'富饒星帶',d:'產量 ×2，但熟練長得比較慢'},
+{id:'echo',n:'迴聲星雲',d:'熟練長得比較快，但產量 ×0.6'},
 {id:'giant',n:'孤獨巨人',d:'隨機一顆星球產量 ×10，其他 ×0.7'},
 {id:'dark',n:'將熄之星',d:'產量減半，但躍遷火種 ×1.6'},
 {id:'raid',n:'拾荒團領地',d:'遠征收穫 ×2，但遇襲機率加倍、據點更難打'},
@@ -4644,7 +4645,7 @@ const RL=[
 {id:'flag',n:'繳獲的旗幟',d:'打據點時戰力 ×1.5，打輸不損失護衛艦'},
 {id:'ember',n:'不滅之心',d:'躍遷火種 +30%'},
 {id:'sand',n:'時間沙漏',d:'躍遷後前 10 分鐘，收成速度 ×3'},
-{id:'drum',n:'喚星戰鼓',d:'點星球的力道 ×6'}];
+{id:'drum',n:'喚星戰鼓',d:'點一下星球推進的時間 ×6'}];
 const REL=5,relOf=id=>RL.find(r=>r.id===id),on=id=>S.eq.includes(id)?1+.25*((S.rel[id]||1)-1):0,tr=id=>S.tr===id,eqMax=()=>2+(S.warps>=5?1:0);
 let quietAt=Date.now(),afk=false;
 const topOrb=()=>S.o.reduce((b,o,i)=>o.l>S.o[b].l?i:b,0);
@@ -4678,8 +4679,8 @@ const TY={
 ore:{n:['廢棄船塢','碎岩環','古戰場遺跡'],d:'大量物資',k:[2.4,0,0],r:.12},
 ice:{n:['漂流圖書館','流浪劇團','沉默的觀測站'],d:'大量知識',k:[0,2.4,0],r:.14},
 gas:{n:['瓦斯星雲','無人油站','沉睡彗核'],d:'大量燃料',k:[0,0,2.4],r:.16},
-wreck:{n:['漂流殘骸','無主船隊','報廢的日鏡'],d:'三種資源，一定遇到事件',k:[.9,.9,.9],r:.25},
-port:{n:['商隊集結點','流亡者港口'],d:'招募艦艇，不會遇襲',k:[.3,.3,.3],r:0},
+wreck:{n:['漂流殘骸','無主船隊','報廢的日鏡'],d:'三種資源都有，回程一定遇到事件',k:[.9,.9,.9],r:.25},
+port:{n:['商隊集結點','流亡者港口'],d:'招募貨艦，不會遇襲',k:[.3,.3,.3],r:0},
 sig:{n:['未知訊號','無聲廣播','舊座標'],d:'可能找到遺物',k:[.5,.5,.5],r:.3}};
 const slots=()=>1+(S.warps>=1?1:0)+(S.warps>=4?1:0);
 const used=i=>S.gos.reduce((a,g)=>a+(i?g.e:g.c),0),free=i=>Math.max(0,S.f[i]-used(i)),share=i=>Math.min(free(i),Math.max(1,Math.ceil(S.f[i]/slots())));
@@ -4719,13 +4720,13 @@ const G=[
 ['蓋 3 級太陽能陣列（研究分頁）',()=>S.lab[0]>=3,[400,150,0]],
 ['任一顆星球升到 25 級，產量會翻倍',()=>S.o.some(o=>o.l>=25),[2500,1200,0]],
 ['開發「碧潮」取得燃料',()=>S.o[3].l>0,[8000,5000,1500]],
-['繁榮倍率達到 ×4',()=>reso()>=4,[4e4,2e4,5000]],
+['熟練倍率達到 ×4',()=>reso()>=4,[4e4,2e4,5000]],
 ['完成一次遠征',()=>S.trips>0,[1e5,5e4,1e4]],
 ['開發「霧環」',()=>S.o[4].l>0,[5e5,3e5,5e4]],
 ['第一次躍遷',()=>S.warps>0,[2000,1000,0]],
 ['開發「赤冠」',()=>S.o[5].l>0,[5e7,3e7,1e7]],
 ['累計 100 點火種',()=>S.dmT>=100,[1e9,5e8,1e8]],
-['繁榮倍率達到 ×100',()=>reso()>=100,[1e12,5e11,1e11]]];
+['熟練倍率達到 ×100',()=>reso()>=100,[1e12,5e11,1e11]]];
 /* 故事與抉擇：要加劇情只改這一段。[id, 標題, 內文, 解鎖條件] */
 const LORE=[
 ['gate','日鏡是什麼','這裡的恆星太老、太暗，養不活任何一顆星球。所以我們在軌道上掛鏡子，把陽光聚成一道光帶，從南極掃到北極。光掃過的地方，工廠開門，店家營業，田裡的東西熟了。掃一輪，收一次。',()=>S.o[0].l>0],
@@ -4738,7 +4739,7 @@ const LORE=[
 ['trip','外面的廢墟','艦隊回報：附近幾個星系都有城市的遺跡，街道和我們的一樣，日鏡也一樣。每一面鏡子都有編號，全部排在我們前面。',()=>S.trips>0],
 ['mist','霧環的重量','研究員說，暗物質不是看不見，是我們一直把它當成背景雜訊。濾出來之後，裡面有一段很舊的廣播，念稿的人，聲音跟你很像。',()=>S.o[4].l>0],
 ['dim','長明變暗了','恆星「長明」又暗了千分之三。這不是誰的錯，它本來就快燒完了。市民大會投了票：趁還有光，先準備下一個家。',()=>S.tot>=1e7],
-['warp','火種是什麼','每次遷徙，我們會帶走種子、圖紙、食譜和歌本，還有這一趟犯過的所有錯。大家把它們合起來叫火種。下一座城市會蓋得比較快，因為有人已經替我們錯過了。',()=>S.warps>=1],
+['warp','火種是什麼','每次躍遷，我們會帶走種子、圖紙、食譜和歌本，還有這一趟犯過的所有錯。大家把它們合起來叫火種。下一座城市會蓋得比較快，因為有人已經替我們錯過了。',()=>S.warps>=1],
 ['crown','赤冠的房東','赤冠的地底是一座巨大的反應爐，外殼是後來才鋪上去的。這顆星球是蓋出來的，合約最後一頁還留著房東的簽名，只是墨水褪光了。',()=>S.o[5].l>0],
 ['gang','拾荒團的來歷','俘虜的外套上縫著和我們一樣的市徽。他們也蓋過很熱鬧的城市，只是該走的那天捨不得走。恆星熄了，燈一盞一盞關掉，他們就一直漂到現在。',()=>S.warps>=2&&S.trips>=5],
 ['hand','你的筆跡','這次的古文明遺址裡，有一本保存得很好的市長日誌。你拿它和自己的對照，字跡完全一樣，連寫錯的地方都一樣。',()=>S.warps>=4],
@@ -4780,58 +4781,113 @@ const vet=()=>S.warps>0;
 const TABS=[[()=>1],[()=>vet()||S.o[1].l>0,'開發「霜晶」後開放研究'],[()=>vet()||S.o[3].l>0||S.f[0]>0,'開發「碧潮」取得燃料後開放艦隊'],[()=>vet()||S.tot>=1e6,'總產值達 100 萬後開放躍遷'],[()=>1]];
 const LABS=[[()=>1],[()=>1],[()=>vet()||S.o[3].l>0||S.lab[2]>0,'開發碧潮'],[()=>vet()||S.o[2].l>=10||S.lab[3]>0,'赭砂 10 級'],[()=>vet()||S.lab[0]>=8||S.lab[4]>0,'太陽能陣列 8 級'],[()=>vet()||S.trips>0||S.lab[5]>0,'完成一次遠征']];
 /* 目標的做法：[怎麼做, 帶去哪個分頁, 進度 0~1]，順序對應 G */
-G.push(['六顆星球全部 50 級',()=>S.o.every(o=>o.l>=50),[1e13,5e12,1e12]],['累計躍遷 4 次',()=>S.warps>=4,[1e4,5000,500]],['繁榮倍率達到 ×1,000',()=>reso()>=1000,[1e16,5e15,1e15]],['累計躍遷 7 次',()=>S.warps>=7,[1e4,5000,500]],['累計躍遷 12 次，找到第一面日鏡',()=>S.warps>=12,[1e5,5e4,5e3]],['打下拾荒團據點 3 級',()=>S.base>=3,[1e17,5e16,1e16]],['拿到 6 種遺物',()=>Object.keys(S.rel).length>=6,[1e18,5e17,1e17]],['打下拾荒團據點 10 級',()=>S.base>=10,[1e21,5e20,1e20]]);
+G.push(['六顆星球全部 50 級',()=>S.o.every(o=>o.l>=50),[1e13,5e12,1e12]],['累計躍遷 4 次',()=>S.warps>=4,[1e4,5000,500]],['熟練倍率達到 ×1,000',()=>reso()>=1000,[1e16,5e15,1e15]],['累計躍遷 7 次',()=>S.warps>=7,[1e4,5000,500]],['累計躍遷 12 次，找到第一面日鏡',()=>S.warps>=12,[1e5,5e4,5e3]],['打下拾荒團據點 3 級',()=>S.base>=3,[1e17,5e16,1e16]],['拿到 6 種遺物',()=>Object.keys(S.rel).length>=6,[1e18,5e17,1e17]],['打下拾荒團據點 10 級',()=>S.base>=10,[1e21,5e20,1e20]]);
 const lg=(a,b)=>Math.log10(Math.max(1,a))/Math.log10(b);
 const GH=[
-['先點星球收成，存到物資就按「升級」。等級越高，每次收成越多。',0,()=>S.o[0].l/5],
+['點星球可以收得快一點。物資夠了就按「升 1 級」，等級越高，每次收成越多。',0,()=>S.o[0].l/5],
 ['需要 120 物資。燼岩先升到 10 級左右會快很多。',0,()=>S.res[0]/120],
-['星球每升一級都會耗電。電力見底前，先到研究分頁蓋太陽能陣列。',1,()=>S.lab[0]/3],
-['專心升同一顆。每滿 25 級，那顆星球的產量直接翻倍，比平均分配划算。',0,()=>Math.max(...S.o.map(o=>o.l))/25],
+['星球每升一級都會多用一點電。頂部的電力快歸零前，去研究分頁蓋太陽能陣列。',1,()=>S.lab[0]/3],
+['先專心升同一顆。滿 25 級那顆的產量會 ×2，比平均分著升快。',0,()=>Math.max(...S.o.map(o=>o.l))/25],
 ['需要 14,000 物資和 7,000 知識。先開赭砂補物資，再升幾級產業升級。',0,()=>S.res[0]/14000*.5+Math.min(1,S.res[1]/7000)*.5],
-['繁榮來自累積的收成次數。開發的星球越多、日鏡轉得越快就越高，「城市規劃」可以加速。',1,()=>lg(reso(),4)],
+['每顆星球收成越多次就越熟練，六顆再相乘。多開發星球、讓日鏡轉快都會推高它，研究「城市規劃」能讓它長得更快。',1,()=>lg(reso(),4)],
 ['造 1 艘貨艦，挑星圖上時間短的地點出發。回來後要按「卸貨」。',2,()=>S.f[0]?.5+(S.gos.length?.4:0):0],
 ['需要 40 萬物資、15 萬知識、1.2 萬燃料。燃料不夠就升碧潮。',0,()=>Math.min(S.res[0]/4e5,S.res[1]/1.5e5,S.res[2]/12000)],
 ['總產值到 1,000 萬就能躍遷。建議等到能拿 10 點以上火種再走。',3,()=>lg(S.tot,1e7)],
 ['需要 2,000 萬物資、800 萬知識、80 萬燃料。火種加成夠高時會輕鬆很多。',0,()=>Math.min(S.res[0]/2e7,S.res[1]/8e6,S.res[2]/8e5)],
-['繼續躍遷。每次可拿的火種超過目前累計的一半，就值得走。',3,()=>S.dmT/100],
-['六顆星球的繁榮會相乘，補最弱的那顆最有效。把城市規劃升滿。',1,()=>lg(reso(),100)],
+['可拿的火種超過目前累計的一半，就可以走了。',3,()=>S.dmT/100],
+['熟練是六顆相乘，補收成次數最少的那顆最有效。城市規劃也記得升滿。',1,()=>lg(reso(),100)],
 ['用火種換「自動擴建」，電力和星球會自己升。',0,()=>S.o.reduce((a,o)=>a+Math.min(50,o.l),0)/300],
-['躍遷會解開新的航誌。',3,()=>S.warps/4],
-['提高收成速度最快：鏡面驅動和時間透鏡。',1,()=>lg(reso(),1000)],
-['繼續前進，那些編號的秘密快解開了。',3,()=>S.warps/7],
-['座標已經有了，剩下的是路。',3,()=>S.warps/12],
+['多躍遷幾次，航誌會多出新的故事。',3,()=>S.warps/4],
+['想衝熟練，先拉收成速度：鏡面驅動和時間透鏡。',1,()=>lg(reso(),1000)],
+['再躍遷幾次，日鏡編號的事就會有答案。',3,()=>S.warps/7],
+['累計躍遷 12 次就會看到。',3,()=>S.warps/12],
 ['多造護衛艦，勝率六成以上再出擊。',2,()=>S.base/3],
-['打據點，或去查未知訊號。',2,()=>Object.keys(S.rel).length/6],
-['「繳獲的旗幟」能提高戰力，打輸也不會損失。',2,()=>S.base/10]];
+['打贏據點，或派艦隊去查「未知訊號」這類地點。',2,()=>Object.keys(S.rel).length/6],
+['裝上「繳獲的旗幟」，戰力 ×1.5，打輸也不會少護衛艦。',2,()=>S.base/10]];
 /* 現在最值得做的事：[說明, 分頁] */
 function advise(){
  if(eff()<1)return[`電力只夠 ${Math.floor(eff()*100)}%，全部星球都在變慢。先升太陽能陣列。`,1];
  if(S.gos.some(g=>Date.now()>=g.end))return['艦隊回來了，去卸貨。',2];
- const n=S.o.findIndex((o,i)=>!o.l&&can(P[i].c));if(n>=0)return[`可以開發「${P[n].n}」了，多一顆星球就多一層繁榮。`,0];
- if(dmGain()>=Math.max(10,S.dmT*.5))return[`現在躍遷可拿 ${FMT(dmGain())} 點火種，值得走了。`,3];
- if(S.k.some((_,i)=>S.k[i]<K[i].max&&S.dm>=perkCost(i)))return[S.k[0]?'有火種可以換科技，花掉不影響永久加成。':'有火種可以換科技，優先拿「自動擴建」。',3];
- const l=[1,2,3,4,5].find(i=>LABS[i][0]()&&!(L[i].max&&S.lab[i]>=L[i].max)&&can(cost(L[i],S.lab[i])));if(l)return[`買得起「${L[l].n}」，研究的加成對所有星球都有效。`,1];
- const m=S.o.findIndex(o=>o.l&&o.l%25>=17);if(m>=0)return[`「${P[m].n}」再 ${25-S.o[m].l%25} 級就產量翻倍，先集中升它。`,0];
- if(gen()<need()*1.1)return['電力快用完了，先備一級太陽能陣列。',1];
- if(free(0)&&S.gos.length<slots())return['艦隊有空位，星圖上挑一個地點出發。',2];
- if(free(1)&&winOf(free(1))>.6&&S.gos.length<slots())return['護衛艦夠強了，可以打據點拿遺物。',2];
+ const n=S.o.findIndex((o,i)=>!o.l&&can(P[i].c));if(n>=0)return[`可以開發「${P[n].n}」了，多一顆星球，熟練倍率就多乘一項。`,0];
+ if(dmGain()>=Math.max(10,S.dmT*.5))return[`現在躍遷可拿 ${FMT(dmGain())} 點火種，差不多可以走了。`,3];
+ if(S.k.some((_,i)=>S.k[i]<K[i].max&&S.dm>=perkCost(i)))return[S.k[0]?'有火種可以換火種科技，花掉不會扣累計的加成。':'有火種可以換火種科技，先拿「自動擴建」。',3];
+ const l=[1,2,3,4,5].find(i=>LABS[i][0]()&&!(L[i].max&&S.lab[i]>=L[i].max)&&can(cost(L[i],S.lab[i])));if(l)return[`「${L[l].n}」買得起了，研究對六顆星球都有效。`,1];
+ const m=S.o.findIndex(o=>o.l&&o.l%25>=17);if(m>=0)return[`「${P[m].n}」再 ${25-S.o[m].l%25} 級產量就 ×2，先升它。`,0];
+ if(gen()<need()*1.1)return['電力快不夠了，先多蓋一級太陽能陣列。',1];
+ if(free(0)&&S.gos.length<slots())return['還有任務名額，去星圖挑一個地點出發。',2];
+ if(free(1)&&winOf(free(1))>.6&&S.gos.length<slots())return['打據點的勝率過六成了，可以去拿遺物。',2];
  if(Object.keys(S.rel).length>S.eq.length&&S.eq.length<eqMax())return['有遺物還沒裝備。',2];
- return['先存資源，或點星球讓日鏡多轉一段。',0]}
+ return['沒有急事。先存資源，或點星球讓收成快一點。',0]}
 /* 說明：[標題, 開放條件, 內容(可帶即時數字), 解鎖提示] */
 const HELP=[
-['星球與升級',()=>1,()=>'每次收成 = 基礎產量 × 等級 × 每 25 級加成 × 總倍率。每滿 25 級再 ×2，所以集中衝到 25、50、75 級最划算。'],
-['離線收益',()=>S.o[1].l>0||vet(),()=>`關掉也照常產出，目前一次最多累積 ${8+4*S.k[3]} 小時。遠征也會照時間走，但升級要回來自己按。`,'開發霜晶'],
-['電力',()=>S.o[1].l>0||vet(),()=>`越遠的星球每級越耗電：燼岩 1、霜晶 2，一路到赤冠 6。目前用 ${FMT(need())}，可供應 ${FMT(gen())}。供應不足時，全部星球按比例變慢。`,'開發霜晶'],
+['星球與升級',()=>1,()=>'日鏡掃完一輪，星球就收成一次。每次的產量 = 基礎產量 × 等級 × 25 級加成 × 總加成。每滿 25 級，那顆星球的產量 ×2，所以先把一顆衝到 25、50、75 級最快。'],
+['離線收益',()=>S.o[1].l>0||vet(),()=>`關掉遊戲也照常產出，目前最多算 ${8+4*S.k[3]} 小時。遠征照樣在飛，但升級和自動擴建要開著遊戲才會動。`,'開發霜晶'],
+['電力',()=>S.o[1].l>0||vet(),()=>`星球每升一級就多用電，越遠的越多：燼岩 1、霜晶 2，一路到赤冠 6。現在用電 ${FMT(need())}，供電 ${FMT(gen())}。供電不夠時，所有星球的收成速度按比例變慢。`,'開發霜晶'],
 ['產業升級',()=>S.o[1].l>0||vet(),()=>`每級讓所有星球產量 ×1.15，會一直相乘。目前 ×${FMT(Math.pow(1.15,S.lab[1]))}。`,'開發霜晶'],
-['繁榮',()=>reso()>=1.5||vet(),()=>`每顆星球的收成次數都會變成自己的倍率，再六顆相乘。目前共 ×${FMT(reso())}。速度不只讓收成變快，也會推高繁榮，所以加速很值得。`,'繁榮到 ×1.5'],
-['燃料與鏡面',()=>S.o[3].l>0||vet(),()=>`燃料主要用在鏡面驅動、核融合和造艦。鏡面驅動每級收成速度 ×1.08，目前總收成速度 ×${speed().toFixed(2)}。`,'開發碧潮'],
-['艦隊與遠征',()=>S.f[0]>0||vet(),()=>`收穫 = 目前產量 × 航程 × 貨艦規模。每個地點產的東西不同，派出後換新的，不喜歡就重新掃描。護衛艦降低遇襲率；遇襲會損失該隊四分之一艦艇，貨剩四成。可以隨時召回，拿回一部分。`,'造出第一艘貨艦'],
-['跟艦艇互動',()=>S.f[0]>0||vet(),()=>'待命的艦艇會繞著星球飛，直接點它：貨艦每 60 秒送來一箱貨，護衛艦每 90 秒能讓任務中的艦隊少飛一成時間。艦隊回來會停在星球旁邊，點它就能卸貨。','造出第一艘貨艦'],
-['據點與遺物',()=>S.f[1]>0||vet(),()=>`據點只派護衛艦，現在打 ${S.base+1} 級的勝率是 ${Math.round(winOf(free(1))*100)}%。打贏三選一拿遺物，打輸損失三成護衛艦。遺物會改規則：例如「單星誓約」適合只養一顆星球，「均衡之環」適合六顆一起升。換遺物時，記得調整自動升級要升哪幾顆。`,'造出第一艘護衛艦'],
+['熟練',()=>reso()>=1.5||vet(),()=>`每顆星球收成越多次就越熟練，熟練就是它自己的倍率，六顆再相乘成熟練倍率，目前 ×${FMT(reso())}。收成速度越快，次數累積越快，所以加速也會推高熟練。躍遷後從頭累積。`,'熟練倍率到 ×1.5'],
+['燃料與鏡面',()=>S.o[3].l>0||vet(),()=>`燃料用來研究鏡面驅動、核融合，和造船。鏡面驅動每級收成速度 ×1.08，目前收成速度 ×${speed().toFixed(2)}，電力不夠的減速也算在裡面。`,'開發碧潮'],
+['艦隊與遠征',()=>S.f[0]>0||vet(),()=>`遠征的收穫看三件事：你現在的每秒產量、航程多長、這隊有幾艘貨艦。每個地點偏重的資源不同，派出後星圖會補上新地點，不喜歡可以重新掃描。護衛艦能降低遇襲機率；遇襲會損失這隊四分之一的艦艇，收穫只剩四成。飛到一半也能召回，按飛了多久，最多拿回一半。`,'造出第一艘貨艦'],
+['跟艦艇互動',()=>S.f[0]>0||vet(),()=>'待命的艦艇會繞著星球飛，可以直接點。貨艦每 60 秒能送來一箱貨，大約是 8 秒的產量；護衛艦每 90 秒能讓所有任務中艦隊的剩餘時間 −10%。任務回來的艦隊會停在星球旁邊，點它就能卸貨。','造出第一艘貨艦'],
+['據點與遺物',()=>S.f[1]>0||vet(),()=>`打據點只派護衛艦，現在打 ${S.base+1} 級的勝率是 ${Math.round(winOf(free(1))*100)}%。打贏可以三選一拿遺物，打輸會損失三成護衛艦。遺物會改規則，例如「單星誓約」適合只養一顆星球，「均衡之環」適合六顆一起升。換遺物時，記得也改一下自動擴建要升哪幾顆。據點等級躍遷後不會重來。`,'造出第一艘護衛艦'],
 ['星系特性',()=>vet(),()=>S.tr?`目前是「${TR.find(t=>t.id===S.tr).n}」：${TR.find(t=>t.id===S.tr).d}。下次躍遷可以二選一。`:'躍遷時從兩個星系選一個，每個都有好處和代價，搭配遺物效果更大。','完成第一次躍遷'],
-['航途抉擇',()=>S.met.length>0||vet(),()=>`返航時可能遇到事件，航程越長越常見。迎戰勝率看護衛艦，現在是 ${Math.round(odds()*100)}%。有些事件只在 5 分鐘以上的航線出現。`,'完成一次遠征'],
-['躍遷',()=>S.tot>=1e6||vet(),()=>`重置星系換火種，累計每 1 點讓產量永久 +4%。目前累計 ${FMT(S.dmT)} 點。可拿的量超過累計的一半，就是不錯的時機。`,'總產值達 100 萬'],
-['火種科技',()=>vet(),()=>'花掉火種不會減少永久加成，放心用。建議順序：自動擴建、時間透鏡、先遣隊、休眠艙。','完成第一次躍遷']];
+['航途抉擇',()=>S.met.length>0||vet(),()=>`遠征回來時有機會遇到事件，去「漂流殘骸」一定會遇到。航程越長，事件給的東西越多，有些事件只在 5 分鐘以上的航線出現。迎戰勝率看護衛艦總數，現在是 ${Math.round(odds()*100)}%。`,'完成一次遠征'],
+['躍遷',()=>S.tot>=1e6||vet(),()=>`換到新星系，把這裡的進度換成火種。累計火種每 1 點讓產量永久 +4%，目前累計 ${FMT(S.dmT)} 點。可拿的量超過累計的一半，就是不錯的時機。`,'總產值達 100 萬'],
+['火種科技',()=>vet(),()=>'花掉可用火種不會扣累計，永久加成不受影響。建議順序：自動擴建、時間透鏡、先遣隊、休眠艙。','完成第一次躍遷']];
+const rx=v=>v<100?v.toFixed(2):FMT(v),planNext=()=>{S.lab[3]++;const b=reso();S.lab[3]--;return b};
+/* 名詞：遊戲裡所有文案照這裡的意思用。[分類, [[名詞, 定義]...]] */
+const GLOSS=[
+['資源',[
+['物資','升級星球、研究、造船都要用。燼岩、赭砂產，赤冠也產一些。'],
+['知識','研究和比較貴的升級要用。霜晶、霧環產。'],
+['燃料','鏡面驅動、核融合和造船要用。碧潮產。'],
+['電力','存不起來，只看「供電 − 用電」。不夠時，所有星球的收成速度按比例變慢，頂部會顯示效率。'],
+['供電','太陽能陣列和核融合給的電。'],
+['用電','星球每升一級就多用電，燼岩每級 1、霜晶 2，一路到赤冠 6。'],
+['總產值','這個星系賺到的資源加起來：物資算 1、知識算 1.5、燃料算 3。到 100 萬開放躍遷分頁，到 1,000 萬才能躍遷。'],
+['火種','躍遷時拿到。「可用」拿來買火種科技；「累計」每 1 點讓產量永久 +4%，花掉可用的不會扣累計。']]],
+['星球',[
+['日鏡','軌道上的鏡子，把陽光聚成一道光帶，從南極掃到北極。'],
+['收成','光帶掃完一輪，星球就產出一次。'],
+['收成時間','一輪要幾秒。燼岩 2 秒，越遠越久，赤冠 22 秒，再除以收成速度。'],
+['收成速度','所有日鏡轉多快的倍率。鏡面驅動、時間透鏡會加，電力不夠會減。'],
+['產量','一次收成拿到多少（設定裡可以改看每秒）。等於基礎產量 × 等級 × 25 級加成 × 總加成。'],
+['等級','星球升了幾級，每級產量都會增加，也會多用電。'],
+['25 級加成','每滿 25 級，那顆星球的產量 ×2。'],
+['稱號','前哨站、聚落、小鎮、城市、大都會、星際名城。只看等級，沒有加成。'],
+['熟練','星球收成越多次就越熟練，變成它自己的倍率。躍遷後從頭累積。'],
+['熟練倍率','六顆星球的熟練相乘，顯示在畫面右上角。'],
+['點星球','所有星球的時間往前推 0.4 秒，收成會快一點。']]],
+['加成',[
+['總加成','所有星球共用的倍率：產業升級 × 熟練倍率 × 火種 × 遺物 × 星系特性 × 產量加倍。'],
+['產量加倍','航途事件給的限時效果，時間顯示在熟練倍率下面。'],
+['離線收益','關掉遊戲時照常產出，最多算 8 小時，休眠艙可以拉長。']]],
+['研究',[
+['太陽能陣列','增加供電，等級越高加越多。'],
+['產業升級','每級產量 ×1.15。'],
+['鏡面驅動','每級收成速度 ×1.08。'],
+['城市規劃','讓熟練長得更快，最多 12 級。說明裡會寫升 1 級後熟練倍率變多少。'],
+['核融合','每級供電 ×1.2。'],
+['導航電腦','每級遠征收穫 ×1.2，最多 20 級。']]],
+['艦隊',[
+['貨艦','遠征時負責載貨。'],
+['護衛艦','降低遇襲機率，打據點和迎戰都靠它。'],
+['待命','沒有出任務的艦艇，會繞著星球飛，可以點它互動。'],
+['任務','派出去的一隊，去星圖地點叫遠征，打據點叫出擊。'],
+['任務名額','同時能派幾隊。一開始 1 隊，躍遷 1 次、4 次後各多 1 隊。'],
+['收穫','遠征帶回來的資源，看每秒產量、航程和這隊的貨艦數。'],
+['遇襲','遠征途中被拾荒團攔下，損失這隊四分之一的艦艇，收穫只剩四成。'],
+['召回','提早叫回來，不會遇襲，按飛了多久最多拿回一半。'],
+['據點','拾荒團的基地。打贏升一級、三選一拿遺物；打輸損失三成護衛艦。'],
+['互動','點待命的貨艦，每 60 秒送一箱貨（約 8 秒的產量）；點護衛艦，每 90 秒讓任務中艦隊的剩餘時間 −10%。']]],
+['躍遷',[
+['躍遷','換到新的星系。資源、星球、研究、艦艇和熟練歸零，換成火種。'],
+['留下來的','火種、火種科技、遺物、據點等級、目標進度和航誌。'],
+['星系特性','躍遷時二選一，每個都有好處和代價。'],
+['火種科技','用可用火種買的永久能力。'],
+['遺物','會改變規則的道具。拿到重複的會升 1 級，效果 +25%。可裝 2 件，第 5 次躍遷後 3 件。']]],
+['其他',[
+['目標','畫面中間那條。完成後按「領獎」拿資源。'],
+['航誌','達成條件後解開的故事，在手冊分頁看。']]]];
 </script>
 <script>
 {
@@ -4886,12 +4942,12 @@ function draw(){
  if(tab===0)P.forEach((p,i)=>{const o=S.o[i],id='o'+i;$(id).hidden=i>0&&!S.o[i-1].l&&!o.l;if($(id).hidden)return;
   const n=o.l?amount(p,o.l,S.buy):1,c=cost(p,o.l,n),r=p.r<3?R[p.r]:'三種資源';
   set($(id+'l'),o.l?o.l+' 級 '+rank(o.l):'');$(id+'p').firstChild.style.width=(o.l%25)*4+'%';$(id+'p').className='p25'+(o.l%25>=22?' near':'');$(id+'p').style.visibility=o.l?'':'hidden';
-  set($(id+'d'),o.l?`${S.cfg.rate==='sec'?`每秒 ${r} ${fmt(lap(i)*speed()/p.T)}`:`每次 ${r} ${fmt(lap(i))}`}，繁榮 ×${resOf(i).toFixed(2)}<br>${25-o.l%25} 級後產量翻倍${benTxt(orbBen(i,n))}`:`${P[i].d}<br>產出${r}，每級耗電 ${i+1}`);
+  set($(id+'d'),o.l?`${S.cfg.rate==='sec'?`每秒 ${r} ${fmt(lap(i)*speed()/p.T)}`:`每次 ${r} ${fmt(lap(i))}`}，熟練 ×${resOf(i).toFixed(2)}<br>再 ${25-o.l%25} 級產量 ×2${benTxt(orbBen(i,n))}`:`${P[i].d}<br>產出${r}，每級用電 ${i+1}`);
   set($(id+'b'),(o.l?'升 '+n+' 級':'開發')+costTxt(c));$(id+'b').disabled=!can(c)});
- if(tab===1)L.forEach((x,i)=>{const id='l'+i,op=LABS[i][0]();if(!op){set($(id+'l'),'');set($(id+'d'),'尚未開放');set($(id+'b'),'需要<small>'+LABS[i][1]+'</small>');$(id+'b').disabled=true;return}const mx=x.max&&S.lab[i]>=x.max,c=cost(x,S.lab[i]);set($(id+'l'),S.lab[i]+' 級');set($(id+'d'),(i?x.d:`${x.d}<br>目前 ${fmt(need())} / ${fmt(gen())}`)+(mx||i===5||!i&&eff()>=1?'':benTxt(labBen(i))));set($(id+'b'),mx?'已滿級':'升級'+costTxt(c));$(id+'b').disabled=mx||!can(c)});
+ if(tab===1)L.forEach((x,i)=>{const id='l'+i,op=LABS[i][0]();if(!op){set($(id+'l'),'');set($(id+'d'),'尚未開放');set($(id+'b'),'需要<small>'+LABS[i][1]+'</small>');$(id+'b').disabled=true;return}const mx=x.max&&S.lab[i]>=x.max,c=cost(x,S.lab[i]);set($(id+'l'),S.lab[i]+' 級');set($(id+'d'),(i?x.d+(i===3&&!mx?`<br>升 1 級：熟練倍率 ×${rx(reso())} → ×${rx(planNext())}`:''):`${x.d}<br>現在用電 ${fmt(need())}，供電 ${fmt(gen())}`)+(mx||i===5||!i&&eff()>=1?'':benTxt(labBen(i))));set($(id+'b'),mx?'已滿級':'升級'+costTxt(c));$(id+'b').disabled=mx||!can(c)});
  if(tab===2){F.forEach((x,i)=>{const id='f'+i,n=amount(x,S.f[i],S.buy),c=cost(x,S.f[i],n);set($(id+'l'),S.f[i]+' 艘');const w=tapWait(i);set($(id+'d'),x.d+(S.f[i]?`<br><span class="gn">${free(i)?`待命 ${free(i)} 艘，${w?w+' 秒後可互動':'點圖示互動'}`:'全部出任務中'}</span>`:''));$('fi'+i).classList.toggle('rdy',!w&&free(i)>0);$('fi'+i).classList.toggle('off',!S.f[i]);set($(id+'b'),'建造 '+n+costTxt(c));$(id+'b').disabled=!can(c)});
   drawFleet()}
- if(tab===3){const g=dmGain();set($('dg'),'+'+fmt(g)+' 火種');set($('dn'),g?`躍遷後產量加成變為 +${fmt((S.dmT+g)*4)}%（目前 +${fmt(S.dmT*4)}%）`:`本星系累積總產值達 1,000 萬才能躍遷，目前 ${fmt(S.tot)}`);$('warp').disabled=!g;
+ if(tab===3){const g=dmGain();set($('dg'),'+'+fmt(g)+' 火種');set($('dn'),g?`躍遷後火種加成會變成 +${fmt((S.dmT+g)*4)}%（現在 +${fmt(S.dmT*4)}%）`:`這個星系的總產值到 1,000 萬才能躍遷，目前 ${fmt(S.tot)}`);$('warp').disabled=!g;
   set($('dm'),`可用 ${fmt(S.dm)}，累計 ${fmt(S.dmT)}`);
   K.forEach((x,i)=>{const id='k'+i,mx=S.k[i]>=x.max,c=perkCost(i);set($(id+'l'),S.k[i]+'/'+x.max);set($(id+'d'),x.d);set($(id+'b'),mx?'已滿級':'取得<small>火種 '+fmt(c)+'</small>');$(id+'b').disabled=mx||S.dm<c})}
 }
@@ -4900,13 +4956,13 @@ function draw(){
 let fsig='';const dhms=s=>dur(Math.max(1,s));
 function drawFleet(){const now=Date.now(),ready=g=>now>=g.end,sig=JSON.stringify([S.gos.map(g=>[g.at,g.y,ready(g)]),S.map.map(c=>c.id),S.eq,S.rel,slots(),S.base,S.tr,free(0)>0,free(1)>0]);
  if(sig!==fsig){fsig=sig;const full=S.gos.length>=slots();
-  $('fl').innerHTML=`<h2>任務中 ${S.gos.length} / ${slots()}</h2>`+(S.gos.length?S.gos.map((g,j)=>`<div class="row nx"><div><strong>${g.n}</strong><p id="gx${j}"></p><div class="rt"><i class="a" style="background-image:url(${TH[foc]})"></i><i class="z"></i><img id="gb${j}" src="${SH[g.c?0:1]}" alt=""></div></div><button class="buy${ready(g)?'':' rc'}" data-g="${j}">${ready(g)?(g.y==='base'?'看戰果':'卸貨'):'召回<small id="gr'+j+'"></small>'}</button></div>`).join(''):`<p class="note">艦隊都在家。${slots()<3?`再躍遷${S.warps<1?'一次':'到第 4 次'}可以多派一隊。`:''}</p>`)
-  +`<h2>星圖</h2><p class="note">每隊平均分配貨艦和護衛艦。派出後會換上新地點。</p>`
+  $('fl').innerHTML=`<h2>任務中 ${S.gos.length} / ${slots()}</h2>`+(S.gos.length?S.gos.map((g,j)=>`<div class="row nx"><div><strong>${g.n}</strong><p id="gx${j}"></p><div class="rt"><i class="a" style="background-image:url(${TH[foc]})"></i><i class="z"></i><img id="gb${j}" src="${SH[g.c?0:1]}" alt=""></div></div><button class="buy${ready(g)?'':' rc'}" data-g="${j}">${ready(g)?(g.y==='base'?'看戰果':'卸貨'):'召回<small id="gr'+j+'"></small>'}</button></div>`).join(''):`<p class="note">艦隊都在家。${slots()<3?`再躍遷${S.warps<1?'一次':'到第 4 次'}，任務名額 +1。`:''}</p>`)
+  +`<h2>星圖</h2><p class="note">出發時，待命的艦艇會平均分到每個任務名額。派出後星圖會補上新地點。</p>`
   +`<div class="row nx"><div><strong>拾荒團據點</strong> <b>${S.base+1} 級</b><p>打贏可以三選一拿遺物<br><span id="bw"></span></p></div><button class="buy" data-m="-1"${full||!free(1)?' disabled':''}>${free(1)?'出擊':'缺護衛艦'}<small>${dhms(600*tMul())}</small></button></div>`
   +S.map.map((c,i)=>`<div class="row nx"><div><strong>${c.n}</strong><p>${TY[c.y].d}<br><span id="mh${i}"></span></p></div><button class="buy" data-m="${i}"${full||!free(0)?' disabled':''}>${free(0)?'出發':'缺貨艦'}<small>${dhms(c.t*tMul())}</small></button></div>`).join('')
   +`<div class="seg"><button class="plain" id="scan"></button></div><h2>遺物 ${S.eq.length} / ${eqMax()}</h2><p class="note">裝備後會改變規則，隨時可以換，躍遷也會保留。${eqMax()<3?'第 5 次躍遷後可以裝三件。':''}</p>`
   +(Object.keys(S.rel).length?RL.filter(r=>S.rel[r.id]).map(r=>{const e=S.eq.includes(r.id);return`<div class="row nx${e?' eqd':''}"><div><strong>${r.n}</strong> <b>${S.rel[r.id]} 級</b><p>${r.d}${S.rel[r.id]>1?`<br><span class="gn">等級加成：效果 +${(S.rel[r.id]-1)*25}%</span>`:''}</p></div><button class="buy${e?' rc':''}" data-r="${r.id}">${e?'卸下':'裝備'}</button></div>`}).join(''):'<p class="note">還沒有遺物。打據點，或去查未知訊號。</p>')}
- S.gos.forEach((g,j)=>{const l=(g.end-now)/1e3;set($('gx'+j),l>0?`${g.y==='base'?`護衛艦 ${g.e}，勝率 ${Math.round(winOf(g.e)*100)}%`:`貨艦 ${g.c}，護衛艦 ${g.e}`}<br>${dur(l)}後返航`:'已經回來了');{const q=Math.min(1,Math.max(0,1-l/g.t)),e=$('gb'+j);e.style.left=(q<.5?q*2:2-q*2)*100+'%';e.className=q<.5?'':'bk'}const e=$('gr'+j);if(e)set(e,g.y==='base'?'放棄進攻':`拿回 ${Math.floor(backPart(g)*100)}%`)});
+ S.gos.forEach((g,j)=>{const l=(g.end-now)/1e3;set($('gx'+j),l>0?`${g.y==='base'?`護衛艦 ${g.e}，勝率 ${Math.round(winOf(g.e)*100)}%`:`貨艦 ${g.c}，護衛艦 ${g.e}`}<br>${dur(l)}後回來`:'已經回來了');{const q=Math.min(1,Math.max(0,1-l/g.t)),e=$('gb'+j);e.style.left=(q<.5?q*2:2-q*2)*100+'%';e.className=q<.5?'':'bk'}const e=$('gr'+j);if(e)set(e,g.y==='base'?'放棄進攻':`拿回 ${Math.floor(backPart(g)*100)}%`)});
  set($('bw'),free(1)?`派出 ${free(1)} 艘護衛艦，勝率 ${Math.round(winOf(free(1))*100)}%`:'護衛艦越多，勝率越高');
  S.map.forEach((c,i)=>set($('mh'+i),free(0)?`預估 ${list(haul(c))||'少量'}${TY[c.y].r?`，遇襲 ${Math.round(riskOf(c)*100)}%`:''}`:'需要貨艦'));
  const w=Math.ceil((S.scan+12e4-now)/1e3);set($('scan'),w>0?`重新掃描（${w} 秒）`:'重新掃描星圖');$('scan').disabled=w>0}
@@ -4918,14 +4974,15 @@ $('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
  else if(d.g!==undefined){const g=S.gos[+d.g];if(!g)return;if(Date.now()<g.end){talk('召回艦隊？',g.y==='base'?'放棄這次進攻，護衛艦馬上回來，沒有損失。':`馬上回來，不會遇襲，但只拿得到約 ${Math.floor(backPart(g)*100)}% 的收穫。`,[['召回','',0,()=>{const j=S.gos.indexOf(g),h=j>=0?recall(j):null;hush();if(h)toast(list(h)?'召回：帶回 '+list(h):g.n+'：已召回');save();draw()}],['繼續飛','',0,hush]]);return}
   unload(+d.g)}
  draw()});
-const pickDlg=()=>talk('找到遺物，選一件',`可裝備 ${eqMax()} 件，重複拿到會升級。`,S.pick.map(id=>{const r=relOf(id),l=S.rel[id]||0;return[r.n+(l?` ${l} → ${l+1} 級`:''),r.d,0,()=>{take(id);hush();toast((S.eq.includes(id)?'已裝備：':'收下：')+r.n);save();draw()}]}));
+const pickDlg=()=>talk('找到遺物，選一件',`最多裝 ${eqMax()} 件。拿到已經有的，會升 1 級，效果 +25%。`,S.pick.map(id=>{const r=relOf(id),l=S.rel[id]||0;return[r.n+(l?` ${l} → ${l+1} 級`:''),r.d,0,()=>{take(id);hush();toast((S.eq.includes(id)?'已裝備：':'收下：')+r.n);save();draw()}]}));
 const trOf=id=>TR.find(t=>t.id===id);
-$('warp').onclick=()=>{const g=dmGain();if(!g)return;talk('下一個星系',`這次會得到 ${fmt(g)} 點火種。兩個座標都到得了，選一個。`,[...S.nx.map(id=>{const t=trOf(id);return[t.n,t.d,0,()=>{hush();const n=warp(id);if(n){had=null;warpFx();toast(`抵達${t.n}，火種 +${fmt(n)}`);save();show(3)}}]}),['先不走','',0,hush]])};
-let page=0;const sub=n=>{page=n;$('g0').hidden=n!==0;$('g1').hidden=n!==1;$('b0').setAttribute('aria-pressed',!n);$('b1').setAttribute('aria-pressed',!!n);if(n){S.unread=0;book()}else guide()};
-$('b0').onclick=()=>sub(0);$('b1').onclick=()=>sub(1);$('adb').onclick=()=>show(advise()[1]);
+$('warp').onclick=()=>{const g=dmGain();if(!g)return;talk('下一個星系',`這次可以拿 ${fmt(g)} 點火種。下一個星系有兩個選擇，各有好處和代價。`,[...S.nx.map(id=>{const t=trOf(id);return[t.n,t.d,0,()=>{hush();const n=warp(id);if(n){had=null;warpFx();toast(`抵達${t.n}，火種 +${fmt(n)}`);save();show(3)}}]}),['先不走','',0,hush]])};
+let page=0;const sub=n=>{page=n;for(const k of[0,1,2]){$('g'+k).hidden=n!==k;$('b'+k).setAttribute('aria-pressed',n===k)}if(n===1){S.unread=0;book()}else if(n===2)gloss();else guide()};
+$('b0').onclick=()=>sub(0);$('b1').onclick=()=>sub(1);$('b2').onclick=()=>sub(2);
+const gloss=()=>set($('gloss'),GLOSS.map(([h,a])=>`<h2>${h}</h2><dl>${a.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`).join(''));$('adb').onclick=()=>show(advise()[1]);
 function guide(){$('ad').textContent=advise()[0];
- const m=[['產業升級',Math.pow(1.15,S.lab[1])],['繁榮',reso()],['火種',1+.04*S.dmT],['收成速度',speed()]],top=Math.max(1,...m.map(x=>Math.log10(Math.max(1,x[1]))));
- set($('mul'),m.map(([n,v])=>`<div class="mu"><span>${n}</span><i><i style="width:${Math.max(2,Math.log10(Math.max(1,v))/top*100)}%"></i></i><b>×${v<100?v.toFixed(2):fmt(v)}</b></div>`).join('')+'<p class="note">四項相乘就是總加成，升最短的那項通常最便宜。</p>');
+ const m=[['產業升級',Math.pow(1.15,S.lab[1])],['熟練',reso()],['火種',1+.04*S.dmT],['收成速度',speed()]],top=Math.max(1,...m.map(x=>Math.log10(Math.max(1,x[1]))));
+ set($('mul'),m.map(([n,v])=>`<div class="mu"><span>${n}</span><i><i style="width:${Math.max(2,Math.log10(Math.max(1,v))/top*100)}%"></i></i><b>×${v<100?v.toFixed(2):fmt(v)}</b></div>`).join('')+'<p class="note">前三項乘進每次收成的產量，收成速度決定多久收一次；遺物和星系特性另外再乘。最短的那條通常最便宜補。</p>');
  const open=HELP.filter(h=>h[1]()),next=HELP.find(h=>!h[1]());
  set($('help'),open.map(h=>`<article><h3>${h[0]}</h3><p>${h[2]()}</p></article>`).join('')+(next?`<p class="note">下一篇說明在「${next[3]}」後開放，還有 ${HELP.length-open.length} 篇。</p>`:''))}
 let had=null;
@@ -4933,14 +4990,14 @@ function unlocks(){const now=[...TABS.slice(1,4).map((t,i)=>t[0]()?['研究','�
 /* 故事與抉擇 */
 let born=0;const talk=(t,p,btns)=>{$('kt').textContent=t;$('kp').textContent=p;$('kb').innerHTML=btns.map((b,i)=>`<button class="buy wide${i?' alt':''}" id="kb${i}"${b[2]?' disabled':''}>${b[0]}${b[1]?`<small>${b[1]}</small>`:''}</button>`).join('');btns.forEach((b,i)=>$('kb'+i).onclick=()=>{if(performance.now()-born>500)b[3]()});born=performance.now();$('talk').hidden=false};
 const hush=()=>{$('talk').hidden=true};
-const INTRO=[['歡迎上任，市長','移民船抵達「長明」。這裡有六顆荒涼的星球，船上有四千人，和一整箱還沒拆的建築圖。大家在等你說第一句話。'],
-['每顆星球都有拿手的事','燼岩的火山能煉東西，霜晶的長夜適合蓋劇院和學校，赭砂埋著古文明，碧潮有魚也有瓦斯，霧環藏著暗物質。最遠的赤冠，等著變成所有航線的終點。'],
-['你能做的事','日鏡會把陽光聚成光帶掃過星球，掃一輪，收成一次；點一下星球，能讓它多轉一段。升級會蓋出新的街區，讓前哨站長成大都會。']];
+const INTRO=[['歡迎上任，市長','移民船到了「長明」星系。六顆星球都還是荒地，船上有四千個人，和一整箱還沒拆的建築圖。從今天起，你是這裡的市長。'],
+['六顆星球','燼岩有火山，適合蓋工廠。霜晶的夜晚很長，大家都待在劇院和圖書館。赭砂底下埋著古城，碧潮有魚也有瓦斯，霧環飄著暗物質。最遠的赤冠，以後會是所有航線的終點。'],
+['怎麼玩','軌道上的日鏡把陽光聚成一道光帶，從南極掃到北極，掃完一輪，星球就收成一次。點星球可以讓日鏡多轉一小段。物資夠了就升級，星球會從前哨站慢慢長成大都會。']];
 const intro=(i=0)=>talk(...INTRO[i],[[i<2?'繼續':'開始值班','',0,()=>{if(i<2)intro(i+1);else{S.intro=1;hush();save()}}]]);
 $('again').onclick=()=>intro();
 const ask=()=>{const e=EV.find(e=>e.id===S.ev.id);if(!e){S.ev=null;return}talk(e.t,e.d,e.c.map((c,i)=>[c[0],c[1]()+(c[3]&&!c[3]()?'（沒有護衛艦）':''),c[3]&&!c[3](),()=>{const m=choose(i);save();draw();talk(e.t,m,[['繼續航行','',0,hush]])}]))};
 const book=()=>{$('lc').textContent=`已找到 ${S.log.length} / ${LORE.length} 則`;$('logs').innerHTML=LORE.filter(l=>S.log.includes(l[0])).reverse().map(l=>`<article><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('')};
-function story(){unlocks();if(tab===4&&!page)guide();const n=newLore();if(n.length){if(!S.cfg.skip)toast(n.length>1?`航誌新增 ${n.length} 則`:'航誌：'+n[0][1]);if(tab===4&&page)sub(1)}
+function story(){unlocks();if(tab===4&&!page)guide();const n=newLore();if(n.length){if(!S.cfg.skip)toast(n.length>1?`航誌新增 ${n.length} 則`:'航誌：'+n[0][1]);if(tab===4&&page===1)sub(1)}
  $('dot').hidden=!S.unread;$('fd').hidden=!S.gos.some(g=>Date.now()>=g.end)&&!S.pick;set($('trn'),S.tr?trOf(S.tr).n+(S.tr==='giant'?'：'+P[S.tx].n:''):'');if($('talk').hidden&&$('back').hidden&&$('set').hidden){if(!S.intro&&!S.cfg.skip)intro();else if(S.pick)pickDlg();else if(S.ev)ask()}}
 
 /* 省電：手動開啟，或自動模式下 30 秒沒碰螢幕 */
@@ -4966,11 +5023,11 @@ function upRow(id,n,unit,extra){again($(id+'b'),'hit');again($(id+'l'),'bump');
  let f=flies[id];if(f){clearTimeout(f.t);f.n+=n;f.x+=extra||0}else{f=flies[id]={n,x:extra||0,e:document.createElement('span')};$(id).append(f.e)}
  f.e.textContent=`+${f.n} ${unit}`+(f.x?`，${S.cfg.rate==='sec'?'每秒':'每次'} +${fmt(f.x)}`:'');f.e.className='';again(f.e,'fly');f.t=setTimeout(()=>{f.e.remove();delete flies[id]},900);
  if(id[0]!=='o')sound('up')}
-function upOrbit(i,l,a){const o=S.o[i];if(!l){focus(i,1,true);glow[i]=1;sound('open');toast('開始建設：'+P[i].n);again($('o'+i+'b'),'hit');return}
+function upOrbit(i,l,a){const o=S.o[i];if(!l){focus(i,1,true);glow[i]=1;sound('open');toast('開發：'+P[i].n);again($('o'+i+'b'),'hit');return}
  if(i!==foc)focus(i,Math.sign(i-foc));dots();
  upRow('o'+i,o.l-l,'級',(lap(i)-a)*(S.cfg.rate==='sec'?speed()/P[i].T:1));
  if(Math.floor(o.l/25)>Math.floor(l/25))mile(i,o.l,l,true);else{sound('up');if(!calm&&!low()&&waves.length<8)waves.push({i,a:1})}}
-function mile(i,l,l0,loud){hot25[i]=1;if(loud){big={t:1.6,s:`${P[i].n} 更繁榮了 ×${Math.pow(2,Math.floor(l/25)-Math.floor(l0/25))}`,c:P[i].col[0]};sound('mile')}
+function mile(i,l,l0,loud){hot25[i]=1;if(loud){big={t:1.6,s:`${P[i].n} 產量 ×${Math.pow(2,Math.floor(l/25)-Math.floor(l0/25))}`,c:P[i].col[0]};sound('mile')}
  if(calm||low())return;const[x,y]=pos(i),q=i===foc?Math.min(W,H)*.34:12;for(let j=0;j<(loud?26:10);j++){const d=Math.random()*7,v=50+Math.random()*130;bits.push({x:x+Math.cos(d)*q,y:y+Math.sin(d)*q,dx:Math.cos(d)*v,dy:Math.sin(d)*v,a:1,c:j%3?P[i].col[0]:'#fff3d6',r:1.2+Math.random()*2.2})}}
 /* 躍遷：恆星收縮熄滅，再亮成新的顏色 */
 const STAR=[['#ffe0a6','#ff9a5e','#ff8050'],['#e4f4ff','#8cc8ff','#4a8fe0'],['#ffd0b8','#ff6a50','#c8322a'],['#fff3b0','#f5c542','#d08a1c'],['#d6fff2','#5fe0c0','#1f9a86'],['#ffdcec','#ff8fb4','#c94878']];
@@ -4999,7 +5056,7 @@ addEventListener('contextmenu',e=>{if(!e.target.closest('textarea'))e.preventDef
 const OPT=[
 ['eco','省電模式','降低畫面更新率並關掉特效，產量不受影響。自動：30 秒沒碰螢幕就啟動。',[['auto','自動'],['on','開啟'],['off','關閉']]],
 ['unit','數字單位','',[['zh','萬・億'],['km','K・M・B'],['sci','1.23e8']]],
-['rate','產量顯示','星球產量用每秒（DPS）或每次計算。',[['sec','每秒'],['lap','每次']]],
+['rate','產量顯示','星球產量要顯示成每秒（DPS），還是每次收成。',[['sec','每秒'],['lap','每次']]],
 ['gain','升級效益','在每個升級下面顯示升級後每秒多多少。',[[1,'顯示'],[0,'隱藏']]],
 ['snd','升級音效','連續升級時音階會一路往上。iPhone 開靜音時可能聽不到。',[[1,'開啟'],[0,'關閉']]],
 ['wake','螢幕保持點亮','遊戲開著時不自動鎖屏。',[[1,'開啟'],[0,'關閉']]],
@@ -5009,13 +5066,13 @@ OPT.forEach(o=>o[3].forEach((v,j)=>$(`c-${o[0]}-${j}`).onclick=()=>{S.cfg[o[0]]=
 function opts(){OPT.forEach(o=>o[3].forEach((v,j)=>$(`c-${o[0]}-${j}`).setAttribute('aria-pressed',S.cfg[o[0]]===v[0])));
  const d=Math.floor((Date.now()-S.bk)/864e5);$('bkt').textContent=d>=7?`已經 ${d} 天沒有備份了。`:d?`${d} 天前備份過，或從那時開始遊玩。`:'';
  const s=S.st,mx=Math.max(1,...s.runs.map(r=>r.s));
- set($('stat'),`<dl><dt>開著的時間</dt><dd>${dur(s.play)}</dd><dt>本輪已過</dt><dd>${dur((Date.now()-s.at)/1e3)}</dd><dt>躍遷次數</dt><dd>${S.warps}</dd><dt>遠征次數</dt><dd>${S.trips}</dd><dt>最高物資產量</dt><dd>${fmt(s.best)}/秒</dd></dl>`+(s.runs.length?'<p class="note">每次躍遷花的時間（最近 10 次）</p>'+s.runs.map(r=>`<div class="mu"><span>第 ${r.n} 次</span><i><i style="width:${Math.max(2,r.s/mx*100)}%"></i></i><b>${r.s<3600?Math.ceil(r.s/60)+' 分':(r.s/3600).toFixed(1)+' 時'}</b></div>`).join(''):'<p class="note">統計從 v1.6 開始記錄，躍遷後會列出每次花多久。</p>'))}
+ set($('stat'),`<dl><dt>開著的時間</dt><dd>${dur(s.play)}</dd><dt>本輪已過</dt><dd>${dur((Date.now()-s.at)/1e3)}</dd><dt>躍遷次數</dt><dd>${S.warps}</dd><dt>遠征次數</dt><dd>${S.trips}</dd><dt>最高物資產量</dt><dd>${fmt(s.best)}/秒</dd></dl>`+(s.runs.length?'<p class="note">每次躍遷花的時間（最近 10 次）</p>'+s.runs.map(r=>`<div class="mu"><span>第 ${r.n} 次</span><i><i style="width:${Math.max(2,r.s/mx*100)}%"></i></i><b>${r.s<3600?Math.ceil(r.s/60)+' 分':(r.s/3600).toFixed(1)+' 時'}</b></div>`).join(''):'<p class="note">躍遷後，這裡會列出每次花了多久。</p>'))}
 $('gear').onclick=()=>{opts();$('set').hidden=false;$('set').scrollTop=0};$('sx').onclick=()=>{$('set').hidden=true};
 let lock=null;
 async function wake(tell){try{if(S.cfg.wake&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}else if(lock){await lock.release();lock=null}}catch(e){if(tell)toast('這個瀏覽器不支援螢幕保持點亮')}}
 /* 自動擴建的開關 */
-$('aub').innerHTML='<span>自動升級</span><button id="au"></button>'+P.map((p,i)=>`<button class="ob" id="au${i}" aria-label="自動升級${p.n}"><span class="orb" style="background-image:url(${TH[i]})"></span></button>`).join('');
-$('au').onclick=()=>{S.auOn=S.auOn?0:1;tidy();save()};P.forEach((p,i)=>$('au'+i).onclick=()=>{S.au[i]=S.au[i]?0:1;toast(`${p.n}：自動升級${S.au[i]?'開啟':'關閉'}`);tidy();save()});
+$('aub').innerHTML='<span>自動擴建</span><button id="au"></button>'+P.map((p,i)=>`<button class="ob" id="au${i}" aria-label="自動擴建${p.n}"><span class="orb" style="background-image:url(${TH[i]})"></span></button>`).join('');
+$('au').onclick=()=>{S.auOn=S.auOn?0:1;tidy();save()};P.forEach((p,i)=>$('au'+i).onclick=()=>{S.au[i]=S.au[i]?0:1;toast(`${p.n}：自動擴建${S.au[i]?'開啟':'關閉'}`);tidy();save()});
 function tidy(){dots();S.st.best=Math.max(S.st.best,rate()[0]);$('aub').hidden=!S.k[0];$('au').textContent=S.auOn?'開':'關';$('au').setAttribute('aria-pressed',!!S.auOn);P.forEach((p,i)=>{$('au'+i).setAttribute('aria-pressed',!!S.au[i]);$('au'+i).hidden=!S.auOn||!S.o[i].l});
  $('gd').hidden=Date.now()-S.bk<7*864e5;$('v0').textContent=VER+(low()?' 省電中':'');if(!$('set').hidden)opts()}
 
