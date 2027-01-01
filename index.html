@@ -43,7 +43,7 @@ p{margin:0}
 </header>
 
 <style>
-#sky{position:relative;overflow:hidden;transition:background .6s}#gl,#cv{position:absolute;inset:0;width:100%;height:100%;display:block}#gl{pointer-events:none}#cv{background:none}#pn{position:absolute;left:14px;top:42px;font-size:15px;font-weight:500;pointer-events:none;line-height:1.3}#pn small{display:block;font-size:13px;font-weight:400;color:#e8f1f7b0}#pl{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;pointer-events:none}#pl button{pointer-events:auto;background:none;padding:4px;width:46px;height:46px;opacity:.7;transition:opacity .2s,transform .2s}#pl button[hidden]{display:none}#pl button[aria-pressed=true]{opacity:1;transform:scale(1.18)}#pl i{display:block;width:38px;height:38px;border-radius:50%}.orb,#pl i{background-size:100% 100%!important}
+#sky{position:relative;overflow:hidden;transition:background .6s}#gl,#cv{position:absolute;inset:0;width:100%;height:100%;display:block}#gl{pointer-events:none;transition:filter .6s}#sky.fo9 #gl{filter:saturate(.35) brightness(.8) contrast(1.08);transition:filter .25s}#sky.fo9 #sh9,#sky.fo9 #eq9,#sky.fo9 #nr{visibility:hidden}#fo9h{position:absolute;right:12px;top:42px;z-index:3;pointer-events:none;text-align:right;color:#ffe6b0;text-shadow:0 1px 3px #000,0 0 10px #000;font-family:"Chakra Petch","Noto Sans TC",sans-serif;max-width:58%}#fo9h[hidden]{display:none}#fo9h p{margin:0;font-size:13px;line-height:1.45}#fo9t{font-size:15px!important;letter-spacing:.04em}#fo9t b{font-size:30px;margin-left:6px;color:#fff3d6}#fo9p{color:#ffd27a}#fo9g,#fo9r{color:#f3e6cc}#fo9b{margin:8px 0 0!important;background:linear-gradient(90deg,#ffd27a,#ffad45);color:#2a1c04}#fo9b small{color:#4a3208}#cv{background:none}#pn{position:absolute;left:14px;top:42px;font-size:15px;font-weight:500;pointer-events:none;line-height:1.3}#pn small{display:block;font-size:13px;font-weight:400;color:#e8f1f7b0}#pl{position:absolute;left:0;right:0;bottom:2px;display:flex;justify-content:center;pointer-events:none}#pl button{pointer-events:auto;background:none;padding:4px;width:46px;height:46px;opacity:.7;transition:opacity .2s,transform .2s}#pl button[hidden]{display:none}#pl button[aria-pressed=true]{opacity:1;transform:scale(1.18)}#pl i{display:block;width:38px;height:38px;border-radius:50%}.orb,#pl i{background-size:100% 100%!important}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
 #sky h1{position:absolute;left:14px;top:8px;margin:0;font-size:17px;font-weight:700;pointer-events:none}
 #reso{position:absolute;right:14px;top:8px;text-align:right;font-size:13px;line-height:1.3;color:var(--dim);cursor:pointer;z-index:2}#res div{cursor:pointer}
@@ -71,7 +71,7 @@ p{margin:0}
 <canvas id="gl" aria-hidden="true"></canvas><canvas id="cv" role="img" aria-label="由六角地塊組成的星球，點一下可加快收成，左右滑可換星球"></canvas>
 <div id="hd"><h1>星環紀元 <span class="ver" id="v0"></span></h1><button id="gear" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg><i id="gd" hidden></i></button><button id="spk" aria-label="聲音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="son" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="sof" d="M16 9.800l4.500 4.500M20.500 9.800L16 14.300"/></svg></button></div>
 <div id="reso">熟練<b id="rm">×1</b><span id="bx" style="color:var(--hot)"></span></div>
-<p id="pn"></p><div id="eq9"></div><div id="sh9"></div><p id="hint"></p><button id="nr" aria-label="靠近看星球"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21M10.500 7.800v5.400M7.800 10.500h5.400"/></svg></button><div id="nv" hidden><div><b id="nn"></b> <span class="ver"></span><small id="nw"></small></div><button id="nx">離開</button><div id="nl"></div><p id="nh"></p><div id="nb"><button id="nz0" aria-label="拉遠">−</button><button id="nz1" aria-label="拉近">＋</button></div></div><div id="pl"></div>
+<p id="pn"></p><div id="eq9"></div><div id="sh9"></div><p id="hint"></p><button id="nr" aria-label="靠近看星球"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21M10.500 7.800v5.400M7.800 10.500h5.400"/></svg></button><div id="nv" hidden><div><b id="nn"></b> <span class="ver"></span><small id="nw"></small></div><button id="nx">離開</button><div id="nl"></div><p id="nh"></p><div id="nb"><button id="nz0" aria-label="拉遠">−</button><button id="nz1" aria-label="拉近">＋</button></div></div><div id="pl"></div><div id="fo9h" hidden><p id="fo9t"></p><p id="fo9p"></p><p id="fo9g"></p><p id="fo9r"></p></div>
 </section>
 <div id="goal"><button id="gq"><span id="gt"></span><span id="gh"></span><i><i id="gp"></i></i></button><button id="gb" hidden>領獎</button></div>
 
@@ -219,7 +219,7 @@ dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:8px 10px;margin:8px 
 .ph9{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}.ph9 .note{margin:0}
 @media(max-width:350px){#perks .row{grid-template-columns:50px minmax(0,1fr) 78px;gap:0 8px}#perks .li{width:50px;height:50px}#rg1{grid-template-columns:64px minmax(0,1fr);gap:4px 10px}#rg1 #rsv{width:64px;height:64px}#rgb .rl{grid-template-columns:30px minmax(0,1fr) 82px;gap:6px}}
 </style>
-<div class="bx9" id="wbx"><h2>躍遷</h2><p class="note" id="dl">火種</p><div class="wt9"><b class="big" id="dg">+0</b><p id="dn"></p></div><p id="wh9"></p><button class="buy wide" id="warp">躍遷</button><p class="note" id="rwx"></p><p class="note">重新開始一輪，換永久加成。資源、星球、建築和研究歸零，遺物和船留著。</p></div>
+<div class="bx9" id="wbx"><h2>躍遷</h2><p class="note" id="dl">火種</p><div class="wt9"><b class="big" id="dg">+0</b><p id="dn"></p></div><p id="wh9"></p><button class="buy wide" id="warp">躍遷</button><button class="buy wide" id="fo9b" hidden></button><p class="note" id="rwx"></p><p class="note">重新開始一輪，換永久加成。資源、星球、建築和研究歸零，遺物和船留著。</p></div>
 <div class="bx9" id="rbx"><div class="hd9"><h2 id="rgt">星環</h2><span id="rgs"></span></div><div id="rg1"><svg id="rsv" viewBox="0 0 120 120" aria-hidden="true"></svg><div id="rgb"></div><button class="buy wide" id="rgo"></button></div><p class="note" id="rgn"></p><div id="mx" hidden></div></div>
 <div class="ph9"><h2>火種科技</h2><p class="note" id="dm"></p></div>
 <div id="perks"></div>
@@ -4882,7 +4882,7 @@ three/build/three.module.js:
 */
 </script>
 <script id="core">
-const VER='v0.4.16'; // 每次更新都要改
+const VER='v0.4.17'; // 每次更新都要改
 /* 遊戲規則與數值：要調平衡只改這一段 */
 const R=['物資','知識','燃料'];
 // r: 產出資源(3=全部) T: 一圈秒數 b: 每次基礎產量 c: 起始成本 g: 成本成長
@@ -4931,7 +4931,7 @@ const K=[
 {n:'環城工班',d:'每一節星環的造價，每級便宜 20%',c:2e3,g:20,max:5,u:3},
 {n:'老居民',d:'躍遷後，每顆星球一開始就當作收成過 200 次，每級再 +200',c:5e3,g:25,max:5,u:4},
 {n:'火種罐',d:'每次躍遷拿到的火種，每級 +5%',c:8e3,g:25,max:5,u:4}];
-const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),sh:[0,0,0],pt:0,sn:PL.map(()=>0),last:[null,null,null],lt:[null,null,null],pol:0,fx:0,ct:0,hi:[],gos:[],rel:{},eq:[],base:0,pick:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1,log:[],unread:0,intro:0,met:[],ev:null,bf:null,cfg:{eco:'auto',unit:'zh',rate:'sec',gain:1,snd:0,mus:1,sfx:1,wake:0,skip:0},auOn:1,au:P.map(()=>1),bk:Date.now(),tap:[0,0,0],we:P.map(()=>[0,0]),ws:0,vi:null,vm:{},va:0,at:0,mixN:[],seen9:0,ch:0,cw:0,sg:0,rg:0,rv:[0,0,0],rec:[],mix:[],auL:1,auF:1,pk:null,fs:0,pq:0,rt:0,lm:0,gr:[],taps:0,bl:P.map(()=>0),bp:P.map(()=>0),tips:[],gv:5,mg:9,st:{d0:Date.now(),play:0,best:0,at:Date.now(),runs:[]}});
+const fresh=()=>({v:1,res:[10,0,0],tot:0,o:P.map(()=>({l:0,p:0,n:0})),lab:L.map(()=>0),sh:[0,0,0],pt:0,sn:PL.map(()=>0),last:[null,null,null],lt:[null,null,null],pol:0,fx:0,ct:0,hi:[],gos:[],rel:{},eq:[],base:0,pick:null,dm:0,dmT:0,k:K.map(()=>0),goal:0,warps:0,trips:0,t:Date.now(),buy:1,log:[],unread:0,intro:0,met:[],ev:null,bf:null,fo:0,fr:0,cfg:{eco:'auto',unit:'zh',rate:'sec',gain:1,snd:0,mus:1,sfx:1,wake:0,skip:0},auOn:1,au:P.map(()=>1),bk:Date.now(),tap:[0,0,0],we:P.map(()=>[0,0]),ws:0,vi:null,vm:{},va:0,at:0,mixN:[],seen9:0,ch:0,cw:0,sg:0,rg:0,rv:[0,0,0],rec:[],mix:[],auL:1,auF:1,pk:null,fs:0,pq:0,rt:0,lm:0,gr:[],taps:0,bl:P.map(()=>0),bp:P.map(()=>0),tips:[],gv:5,mg:9,st:{d0:Date.now(),play:0,best:0,at:Date.now(),runs:[]}});
 let S=fresh();
 /* 章節規則：0 一般。數值都集中在這裡 */
 const RU=[{n:'一般',d:'就是現在的玩法。'},
@@ -5077,6 +5077,17 @@ const perkCost=i=>Math.ceil(K[i].c*Math.pow(K[i].g,S.k[i]));
 const DK=1e13,DE=.18; // 累計產量超過 DK 之後，火種增加得比較慢
 const dmGain=()=>S.tot<1e7?0:Math.floor((S.ch>5?Math.pow(1.5,S.mix.length):1)*5*(S.tot<DK?Math.pow(S.tot/1e7,.3):Math.pow(DK/1e7,.3)*Math.pow(S.tot/DK,DE))*(on('ember')?1+.3*on('ember'):1)*(1+.05*S.k[11]));
 function warp(){const g=dmGain();if(!g)return 0;for(let a;(a=invest())&&a.done;);const s=fresh();s.cw=S.cw+1;s.mix=[...S.mixN];for(const k of['we','ws','vi','vm','va','at','ch','sg','rg','rv','rec','mixN','seen9','auL','auF','bp','taps','tips','gv','k','goal','trips','buy','log','unread','intro','met','cfg','auOn','au','bk','rel','eq','base','pick','pq','gos','sh','pt','sn','last','lt','pol','fx','ct','tap','hi','lm'])s[k]=S[k];s.pk={o:S.o.map(o=>o.l),lab:[...S.lab],bl:[...S.bl]};if(ru(4))s.o.forEach((o,i)=>o.n=S.o[i].n);s.dm=S.dm+g;s.dmT=S.dmT+g;s.warps=S.warps+1;s.st={...S.st,at:Date.now(),runs:[...S.st.runs,{n:s.warps,s:Math.round((Date.now()-S.st.at)/1e3),g}].slice(-10)};if(s.k[10])s.o.forEach(o=>o.n=Math.max(o.n,200*s.k[10]));S=s;if(S.rg>=1)S.fs=1;fillMap();if(S.warps===1)rollPick();return g}
+/* 聚光：躍遷前的最後衝刺，一輪一次，這一輪慢下來（躍遷提示寫「可以走」或「該走了」）才能用。
+   FT9 秒內其他地方的時間停住，所有日鏡只照一顆星球：每秒收成平常 FK9 秒的量，再乘上強度。
+   強度從 ×1 開始，光停在同一顆每秒 +FG9；換星球，強度掉一半。熟練照算 */
+const FT9=20,FG9=.15,FK9=60;
+// fr：這一輪慢下來過就記著，之後買了升級、提示變回「先衝」也還能用
+const fOk=()=>{if(S.warps>0&&!S.fr&&wState()[0]>0)S.fr=1;return S.warps>0&&!S.fo&&!!S.fr};
+const fOut=i=>{if(!open(i)||!S.o[i].l)return[0,0,0];const a=lap(i)*speed()/P[i].T,r=P[i].r;return r<3?[0,1,2].map(k=>k===r?a:0):[a,a*.6,a*.25]};
+// 照 s 秒份（已乘強度），回傳三種資源各拿了多少；c 是收成次數的零頭
+function fRun(i,s,c){const o=S.o[i];if(!open(i)||!o.l)return[[0,0,0],c];const v=speed(),n=s*v/P[i].T+c,w=Math.floor(n),b=[...S.res];gain(P[i].r,lap(i)*(n-c));o.n+=w;return[S.res.map((x,k)=>Math.max(0,x-b[k])),n-w]}
+// 一開始照哪一顆：星環缺的資源產最多的那顆；沒有星環要蓋就照產量最高的。回傳 [星球, 最缺的資源或 -1]
+function fBest(){let w=[1,1.5,3],m=-1;if(S.warps>0&&!rFull()){const n=rNeed(),h=n.map((x,i)=>Math.max(0,x-S.rv[i]-S.res[i])/x);if(h.some(x=>x>0)){w=h.map((x,i)=>x/n[i]);m=h.indexOf(Math.max(...h))}}let b=0,v=-1;P.forEach((_,i)=>{const q=fOut(i).reduce((a,x,k)=>a+x*w[k],0);if(S.o[i].l&&open(i)&&q>v){v=q;b=i}});return[b,m]}
 const SMAX=20,upS=l=>Math.round(5*Math.pow(1.4,l-1)),fixC=()=>80+40*S.fx;
 const outS=s=>S.gos.some(g=>g.s===s),freeS=()=>[0,1,2].filter(s=>S.sh[s]>0&&!outS(s));
 /* 戰力：三艘船的等級加起來，不管派哪一艘去 */
@@ -5247,6 +5258,7 @@ function advise(){
  if(S.warps>0&&rNeed().every((x,i)=>S.rv[i]+S.res[i]>=x))return['手上的資源夠蓋完這一節星環，去投進去。',3];
  for(let i=0;i<6;i++){const k=bNext(i);if(k>=0&&S.o[i].l>=BT[k][0]&&can(bCost(i,k)))return[`可以蓋「${BN[i][k]}」了，${bTxt(i,k)}。`,0]}
  const n=S.o.findIndex((o,i)=>!o.l&&open(i)&&can(P[i].c));if(n>=0)return[`可以開發「${P[n].n}」了，多一顆星球，總產量又會多乘一次。`,0];
+ if(fOk())return['這一輪慢下來了。走之前先聚光，星環缺什麼，就照會產那種資源的星球。',3];
  if(wState()[0])return[wState()[1],3];
  if(S.k.some((_,i)=>kOpen(i)&&S.k[i]<K[i].max&&S.dm>=perkCost(i)))return['有火種可以換科技，花掉不影響永久加成。',3];
  const l=LI.find(i=>LABS[i][0]()&&!(L[i].max&&S.lab[i]>=L[i].max)&&can(cost(L[i],S.lab[i])));if(l)return[`買得起「${L[l].n}」，買了所有星球都有份。`,1];
@@ -5274,11 +5286,13 @@ const HELP=[
 ['據點和遺物',()=>S.trips>0||vet(),()=>`打據點看戰力，就是三艘船的等級加起來，派哪一艘去都一樣。現在打 ${baseLv()} 級，勝率 ${Math.round(winP()*100)}%。打贏可以從三件遺物裡挑一件，打輸沒有損失。遺物分成六個流派，選你喜歡的玩法裝。同流派兩件都裝，會多一個效果。`,'完成一次探索'],
 ['航途抉擇',()=>S.met.length>0||vet(),()=>`船回來的路上可能遇到事情，要你決定。選闖過去的話，三艘船等級越高越會贏。`,'完成一次探索'],
 ['躍遷',()=>S.tot>=1e6||vet(),()=>`這一輪歸零，換火種。每 1 點讓產量 +4%，現在有 ${FMT(S.dmT)} 點。什麼時候走，看躍遷分頁的提示，寫「可以走」再走。`,'累計產量到 100 萬'],
+['聚光',()=>vet(),()=>`躍遷分頁寫「可以走」或「該走了」的時候，會多一個「聚光」按鈕，每一輪能用一次。按下去 ${FT9} 秒，其他地方的時間停住，所有日鏡只照畫面上那顆星球：每秒收成平常 1 分鐘的量，再乘上強度。強度從 ×1 開始，光停在同一顆每秒 +${FG9}，照滿 ${FT9} 秒是 ×${1+FG9*FT9}；點下面別的星球，光就轉過去，但強度掉一半。照到的資源留在手上，躍遷時會自動投進星環，所以看星環缺什麼，就照會產那種資源的星球。被照的星球熟練也照算。${S.fo?'這一輪已經用過了。':''}`,'完成第一次躍遷'],
 ['星環和過章',()=>vet(),()=>`一共六章，每章蓋一圈星環。先躍遷變強，再回來投資源會快很多。升級費用越後面漲得越快，卡住的時候，躍遷通常比硬升有用。每蓋好一節，產量 ×1.5，還能挑一件遺物。過章會拿到一個新功能和兩種新的火種科技。現在是${chN9()}。`,'完成第一次躍遷'],
 ['火種科技',()=>vet(),()=>'火種花掉，那 4% 的加成還在。先買時間透鏡，再來是深地基和休眠艙。每過一章會多兩種。過章時火種和科技會歸零，但新開的種類一直都在。','完成第一次躍遷']];
 </script>
 <script>
 {
+let F9=null,boom9=0;
 const $=i=>document.getElementById(i),KEY='orbit-era-v3',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmt=x=>{if(x<0)return'-'+fmt(-x);if(x<1e4)return x<10&&x%1?x.toFixed(1):Math.floor(x).toLocaleString('en');const m=S.cfg.unit;if(m==='sci')return x.toExponential(2).replace('+','');if(m==='km'){const u=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'],k=Math.floor(Math.log10(x)/3+1e-9);if(k>11)return x.toExponential(2).replace('+','');const y=x/Math.pow(1e3,k);return(y<10?y.toFixed(2):y<100?y.toFixed(1):Math.floor(y))+u[k]}const u=['','萬','億','兆','京','垓','秭','穰','溝','澗','正','載','極','恆','阿','那','思','量'];const k=Math.floor(Math.log10(x)/4+1e-9);if(k>17)return x.toExponential(2).replace('+','');const y=x/Math.pow(1e4,k);return(y<10?y.toFixed(2):y<100?y.toFixed(1):Math.floor(y))+u[k]};
 var FMT=fmt;const dur=s=>{s=Math.ceil(s);return s<60?s+' 秒':s<3600?Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':''):Math.floor(s/3600)+' 小時 '+Math.floor(s%3600/60)+' 分'};
@@ -5345,7 +5359,7 @@ function drawRing(){const on=S.warps>0,full=rFull();$('rg1').hidden=!on;set($('r
  $('mx').hidden=S.ch<6;if(S.ch>5)set($('mx'),`<h2>下一輪的規則</h2><p class="note">可以選好幾個一起玩，下次躍遷開始算。每多一條，躍遷拿到的火種 ×1.5。${S.mix.length?`這一輪：${S.mix.map(i=>RU[i].n).join('、')}。`:'這一輪沒有規則。'}</p><div class="seg wr">${[1,2,3,4].map(i=>`<button data-mx="${i}" aria-pressed="${S.mixN.includes(i)}">${RU[i].n}</button>`).join('')}</div>`)}
 $('mx').addEventListener('click',e=>{const b=e.target.closest('[data-mx]');if(!b)return;const i=+b.dataset.mx,j=S.mixN.indexOf(i);j>=0?S.mixN.splice(j,1):S.mixN.push(i);save();draw()});
 const putIn=()=>{const a=invest();if(!a)return;if(a.done){sound('mile');toast(rFull()?'一圈星環蓋好了，所有星球產量 ×1.5':`星環蓋好第 ${S.sg} 節，所有星球產量 ×1.5，${S.pick?'再挑一件遺物':'遺物也打磨了一次'}`);show(3)}else{sound('open');toast('投入 '+(list(a.q)||'一點資源'))}save();draw()};
-$('rgo').onclick=()=>rFull()?nextCh():putIn();
+$('rgo').onclick=()=>rFull()?(F9?toast('聚光還沒結束'):nextCh()):putIn();
 /* 過章 */
 const CT=[null,
 ['暗星','這顆恆星快冷掉了，鏡子收不到多少光。漁港的人說，海底有的是燃料，拿來發電就好。那一整年，碧潮的電費帳單是全星系最長的。'],
@@ -5393,7 +5407,7 @@ function draw(){eqBar();shBar();if(ship9){goBtn(ship9-1);return}
   set($(id+'b'),mx?'已滿級':'升級'+costTxt(c));$(id+'b').disabled=mx||!can(c)});
  if(tab===2)drawFleet();
  for(const[b,k,t]of[['alb','auL',2],['afb','auF',4]]){$(b).hidden=b==='alb'?S.ch<6:S.rg<t;const e=$(b==='alb'?'al1':'af1');e.textContent=S[k]?'開':'關';e.setAttribute('aria-pressed',!!S[k])}
- if(tab===3){drawRing();{const w=wState();set($('wh9'),w[1]);$('wh9').className='w'+w[0]}const g=dmGain();set($('dl'),g?'火種，現在 → 躍遷後':'火種');set($('dg'),g?`${n6(S.dmT)} <i>→</i> ${n6(S.dmT+g)}`:n6(S.dmT));$('dn').className=g?'dn9':'note';set($('dn'),g?`產量 ×${fmt(+wMul().toFixed(wMul()<2?2:1))}`:`這一輪累計產量要到 1,000 萬才能躍遷，現在 ${fmt(S.tot)}`);{const on=S.warps>0&&g&&!rFull();$('rwx').hidden=!on;if(on){const[a,p]=ringTo(),p0=Math.floor(rPart()*100),p1=Math.floor(p*100);set($('rwx'),a>S.sg?`剩下的資源會自動投入星環，<b>蓋好第 ${S.sg+1} 節</b>。`:`剩下的資源會自動投入星環${p1>p0?`，<b>第 ${S.sg+1} 節 ${p0}% → ${p1}%</b>`:''}。`)}}$('warp').disabled=!g;set($('warp'),g?`躍遷，多拿 ${n6(g)} 點火種`:'躍遷');
+ if(tab===3){drawRing();{const w=wState();set($('wh9'),w[1]);$('wh9').className='w'+w[0]}const g=dmGain();set($('dl'),g?'火種，現在 → 躍遷後':'火種');set($('dg'),g?`${n6(S.dmT)} <i>→</i> ${n6(S.dmT+g)}`:n6(S.dmT));$('dn').className=g?'dn9':'note';set($('dn'),g?`產量 ×${fmt(+wMul().toFixed(wMul()<2?2:1))}`:`這一輪累計產量要到 1,000 萬才能躍遷，現在 ${fmt(S.tot)}`);{const on=S.warps>0&&g&&!rFull();$('rwx').hidden=!on;if(on){const[a,p]=ringTo(),p0=Math.floor(rPart()*100),p1=Math.floor(p*100);set($('rwx'),a>S.sg?`剩下的資源會自動投入星環，<b>蓋好第 ${S.sg+1} 節</b>。`:`剩下的資源會自動投入星環${p1>p0?`，<b>第 ${S.sg+1} 節 ${p0}% → ${p1}%</b>`:''}。`)}}$('warp').disabled=!g;set($('warp'),g?`躍遷，多拿 ${n6(g)} 點火種`:'躍遷');$('fo9b').hidden=!fOk()||!!F9;set($('fo9b'),`聚光<small>這一輪還能用一次，${FT9} 秒</small>`);
   set($('dm'),`能用的火種 ${fmt(S.dm)}`);
   {const nx=K.filter((x,i)=>i&&!kOpen(i));set($('kn'),nx.length?`去第 ${nx[0].u+1} 章會多兩種：${nx.slice(0,2).map(x=>x.n).join('、')}。`:'')}
   K.forEach((x,i)=>{const id='k'+i;$(id).hidden=!kOpen(i);if($(id).hidden)return;const mx=S.k[i]>=x.max,c=perkCost(i);set($(id+'l'),mx?'滿級':S.k[i]?S.k[i]+' 級':'');set($(id+'d'),x.d);set($(id+'b'),mx?'已滿級':'取得<small>火種 '+fmt(c)+'</small>');$(id+'b').disabled=mx||S.dm<c})}
@@ -5480,8 +5494,38 @@ const shipTap=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;co
 $('ships').onclick=$('fl').onclick=shipTap;
 const pickDlg=()=>{talk('找到遺物，選一件',`最多裝 ${eqMax()} 件。拿到一樣的，會多一顆 ★。`,S.pick.map(id=>{const r=relOf(id),l=S.rel[id]||0;return[`<span class="pk9">${rpic(id)}<span>${r.n}${l?`<small class="nx9">★${l+1}：${rV(id,l)} → ${rV(id,l+1)}</small>`:''}<small>${rD(id,l+1)}</small></span></span>`,'',0,()=>{take(id);hush();save();draw();gotR(id)}]}));$('kb').classList.add('pkd')}
 const go=()=>{const m=1+.04*S.dmT,s0=S.sg,n=warp();if(!n)return;had=null;const t=`躍遷完成，火種 +${fmt(n)}，產量變成 ${X((1+.04*S.dmT)/m)}${S.sg>s0?`，星環蓋好第 ${S.sg} 節，再 ×1.5`:''}`;save();warpFx(n,()=>toast(t));show(0)};
-$('warp').onclick=()=>{const g=dmGain();if(!g)return;const a=1+.04*S.dmT,b=a+.04*g;
- talk(S.warps?'要躍遷了嗎？':'第一次躍遷',`火種 ${n6(S.dmT)} → ${n6(S.dmT+g)}，產量 ×${fmt(+(b/a).toFixed(b/a<2?2:1))}。`+(S.warps?'這一輪會歸零，遺物和船留著。':'資源、星球、建築和研究會歸零，遺物和船留著。')+(S.warps?'剩下的資源會放進星環。':'\n\n這次會送你一件遺物，三選一。')+(S.ch===5?`下一輪規則：${RU[ROT[(S.cw+1)%4]].n}。`:S.ch>5&&S.mixN.length?`下一輪規則：${S.mixN.map(i=>RU[i].n).join('、')}。`:''),[['出發','',0,()=>{hush();go()}],['先不走','',0,hush]])};
+/* 聚光：時間停住，光只照一顆星球。規則和數字在核心的 FT9、FG9、FK9 */
+const rT9=r=>r[0]>=4?'蓋滿了':`第 ${r[0]+1} 節 ${Math.floor(r[1]*100)}%`;
+const fN9=(s,at,len,vol)=>{if(S.cfg.sfx)aud(()=>note(s,at,len,vol,'sine'))};
+// 低音墊底，強度越高音越高
+function foSnd(){let o=null,dead=0;if(S.cfg.sfx)aud(()=>{if(dead)return;const c=ac,t=c.currentTime,v=c.createGain(),f=c.createBiquadFilter(),a=c.createOscillator(),b=c.createOscillator();f.type='lowpass';f.frequency.value=500;a.type='sawtooth';b.type='sine';a.frequency.value=55;b.frequency.value=110;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.07,t+.8);a.connect(f);b.connect(f);f.connect(v).connect(c.destination);a.start(t);b.start(t);o={c,v,f,a,b}});
+ return{set(p){if(!o)return;const t=o.c.currentTime,k=Math.pow(2,(p-1)/(FG9*FT9));o.a.frequency.setTargetAtTime(55*k,t,.25);o.b.frequency.setTargetAtTime(110*k,t,.25);o.f.frequency.setTargetAtTime(500+450*p,t,.25)},
+  end(){dead=1;if(!o)return;const t=o.c.currentTime;o.v.gain.cancelScheduledValues(t);o.v.gain.setValueAtTime(o.v.gain.value,t);o.v.gain.linearRampToValueAtTime(0,t+.45);o.a.stop(t+.5);o.b.stop(t+.5);o=null}}}
+function foStart(){if(F9||!fOk())return;const[i,m]=fBest();S.fo=1;if(tab===4)show(0);nearOff();hush();focus(i,0);F9={t:0,p:1,i,c:0,got:[0,0,0],r0:ringTo(),pop:0,prev:[0,0,0],bits:[],snd:foSnd()};
+ $('sky').classList.add('fo9');$('fo9h').hidden=false;if(M9)M9.duck(FT9+1.5);[12,8,5,0].forEach((s,j)=>fN9(s,j*.07,.5,.09));
+ toast(`日鏡全部轉向${P[i].n}`+(m>=0?`，星環最缺${R[m]}`:''));foHud();save();draw()}
+function foHud(){const f=F9;set($('fo9t'),`聚光<b>${Math.max(0,Math.ceil(FT9-f.t))}</b>`);set($('fo9p'),`${P[f.i].n}・強度 ×${f.p.toFixed(2)}`);set($('fo9g'),list(f.got)?'拿到 '+list(f.got):'');set($('fo9r'),S.warps>0&&!rFull()?`躍遷後星環 ${rT9(ringTo())}`:'')}
+function foStep(dt){const f=F9;if(foc!==f.i){f.i=foc;f.p=Math.max(1,f.p/2);fN9(12,0,.3,.06);fN9(19,.06,.35,.05)}
+ f.t+=dt;f.p=Math.min(1+FG9*FT9,f.p+FG9*dt);const[q,c]=fRun(f.i,dt*FK9*f.p,f.c);f.c=c;q.forEach((x,k)=>f.got[k]+=x);f.snd.set(f.p);
+ f.pop+=dt;if(f.pop>.22){f.pop=0;const d=f.got.map((x,k)=>x-f.prev[k]),r=P[f.i].r,a=r<3?d[r]:d[0];f.prev=[...f.got];if(a>=1&&fx.length<14&&!low())fx.push({x:W/2+(Math.random()-.5)*80,y:Math.max(74,H*.28),s:'+'+fmt(a),c:'#ffe2a0',a:1})}
+ foHud();if(f.t>=FT9)foEnd()}
+function foEnd(){const f=F9;if(!f)return;F9=null;f.snd.end();$('sky').classList.remove('fo9');$('fo9h').hidden=true;boom9=calm?.4:1;sound('mile');hint();save();draw();
+ const g=dmGain(),r1=ringTo(),rl=S.warps>0&&!rFull()?`\n\n躍遷後星環：${rT9(f.r0)} → ${rT9(r1)}。`:'';
+ talk('聚光結束',(list(f.got)?`照了 ${FT9} 秒，拿到 ${list(f.got)}。`:'這次沒照到東西。')+rl,g?[['躍遷',`火種 +${n6(g)}`,0,()=>{hush();go()}],['先不走','資源留著，也可以先拿去升級',0,hush]]:[['好','',0,hush]])}
+$('fo9b').onclick=foStart;
+// 四周暗下來，光從左上角的恆星打在星球上；外圈是剩下的時間
+function foDraw(dt,k,cx,cy){const f=F9,R0=Math.min(W,H)*.34,s=(f.p-1)/(FG9*FT9),t=f.t;g.save();
+ const v=g.createRadialGradient(cx,cy,R0*.95,cx,cy,Math.hypot(W,H)*.62);v.addColorStop(0,'rgba(3,6,12,0)');v.addColorStop(1,'rgba(3,6,12,.82)');g.fillStyle=v;g.fillRect(0,0,W,H);
+ g.globalCompositeOperation='lighter';const sx=-W*.04,sy=-H*.1,a=Math.atan2(cy-sy,cx-sx),nx=-Math.sin(a),ny=Math.cos(a),w0=5+8*s,w1=R0*(.5+.45*s),fl=calm?1:1+.08*Math.sin(t*9);
+ const lg=g.createLinearGradient(sx,sy,cx,cy);lg.addColorStop(0,'rgba(255,233,176,0)');lg.addColorStop(.55,`rgba(255,214,140,${(.08+.12*s)*fl})`);lg.addColorStop(1,`rgba(255,236,190,${(.2+.22*s)*fl})`);
+ g.fillStyle=lg;g.beginPath();g.moveTo(sx+nx*w0,sy+ny*w0);g.lineTo(cx+nx*w1,cy+ny*w1);g.lineTo(cx-nx*w1,cy-ny*w1);g.lineTo(sx-nx*w0,sy-ny*w0);g.closePath();g.fill();
+ const hg=g.createRadialGradient(cx,cy,R0*.15,cx,cy,R0*1.3);hg.addColorStop(0,`rgba(255,226,160,${.1+.2*s})`);hg.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=hg;g.beginPath();g.arc(cx,cy,R0*1.3,0,7);g.fill();
+ if(!calm&&!low()){for(let j=0;j<3;j++){const u=(t*(.7+1.3*s)+j/3)%1,r=R0*(2-.92*u);g.globalAlpha=u*u*(.35+.35*s);g.strokeStyle='#ffd99a';g.lineWidth=(1.5+3*u)*k;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()}
+  const b=f.bits,n=Math.floor((18+50*s)*dt+Math.random());for(let j=0;j<n&&b.length<90;j++){const e=(Math.random()-.5)*2;b.push({u:0,e,sp:.5+Math.random()*.7})}
+  g.globalAlpha=1;g.fillStyle='#fff0c8';for(const p of b){p.u+=dt*p.sp*(1+s);const w=w0+(w1-w0)*p.u,x=sx+(cx-sx)*p.u+nx*w*p.e*.8,y=sy+(cy-sy)*p.u+ny*w*p.e*.8;g.globalAlpha=Math.min(1,p.u*3)*(1-Math.max(0,p.u-.85)/.15);g.beginPath();g.arc(x,y,(1+1.2*p.u)*k,0,7);g.fill()}f.bits=b.filter(p=>p.u<1)}
+ g.globalCompositeOperation='source-over';g.globalAlpha=.9;g.strokeStyle='#ffe2a0';g.lineWidth=3*k;g.lineCap='round';g.beginPath();g.arc(cx,cy,R0*1.08,-Math.PI/2,-Math.PI/2+6.2832*Math.max(0,1-t/FT9));g.stroke();g.restore()}
+$('warp').onclick=()=>{const g=dmGain();if(!g)return;if(F9)return toast('聚光還沒結束');const a=1+.04*S.dmT,b=a+.04*g;
+ talk(S.warps?'要躍遷了嗎？':'第一次躍遷',`火種 ${n6(S.dmT)} → ${n6(S.dmT+g)}，產量 ×${fmt(+(b/a).toFixed(b/a<2?2:1))}。`+(S.warps?'這一輪會歸零，遺物和船留著。':'資源、星球、建築和研究會歸零，遺物和船留著。')+(S.warps?'剩下的資源會放進星環。':'\n\n這次會送你一件遺物，三選一。')+(S.ch===5?`下一輪規則：${RU[ROT[(S.cw+1)%4]].n}。`:S.ch>5&&S.mixN.length?`下一輪規則：${S.mixN.map(i=>RU[i].n).join('、')}。`:''),[...(fOk()?[['先聚光',`${FT9} 秒，照完再決定要不要走`,0,()=>{hush();foStart()}]]:[]),['出發','',0,()=>{hush();go()}],['先不走','',0,hush]])};
 let page=0;const sub=n=>{page=n;for(const k of[0,1,2,3]){$('g'+k).hidden=n!==k;$('b'+k).setAttribute('aria-pressed',n===k)}if(n===1){S.unread=0;book()}else if(n===2)atlas();else if(n===3)terms();else guide()};
 for(const k of[0,1,2,3])$('b'+k).onclick=()=>sub(k);$('adb').onclick=()=>show(advise()[1]);
 /* 名詞表：每個詞只代表一個數字。改文案或數值前先看這裡 */
@@ -5499,6 +5543,8 @@ const TERM=[['等級',()=>'花資源升，決定每次收成的基本量。每�
 ['戰力',()=>`三艘船的等級加起來，打據點用。現在是 ${fmt(pow9())}。`],
 ['見聞',()=>`在外面看到的事。每個地方四段，看過就收進圖鑑。現在 ${PG[4][1]()} / ${PG[4][2]}。`],
 ['躍遷',()=>'重新開始一輪，換火種。'],
+['聚光',()=>`躍遷前的最後衝刺，每一輪一次，這一輪慢下來才能用。${FT9} 秒裡時間停住，所有日鏡只照一顆星球，它每秒收成平常 1 分鐘的量，再乘上強度。`],
+['強度',()=>`聚光才有的倍率。從 ×1 開始，光停在同一顆每秒 +${FG9}，最多 ×${1+FG9*FT9}；換星球就掉一半。`],
 ['火種',()=>`躍遷換來的加成，每 1 點讓產量 +4%，花掉也不會變少，過章才歸零。現在是 ${X(1+.04*S.dmT)}。`],
 ['星環',()=>`每章要蓋一圈，分成四節，用資源投進去。每蓋好一節，所有星球產量 ×1.5，一直有效。現在蓋了 ${S.rg*4+S.sg} 節，${X(ringM())}。`],
 ['過章',()=>'星環蓋滿後去下一章，規則會變。遺物、船、圖鑑、航誌和星環留著，其他重來。'],
@@ -5581,7 +5627,7 @@ $('again').onclick=()=>intro();
 const ask=()=>{const e=EV.find(e=>e.id===S.ev.id);if(!e){S.ev=null;return}talk(e.t,e.d,e.c.map((c,i)=>[c[0],c[1]()+(c[3]&&!c[3]()?'（零件不夠）':''),c[3]&&!c[3](),()=>{const m=choose(i);save();draw();talk(e.t,m,[['繼續航行','',0,hush]])}]))};
 const book=()=>{set($('cr'),S.rec.length?`<h2>走過的章節</h2>${S.rec.map(x=>`<p>第 ${x.c+1} 章 ${CH[x.c]}<small>${dur(x.p)}，躍遷 ${x.w} 次</small></p>`).join('')}${S.ch>5?'<button class="plain" id="re9">重看結局</button>':''}`:'');if($('re9'))$('re9').onclick=ending;$('lc').textContent=`已找到 ${S.log.length} / ${LORE.length} 則`;$('logs').innerHTML=LORE.filter(l=>S.log.includes(l[0])).reverse().map(l=>`<article><h3>${l[1]}</h3><p>${l[2]}</p></article>`).join('')};
 function story(){unlocks();if(tab===4)page===3?terms():page===0?guide():page===2&&atlas();const n=newLore();if(n.length){if(!S.cfg.skip)toast(n.length>1?`航誌新增 ${n.length} 則`:'航誌：'+n[0][1]);if(tab===4&&page===1)sub(1)}
- $('dot').hidden=!S.unread;$('wd').hidden=wState()[0]<2;$('fd').hidden=!S.gos.some(g=>Date.now()>=g.end)&&!S.pick;if($('talk').hidden&&$('bk9').hidden&&$('back').hidden&&$('set').hidden&&!ship9&&!near9&&!W9&&!E9){if(S.warps>0&&!S.tips.includes('ring')&&S.intro){S.tips.push('ring');return talk('可以蓋星環了','躍遷分頁多了星環，一圈有四節。每次躍遷，剩下的資源會自動投進去，畫面上的環就會一片一片亮起來。\n\n資源夠蓋好一節的時候，也可以直接按「蓋好這一節」。蓋滿一圈，就能去下一章，那裡的規則會不一樣。每蓋好一節，還能再挑一件遺物。',[['去看看','',0,()=>{hush();show(3)}],['等一下再說','',0,hush]])}if(!S.intro&&!S.cfg.skip)intro();else if(S.intro&&TIP.some(t=>!S.tips.includes(t[0])&&TABS[t[1]][0]())){const t=TIP.find(t=>!S.tips.includes(t[0])&&TABS[t[1]][0]());S.tips.push(t[0]);talk(t[2],t[3],[['去看看','',0,()=>{hush();show(t[1])}],['等一下再說','',0,hush]])}else if(S.hi.length)hiDlg();else if(S.pick)pickDlg();else if(S.ev)ask()}}
+ $('dot').hidden=!S.unread;$('wd').hidden=wState()[0]<2;$('fd').hidden=!S.gos.some(g=>Date.now()>=g.end)&&!S.pick;if($('talk').hidden&&$('bk9').hidden&&$('back').hidden&&$('set').hidden&&!ship9&&!near9&&!W9&&!E9){if(S.warps>0&&!S.tips.includes('ring')&&S.intro){S.tips.push('ring');return talk('可以蓋星環了','躍遷分頁多了星環，一圈有四節。每次躍遷，剩下的資源會自動投進去，畫面上的環就會一片一片亮起來。\n\n資源夠蓋好一節的時候，也可以直接按「蓋好這一節」。蓋滿一圈，就能去下一章，那裡的規則會不一樣。每蓋好一節，還能再挑一件遺物。',[['去看看','',0,()=>{hush();show(3)}],['等一下再說','',0,hush]])}if(S.intro&&fOk()&&!S.tips.includes('focus')){S.tips.push('focus');return talk('可以聚光了',`這一輪慢下來了。走之前，可以把所有日鏡轉向同一顆星球，照 ${FT9} 秒，這段時間其他地方都停住。\n\n光停在同一顆，強度會一直往上加；換星球，強度掉一半。星環缺什麼，就照會產那種資源的星球。每一輪只能用一次。`,[['現在聚光','',0,()=>{hush();show(3);foStart()}],['等一下再說','躍遷分頁有「聚光」按鈕',0,hush]])}if(!S.intro&&!S.cfg.skip)intro();else if(S.intro&&TIP.some(t=>!S.tips.includes(t[0])&&TABS[t[1]][0]())){const t=TIP.find(t=>!S.tips.includes(t[0])&&TABS[t[1]][0]());S.tips.push(t[0]);talk(t[2],t[3],[['去看看','',0,()=>{hush();show(t[1])}],['等一下再說','',0,hush]])}else if(S.hi.length)hiDlg();else if(S.pick)pickDlg();else if(S.ev)ask()}}
 
 /* 省電：手動開啟，或自動模式下 30 秒沒碰螢幕 */
 let W=0,H=0,fx=[],pulse=0,touched=performance.now(),look=0;
@@ -5718,6 +5764,7 @@ function after(dt,k,cx,cy){
  waves=waves.filter(w=>(w.a-=dt*2.4)>0);for(const w of waves){const[x,y]=pos(w.i),q=w.i===foc?Math.min(W,H)*.36:19;g.globalAlpha=w.a*.8;g.strokeStyle=P[w.i].col[0];g.lineWidth=2.5*k;g.beginPath();g.arc(x,y,q+(1-w.a)*22,0,7);g.stroke()}
  bits=bits.filter(b=>(b.a-=dt*1.2)>0).slice(-90);for(const b of bits){b.x+=b.dx*dt;b.y+=b.dy*dt;g.globalAlpha=b.a;g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r*k,0,7);g.fill()}
  g.globalAlpha=1;
+ if(boom9>0){boom9=Math.max(0,boom9-dt*1.3);g.globalCompositeOperation='lighter';g.fillStyle=`rgba(255,226,170,${boom9*.5})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
  if(big){big.t-=dt;if(big.t<=0)big=null;else{const z=calm?1:1+Math.max(0,big.t-1.4)*2;g.globalAlpha=Math.min(1,big.t*1.6);g.font=`700 ${Math.round(26*Math.min(1.2,Math.max(.8,k))*z)}px "Chakra Petch","Noto Sans TC",sans-serif`;g.lineJoin='round';g.lineWidth=6;g.strokeStyle='#04070d';const y=H-66;g.strokeText(big.s,cx,y);g.fillStyle=big.c;g.fillText(big.s,cx,y);g.globalAlpha=1}}
  }
 
@@ -5771,11 +5818,11 @@ function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.cl
 // 天空顏色跟著星球走，左上角的光跟著恆星走
 function skin(){if(!has3)return;const c=STAR[look%STAR.length];W3.sun(c[0]);const a=W3.ac(E9?6:foc);$('sky').style.background=`radial-gradient(60% 50% at 0 0,${c[2]}38,transparent 75%),radial-gradient(95% 70% at 72% 32%,${a}2e,transparent 78%),linear-gradient(#070c18,#03060c)`}
 let made=-1;
-function focus(i,d=0,fresh=false){if(!S.o[i].l&&i)return;if(has3){if(made!==look){W3.reset(look);made=look}W3.focus(i,S.o[i].l,d,fresh)}foc=i;skin();dots()}
+function focus(i,d=0,fresh=false){if(!S.o[i].l&&i)return;if(F9)d=0;if(has3){if(made!==look){W3.reset(look);made=look}W3.focus(i,S.o[i].l,d,fresh)}foc=i;skin();dots()}
 const near=d=>{for(let i=foc+d;i>=0&&i<6;i+=d)if(S.o[i].l)return focus(i,d)};
 $('pl').innerHTML=P.map((p,i)=>`<button id="d${i}" aria-label="看${p.n}"><i style="background-image:url(${TH[i]})"></i></button>`).join('');P.forEach((_,i)=>{$('d'+i).onclick=()=>focus(i,Math.sign(i-foc))});
 $('al1').onclick=()=>{S.auL=S.auL?0:1;save();draw()};$('af1').onclick=()=>{S.auF=S.auF?0:1;save();draw()};
-const hint=()=>{const h=!S.o[0].l?'按下面的「開發」開始':S.taps<5?'點星球，收成會快一點':S.o[1].l&&S.taps<12?'左右滑，可以換星球看':'';set($('hint'),h);$('o0b').classList.toggle('call',!S.o[0].l)};
+const hint=()=>{const h=F9?'點下面的星球，光就轉過去。換星球，強度掉一半':!S.o[0].l?'按下面的「開發」開始':S.taps<5?'點星球，收成會快一點':S.o[1].l&&S.taps<12?'左右滑，可以換星球看':'';set($('hint'),h);$('o0b').classList.toggle('call',!S.o[0].l)};
 const sawW=P.map(()=>0);let sawV=null;
 function dots(){hint();if(document.visibilityState==='visible'){if(wx(foc))sawW[foc]=S.we[foc][1];if(S.vi&&VI[S.vi.id][3]===foc)sawV=S.vi}else if(!S.vi)sawV=null;P.forEach((p,i)=>{$('d'+i).hidden=i>0&&!S.o[i].l;$('d'+i).setAttribute('aria-pressed',i===foc)});if(foc&&!S.o[foc].l)focus(0);const o=S.o[foc];set($('pn'),P[foc].n+`<small>${o.l?rank(o.l)+'，'+P[foc].job:'還沒開發'}</small>${wx(foc)&&o.l?`<em>${WE[foc][0]}，產量 ×1.5</em>`:''}`);set($('nw'),wx(foc)?WE[foc][0]+'，產量 ×1.5':'');P.forEach((p,i)=>{const c=$('d'+i).classList;c.toggle('wx',wx(i)&&i!==foc&&sawW[i]!==S.we[i][1]);c.toggle('vis',!!S.vi&&VI[S.vi.id][3]===i&&i!==foc&&sawV!==S.vi)})}
 const ro=new ResizeObserver(size);ro.observe(cv);
@@ -5783,9 +5830,9 @@ const pos=i=>{if(i===foc)return[W/2,H/2];const e=$('d'+i);return[e.offsetLeft+23
 const glow=P.map(()=>0);
 function paint(dt){if(!W||!H)return;g.clearRect(0,0,W,H);if(E9){endStep(dt);return}const v=speed(),k=Math.max(.62,Math.min(1.25,Math.min(W,H)/330)),cx=W/2,cy=H/2,o=S.o[foc];
  if(made!==look)focus(S.o[foc].l?foc:0);pulse=Math.max(0,pulse-dt*3);
- nearLabels();if(turn9)turn9(performance.now());if(has3)W3.paint(dt,{rg:S.warps>0?{s:S.sg,p:rFull()?0:rPart()}:null,lvl:o.l,bl:S.bl[foc],wx:wx(foc)&&o.l?foc:-1,vi:S.vi&&(VI[S.vi.id][3]<0||VI[S.vi.id][3]===foc)&&o.l?S.vi.id:-1,ph:o.l?o.p:0,sec:o.l?P[foc].T/Math.max(1e-6,v):99,hot:hot25[foc],pulse,z:Math.max(.02,starSize()),low:low(),fl:[0,1,2].map(s=>S.sh[s]>0?(g=>g?Date.now()>=g.end?0:2:1)(S.gos.find(g=>g.s===s)):0),dock:(j=>j<0?-1:S.gos[j].s)(backJ())});
+ nearLabels();if(turn9)turn9(performance.now());if(has3)W3.paint(F9?dt*.05:dt,{rg:S.warps>0?{s:S.sg,p:rFull()?0:rPart()}:null,lvl:o.l,bl:S.bl[foc],wx:wx(foc)&&o.l?foc:-1,vi:S.vi&&(VI[S.vi.id][3]<0||VI[S.vi.id][3]===foc)&&o.l?S.vi.id:-1,ph:F9?F9.t*1.6%1:o.l?o.p:0,sec:F9?99:o.l?P[foc].T/Math.max(1e-6,v):99,hot:hot25[foc],pulse,z:Math.max(.02,starSize()),low:low(),fl:[0,1,2].map(s=>S.sh[s]>0?(g=>g?Date.now()>=g.end?0:2:1)(S.gos.find(g=>g.s===s)):0),dock:(j=>j<0?-1:S.gos[j].s)(backJ())});
  P.forEach((p,i)=>{const e=$('d'+i),a=glow[i];glow[i]=v/p.T>3?.6:Math.max(0,a-dt*2.2);if(i!==foc&&S.o[i].l&&(a>0||e._g)){e._g=glow[i]>0;e.firstChild.style.filter=e._g?`brightness(${1+glow[i]*.7})`:'';e.firstChild.style.transform=e._g&&!calm?`translateY(${-4*glow[i]}px)`:''}});
- if(near9){fx=[];if(big)big=null;return}g.textAlign='center';g.font='700 15px "Chakra Petch","Noto Sans TC",sans-serif';g.lineJoin='round';
+ if(F9)foDraw(dt,k,cx,cy);if(near9){fx=[];if(big)big=null;return}g.textAlign='center';g.font='700 15px "Chakra Petch","Noto Sans TC",sans-serif';g.lineJoin='round';
  fx=fx.filter(f=>(f.a-=dt*1.1)>0);for(const f of fx){g.globalAlpha=Math.min(1,f.a*1.6);const y=f.y-(calm?14:(1-f.a)*26+10);g.lineWidth=4;g.strokeStyle='#050b14b0';g.strokeText(f.s,f.x,y);g.fillStyle=f.c;g.fillText(f.s,f.x,y)}g.globalAlpha=1;
  after(dt,k,cx,cy)}
 const hello=()=>{const a=meet();if(!a)return;W3.guestSpin();sound(a.first?'mile':'up');save();draw();if(a.first)vInfo(a.id,a.got);else toast(`${VI[a.id][0]}：${a.got}`);nature()};
@@ -5806,7 +5853,7 @@ function nearLabels(){const box=$('nl');if(!near9){if(box.firstChild){box.textCo
  const ord=q.map((p,k)=>[p,k]).filter(a=>a[0]).sort((a,b)=>(b[1]===sel9)-(a[1]===sel9)||Math.hypot(a[0][0]-W9/2,a[0][1]-H9/2)-Math.hypot(b[0][0]-W9/2,b[0][1]-H9/2)),on=new Set;
  for(const[p,k]of ord){const e=box.children[k],n=BN[foc][k];if(e.textContent!==n)e.textContent=n;const w=n.length*15+22,x=Math.max(w/2+6,Math.min(W9-w/2-6,p[0])),y=k===sel9?Math.max(90,p[1]-16):p[1]-16;if(y<76||y>H9-96||p[0]<-20||p[0]>W9+20||lab9s.some(r=>Math.abs(r.x-x)<(r.w+w)/2+4&&Math.abs(r.y-y)<34))continue;lab9s.push({k,x,y,w});on.add(k);e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;e.className=k===sel9?'on':''}
  for(let k=0;k<5;k++)box.children[k].style.visibility=on.has(k)?'visible':'hidden'}
-function nearOn(z){if(!has3||near9)return;if(!S.o[foc].l)return toast('這顆星球還沒開發');near9=1;W3.near(1,z);$('app').classList.remove('read');$('app').classList.add('view');$('nv').hidden=false;$('nn').textContent=P[foc].n;sel9=-1;nearHint()}
+function nearOn(z){if(!has3||near9||F9)return;if(!S.o[foc].l)return toast('這顆星球還沒開發');near9=1;W3.near(1,z);$('app').classList.remove('read');$('app').classList.add('view');$('nv').hidden=false;$('nn').textContent=P[foc].n;sel9=-1;nearHint()}
 function nearOff(){if(!near9)return;near9=0;fg.clear();pin=0;W3.near(0);$('app').classList.remove('view');$('nv').hidden=true;$('app').classList.toggle('read',tab===4)}
 $('nr').onclick=()=>nearOn(.35);$('nx').onclick=nearOff;$('nz0').onclick=()=>W3.zoom(-.18);$('nz1').onclick=()=>W3.zoom(.18);
 addEventListener('keydown',e=>{if(e.key==='Escape')ship9?shipOff():nearOff()});cv.addEventListener('wheel',e=>{if(near9){e.preventDefault();W3.zoom(-e.deltaY*.0008)}},{passive:false});
@@ -5816,7 +5863,7 @@ cv.addEventListener('pointerdown',e=>{if(e.isPrimary)fg.clear();fg.set(e.pointer
 cv.addEventListener('pointermove',e=>{const f=fg.get(e.pointerId);if(!f)return;const dx=e.clientX-f[0],dy=e.clientY-f[1];fg.set(e.pointerId,[e.clientX,e.clientY]);if(fg.size===2){const n=span();if(near9)W3.zoom((n-pin)*.0032);else if(n-pin>36){nearOn(.35);pin=n;return}else return;pin=n}else if(near9){moved=Math.max(moved,Math.hypot(e.clientX-down9[0],e.clientY-down9[1]));if(moved>=14)W3.spin(dx,dy)}});
 for(const k of['pointerup','pointercancel','pointerleave'])cv.addEventListener(k,e=>{if(!fg.delete(e.pointerId))return;if(near9&&k==='pointerup'&&moved<14&&!fg.size){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,h=lab9s.find(r=>Math.abs(r.x-x)<r.w/2+6&&Math.abs(r.y-y)<24);nearSel(h?h.k:W3.pick(x,y))}if(fg.size===1)moved=99});
 let sw=null;cv.addEventListener('pointerup',e=>{if(sw===null)return;const d=e.clientX-sw;sw=null;if(Math.abs(d)>45)near(d<0?1:-1)});cv.addEventListener('pointercancel',()=>sw=null);
-cv.onpointerdown=e=>{sw=null;if(near9||!e.isPrimary)return;if(has3){const b=cv.getBoundingClientRect(),h=W3.hit(e.clientX-b.left,e.clientY-b.top);if(h==='guest')return hello();if(h==='dock'){if(backJ()>=0){cycle();return}}else if(h>=0){const q=W3.roll(h);greet(q.t,q.at);return}}sw=e.clientX;tap9();quietAt=Date.now();tick(.4*(on('ore')?6*on('ore'):1),onLap);pulse=1;if(!S.o[0].l){toast('先按下面的「開發」，燼岩才會開工');again($('o0b'),'poke');show(0);return}S.taps++};
+cv.onpointerdown=e=>{sw=null;if(near9||!e.isPrimary)return;if(F9){sw=e.clientX;return}if(has3){const b=cv.getBoundingClientRect(),h=W3.hit(e.clientX-b.left,e.clientY-b.top);if(h==='guest')return hello();if(h==='dock'){if(backJ()>=0){cycle();return}}else if(h>=0){const q=W3.roll(h);greet(q.t,q.at);return}}sw=e.clientX;tap9();quietAt=Date.now();tick(.4*(on('ore')?6*on('ore'):1),onLap);pulse=1;if(!S.o[0].l){toast('先按下面的「開發」，燼岩才會開工');again($('o0b'),'poke');show(0);return}S.taps++};
 
 /* 擋掉 iOS 連點放大：第二下起取消瀏覽器預設動作，按鈕改由程式觸發 */
 {let up=0,sx=0,sy=0;const no=e=>e.preventDefault(),act={passive:false};
@@ -5833,8 +5880,8 @@ function settle(now){const s=(now-seen)/1e3;seen=now;if(s<1||!need())return;cons
  $('br').innerHTML=d.map((x,i)=>x>=1?`<div>${R[i]}<b style="color:var(--${'mcd'[i]})">+${fmt(x)}</b></div>`:'').join('');
  {const n=notes(s);$('bg').textContent=(S.gos.some(g=>now>=g.end)?'有船回來了，點畫面右邊的船就能收下。':'')+(n.length?`${n.map(i=>VI[i][0]).join('和')}來過，留了字條，圖鑑已經記下。`:'')}$('back').hidden=false;save();draw()}
 $('bk').onclick=()=>{$('back').hidden=true};
-function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;tick(dt,onLap);if(test&&spd>1)skip(dt*(spd-1))};if(!ship9)paint(dt);acc+=dt;sv+=dt;au+=dt;S.st.play+=dt;if(au>1){au=0;const b=S.o.map(o=>o.l);for(let z=0;z<(test?Math.min(20,spd):1);z++)auto();{const r=S.fs&&(byHand()?catchUp():(S.fs=0));if(r){toast(r===2?'追到這裡就追不動了，接下來換你決定':'回到上一輪的進度了，接下來換你決定');sound('mile')}}S.o.forEach((o,i)=>{if(b[i]&&Math.floor(o.l/25)>Math.floor(b[i]/25))mile(i,o.l,b[i],false)});nature();if(cyc9&&!S.pick&&!S.ev&&$('talk').hidden)cycle();story();tidy()}if(acc>(low()?.9:.2)){acc=0;draw()}if(sv>8){sv=0;save()}if(low())setTimeout(()=>requestAnimationFrame(frame),85);else requestAnimationFrame(frame)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{draw();wake()}});
+function frame(t){const dt=Math.min(.25,(t-last)/1e3||0);last=t;const now=Date.now();if(now-seen>1e3)settle(now);else{seen=now;if(F9)foStep(dt);else{tick(dt,onLap);if(test&&spd>1)skip(dt*(spd-1))}};if(!ship9)paint(dt);acc+=dt;sv+=dt;au+=dt;S.st.play+=dt;if(au>1){au=0;const b=S.o.map(o=>o.l);for(let z=0;z<(F9?0:test?Math.min(20,spd):1);z++)auto();{const r=S.fs&&(byHand()?catchUp():(S.fs=0));if(r){toast(r===2?'追到這裡就追不動了，接下來換你決定':'回到上一輪的進度了，接下來換你決定');sound('mile')}}S.o.forEach((o,i)=>{if(b[i]&&Math.floor(o.l/25)>Math.floor(b[i]/25))mile(i,o.l,b[i],false)});nature();if(cyc9&&!S.pick&&!S.ev&&$('talk').hidden)cycle();if(!F9)story();tidy()}if(acc>(low()?.9:.2)){acc=0;draw()}if(sv>8){sv=0;save()}if(low())setTimeout(()=>requestAnimationFrame(frame),85);else requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(F9)foEnd();save()}else{draw();wake()}});
 addEventListener('pagehide',save);
 function start(d){try{test=0}catch(e){}let s=d&&valid(d.S)?d.S:null;if(!s)try{const l=JSON.parse(localStorage.getItem(test?TK:KEY));if(valid(l))s=l}catch(e){}if(s){adopt(s);seen=Math.min(S.t,Date.now())}fillMap();look=S.warps;foc=Math.max(0,S.o.reduce((a,o,i)=>o.l?i:a,0));focus(foc);size();wake();show(d&&d.tab|0);requestAnimationFrame(frame)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return{S,tab,test}});
